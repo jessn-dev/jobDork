@@ -42,7 +42,7 @@ dependencies = [
 [project.optional-dependencies]
 # Only needed to read a PDF resume. Scanning, filtering and tracking all work
 # without it, and a missing parser says so rather than scoring nothing.
-pdf = ["pypdf>=6.21.4"]
+pdf = ["pypdf>=7.2.0"]
 # The Claude provider on the AI page. Ollama, Gemini, ChatGPT and Groq need nothing
 # beyond requests.
 ai = ["anthropic>=1.8"]
@@ -69,7 +69,7 @@ dev = [
     # Exact: each ruff release adds rules, and an open range let CI pick up
     # 0.17.2 and fail on RUF059 that a 0.16 install here passed (#43).
     # Dependabot proposes the next one as a pull request.
-    "ruff==0.17.3",
+    "ruff==0.17.7",
     # The update check's attestation tests verify a real bundle offline.
     "sigstore>=4.5.1",
 ]
