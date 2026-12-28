@@ -10,7 +10,7 @@
 # 159 MB against 278 MB. The full test suite passes on it.
 
 # ── Stage 1: build ────────────────────────────────────────────────────────────
-FROM python:3.14-alpine@sha256:601e99e090cb08c2784a42395487709500bc39930307fe72f3f11a8f3c430762 AS builder
+FROM python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193 AS builder
 
 WORKDIR /build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -37,11 +37,19 @@ RUN pip install --require-hashes -r requirements.lock \
 
 # ── Stage 2: runtime ──────────────────────────────────────────────────────────
 # The same base as the build stage; keep the two digests equal.
-FROM python:3.14-alpine@sha256:601e99e090cb08c2784a42395487709500bc39930307fe72f3f11a8f3c430762
+FROM python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
 
 LABEL org.opencontainers.image.title="jobdork" \
       org.opencontainers.image.source="https://github.com/jessn-dev/jobDork" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
+
+# Fixes Alpine has published that the newest base image does not carry yet:
+# CVE-2026-124747 (busybox) and CVE-2026-119586 (sqlite). The lowest fixed
+# version is named, so an older one fails the build. Remove this when the base
+# image has them.
+RUN apk add --no-cache --upgrade \
+        "busybox>=1.38.0-r12" "busybox-binsh>=1.38.0-r12" \
+        "ssl_client>=1.38.0-r12" "sqlite-libs>=3.54.1-r1"
 
 # A non-root user with a fixed id, 1000: the folders mounted from a NAS or a
 # server (data/, and config.yaml if one is mapped) must be writable by it, and a known id makes
