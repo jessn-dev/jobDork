@@ -19,7 +19,9 @@ Vacations Worldwide) is left out and listed for a person to look at.
 `--reverify` asks every board in the file again. One that answers with jobs
 gets today's date, its job count and the countries it lists jobs in. One
 that does not is kept until it has failed for STALE_DAYS, so one bad night
-on their side does not drop an employer, then removed.
+on their side does not drop an employer, then removed. A board whose host
+refused the request (rate limited) was not read at all, so it is kept however
+long that lasts, and listed as failing.
 
 A person's decisions are in `scripts/boards_review.csv` (platform, token,
 decision, reason): `accept` adds a board the note held back, `reject` keeps
@@ -55,6 +57,9 @@ REPORT = ROOT / "out" / "boards_report.md"
 USER_AGENT = "jobdork (+https://github.com/jessn-dev/jobDork)"
 # A board that has not answered with jobs for this long is removed.
 STALE_DAYS = 21
+# How jobdork.fetch.http words a request a host turned away, or one not sent
+# because it had just turned others away.
+REFUSALS = ("rate limited", "blocked for another")
 WORKERS = 8
 
 
@@ -166,7 +171,11 @@ def reverify(boards: dict, today: str, fetcher: Fetcher,
                 board.verified, board.jobs = today, item.jobs
                 board.countries = countries_for("", item.countries, board.countries)
                 log["refreshed"].append(f"{label}, {item.jobs} jobs")
-            elif (board.verified or "0000") < cutoff:
+            # Being told to slow down says nothing about the board. Workday
+            # refused so many in late 2026 that counting it as silence had
+            # over 160 boards put up for removal in one run.
+            elif ((board.verified or "0000") < cutoff
+                  and not any(words in item.note for words in REFUSALS)):
                 del boards[board.key]
                 log["removed"].append(f"{label}: {item.status} since {board.verified or 'never'}"
                                       f" ({item.note or 'no jobs'})")

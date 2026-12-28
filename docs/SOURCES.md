@@ -174,7 +174,8 @@ Worldwide's board) is left out for a person to check.
 
 Every Monday a GitHub Action (`.github/workflows/boards.yml`) runs
 `build_boards.py --reverify`: a board that answers with jobs is refreshed, one
-that has not for three weeks is removed, and the changes arrive as a pull
+that has not for three weeks is removed (unless its host only told us to slow
+down, which says nothing about the board), and the changes arrive as a pull
 request whose text lists what changed. To suggest an employer, add a line to
 `scripts/candidates.csv`.
 
