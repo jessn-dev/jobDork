@@ -10,7 +10,7 @@
 # 159 MB against 278 MB. The full test suite passes on it.
 
 # ── Stage 1: build ────────────────────────────────────────────────────────────
-FROM python:3.14-alpine@sha256:601e99e090cb08c2784a42395487709500bc39930307fe72f3f11a8f3c430762 AS builder
+FROM python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193 AS builder
 
 WORKDIR /build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -37,7 +37,7 @@ RUN pip install --require-hashes -r requirements.lock \
 
 # ── Stage 2: runtime ──────────────────────────────────────────────────────────
 # The same base as the build stage; keep the two digests equal.
-FROM python:3.14-alpine@sha256:601e99e090cb08c2784a42395487709500bc39930307fe72f3f11a8f3c430762
+FROM python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
 
 LABEL org.opencontainers.image.title="jobdork" \
       org.opencontainers.image.source="https://github.com/jessn-dev/jobDork" \
