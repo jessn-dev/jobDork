@@ -43,6 +43,14 @@ LABEL org.opencontainers.image.title="jobdork" \
       org.opencontainers.image.source="https://github.com/jessn-dev/jobDork" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
 
+# Fixes Alpine has published that the newest base image does not carry yet:
+# CVE-2026-124747 (busybox) and CVE-2026-119586 (sqlite). The lowest fixed
+# version is named, so an older one fails the build. Remove this when the base
+# image has them.
+RUN apk add --no-cache --upgrade \
+        "busybox>=1.38.0-r12" "busybox-binsh>=1.38.0-r12" \
+        "ssl_client>=1.38.0-r12" "sqlite-libs>=3.54.1-r1"
+
 # A non-root user with a fixed id, 1000: the folders mounted from a NAS or a
 # server (data/, and config.yaml if one is mapped) must be writable by it, and a known id makes
 # that one command on any system: chown -R 1000:1000 <the folder>. 1000 is
