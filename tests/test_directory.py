@@ -138,6 +138,26 @@ def test_reverify_refreshes_keeps_a_recent_failure_and_drops_a_stale_one():
     assert len(log["failing"]) == 1 and len(log["removed"]) == 1
 
 
+def test_reverify_never_drops_a_board_whose_host_refused_the_request():
+    """A refusal is not an answer: 162 live employers were nearly removed for it."""
+    build = _build()
+    for status, error in ((429, "rate limited"),
+                          (0, "acme.wd5.myworkdayjobs.com blocked for another 300s")):
+        class _Refused:
+            def get(self, url, status=status, error=error, **_):
+                return Response(url=url, status=status, error=error)
+
+            post = get
+
+        key = ("workday", "acme/wd5/ext")
+        boards = {key: directory.Board("Acme", "workday", "acme/wd5/Ext", ("US",),
+                                       "tech", verified="2026-01-01")}
+        log = {k: [] for k in ("refreshed", "failing", "removed")}
+        build.reverify(boards, "2026-10-01", _Refused(), log)
+        assert key in boards and not log["removed"], error
+        assert boards[key].verified == "2026-01-01" and len(log["failing"]) == 1
+
+
 def test_a_rejected_board_is_removed_and_its_reason_kept_in_the_review_file():
     build = _build()
     with tempfile.TemporaryDirectory() as tmp:
