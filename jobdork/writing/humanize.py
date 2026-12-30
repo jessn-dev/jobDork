@@ -34,17 +34,28 @@ SKILL_PATH = Path(__file__).resolve().parent.parent / "data" / "humanizer" / "SK
 # Condensed from SKILL.md for prompts where the whole file will not fit — a
 # 3B local model has little room — or would be out of proportion to a
 # one-paragraph answer.
-RULES = """Write plainly, like a careful person, not like a chatbot:
-- No em dashes or en dashes. Use a comma, colon, period or parentheses.
-- State the point directly. No "not X but Y", no "it's not just X, it's Y".
-- No closing line that restates the point; end on the last concrete fact.
-- Use is, are and has, not "serves as", "stands as", "boasts" or "features".
-- Avoid these words: additionally, crucial, delve, enhance, pivotal,
-  robust, showcase, testament, underscore, valuable, vibrant, landscape,
-  seamless, leverage, meticulous, intricate, key (as an adjective).
-- No filler openers ("Here's the thing", "Let's dive in") and no chat
+RULES = """Writing style (strictly apply to all generated text values, never alter JSON keys):
+- Plain English only: use short, everyday words and active verbs (built, cut,
+  wrote, ran, led, trained, fixed, reduced, audited). Use is/are/has instead of
+  "serves as", "stands as" or "boasts".
+- Punctuation and formatting: no em dashes or en dashes (use a comma, colon,
+  period or parentheses), no bold labels, no emojis, zero exclamation marks (!).
+- Sentence structure: state the action, the tool and the result directly. Never
+  end a sentence or bullet with ", resulting in...", ", thereby...",
+  ", ensuring..." or ", demonstrating...". No "not X but Y" phrasing.
+- Sentence rhythm: mix short sentences (6-10 words) with medium ones (12-18
+  words). Never start two sentences in a row with the same word.
+- Forbidden AI buzzwords (never output these): delve, tapestry, testament,
+  landscape, paradigm, synergy, pivotal, crucial, meticulous, dynamic,
+  results-driven, seasoned, adept, keen, spearheaded, orchestrated, leveraged,
+  fostered, championed, elevated, navigated, harnessed, unlocked, streamlined,
+  utilized, facilitated, additionally, moreover, furthermore, enhance,
+  showcase, underscore, seamless.
+- Openers: start resume bullets with an action verb (past tense for earlier
+  jobs). Never open prose with "As a...", "With a...", "In today's..." or chat
   wrappers ("I hope this helps", "Let me know").
-- No bold labels, no emojis, no invented facts or numbers."""
+- Tone: calm, factual and specific. Use natural contractions (don't, that's;
+  I'm, I've in cover letters and messages) except where pronouns are banned."""
 
 
 @dataclass(frozen=True)
@@ -76,7 +87,9 @@ PATTERNS = [
        r"\blet'?s (?:dive in|dive into|explore|break (?:this|it) down)\b",
        r"\bhere'?s what you need to know\b", r"\bwithout further ado\b",
        r"\bhere'?s the thing\b", r"\blet'?s be honest\b", r"\breal talk\b",
-       r"(?:^|\n)\s*honestly\?"),
+       r"(?:^|\n)\s*honestly\?", r"\bwith a proven track record\b",
+       r"\bin today'?s\b", r"\bthroughout my career\b",
+       r"\bit is worth noting\b", r"\bat the end of the day\b"),
     _p(5, "arguing with no one",
        r"\bi'?m not saying\b", r"\bdon'?t get me wrong\b",
        r"\bthis is not to say\b", r"\ba tempting approach would be\b",
@@ -85,10 +98,14 @@ PATTERNS = [
        r"\S*\s?—\s?\S*", r"[^\d\s]\s?–\s?\S*|\S*\s–\s\S*", r"\S+ -- \S+",
        flags=0),
     _p(12, "overused AI word",
-       r"\b(?:additionally|bolstered|crucial|delve[sd]?|delving|enhanc(?:e|es|ed|ing)|"
-       r"garner(?:s|ed)?|interplay|intricac(?:y|ies)|intricate|meticulous(?:ly)?|"
-       r"pivotal|showcas(?:e|es|ed|ing)|tapestry|testament|underscor(?:e|es|ed|ing)|"
-       r"vibrant|seamless(?:ly)?|leverag(?:e|es|ed|ing))\b"),
+       r"\b(?:additionally|bolstered|champion(?:ed|ing)|crucial|delve[sd]?|"
+       r"delving|enhanc(?:e|es|ed|ing)|foster(?:s|ed|ing)?|furthermore|"
+       r"garner(?:s|ed)?|harness(?:ed|ing)|interplay|intricac(?:y|ies)|"
+       r"intricate|leverag(?:e|es|ed|ing)|meticulous(?:ly)?|moreover|"
+       r"orchestrat(?:e|es|ed|ing)|paradigm|pivotal|results-driven|"
+       r"seamless(?:ly)?|showcas(?:e|es|ed|ing)|spearhead(?:s|ed|ing)?|"
+       r"streamlin(?:e|es|ed|ing)|synergy|tapestry|testament|"
+       r"underscor(?:e|es|ed|ing)|utiliz(?:e|es|ed|ing)|vibrant)\b"),
     _p(13, "inflated significance",
        r"\bstands as a testament\b", r"\bplays? a (?:key|crucial|pivotal|vital) role\b",
        r"\bsetting the stage for\b", r"\bevolving landscape\b", r"\bindelible mark\b",
@@ -96,7 +113,8 @@ PATTERNS = [
        r"\ba step in the right direction\b", r"\breflects a broader\b"),
     _p(15, "-ing rider",
        r",\s+(?:highlighting|underscoring|emphasizing|showcasing|fostering|"
-       r"cultivating|symbolizing|reflecting)\b"),
+       r"cultivating|symbolizing|reflecting|resulting in|ensuring|"
+       r"demonstrating|thereby\s+\w+ing)\b"),
     _p(16, "sales language",
        r"\bnestled\b", r"\bin the heart of\b", r"\bbreathtaking\b", r"\bmust-visit\b",
        r"\bstunning\b", r"\brenowned\b", r"\bdiverse array\b", r"\bgroundbreaking\b"),

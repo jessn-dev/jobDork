@@ -21,7 +21,8 @@ from jobdork.writing import gates, humanize  # noqa: E402
 # Dashes that are data, not prose: counted, or matched in addresses.
 # Strings that are data, not wording: a pattern, or the stock phrases a
 # check refuses (gates.STOCK).
-DATA = {("gates.py", "—"), ("gates.py", "leverage"), ("geo.py", "[-–—]")}
+DATA = {("gates.py", "—"), ("gates.py", "leverage"), ("gates.py", "results-driven"),
+        ("gates.py", "synergy"), ("geo.py", "[-–—]")}
 
 
 def rules(text: str) -> set[int]:
@@ -30,8 +31,13 @@ def rules(text: str) -> set[int]:
 
 def test_the_strong_tells_are_found():
     assert 1 in rules("It's not just a job, it's a calling.")
+    assert 4 in rules("With a proven track record, she led the team.")
+    assert 4 in rules("At the end of the day, it is worth noting.")
     assert 8 in rules("The team — remote — is hiring.")
     assert 12 in rules("Additionally, this role is pivotal.")
+    assert 12 in rules("Spearheaded and streamlined the rollout.")
+    assert 15 in rules("Cut close time by 3 days, resulting in faster audits.")
+    assert 15 in rules("Rebuilt the queue, thereby improving response times.")
     assert 19 in rules("- **Speed:** faster")
     assert 22 in rules("Here is your CV. I hope this helps!")
 
