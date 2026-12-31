@@ -6,6 +6,15 @@ letter and tailored resume is built from. It stays on your computer.
 
 ![The Resume page](images/resume.png)
 
+The page has four parts, chosen at the top:
+
+- **Resumes & Preview**: your resume, the ones tailored from it, and the one
+  you choose shown beside its settings.
+- **Projects & Education**: what your resume does not say yet.
+- **AI Review & Writing**: [Resume review](#resume-review) and
+  [For your search](#for-your-search).
+- **Cover Letters**: every one written so far.
+
 ## Your resumes, as cards
 
 Across the top, a card for each resume:
@@ -70,10 +79,10 @@ you approve it, every check still treats it as not in your record. At most
 
 **Choose File**, then **Upload**: a PDF, Word (`.docx`), Markdown (`.md`) or
 text file. A bar under the button shows the file going up, then keeps
-moving while jobdork reads it; a long PDF can take a few seconds. Uploading
-a new one replaces the old, and every job post is re-scored. Under the
-button, *Stored at* gives the full path of jobdork's copy on your computer
-(your own file is left where it was).
+moving while jobdork reads it; a long PDF can take a few seconds. Once
+you have one, **Replace your resume** takes its place: choose the newer file
+and it uploads at once, and every job post is re-scored. Your own file is left
+where it was; point at the resume's card for the full path of jobdork's copy.
 
 ### A master resume, or the one you send {#master-resume}
 
@@ -89,7 +98,7 @@ more to work from, so fewer of its claims are ones it cannot back up.
 No master resume? Upload the one you send. It works just as well to start,
 and you can upload a master later.
 
-Under *Stored at*, **This resume is** says which jobdork took it for, and
+**This resume is**, beside the preview, says which jobdork took it for, and
 why: *My master resume* or *A resume I send*. It guesses when you upload:
 "master" in the file's name settles it; otherwise it takes a long text
 (about 1,700 words or more), with three pages or more, many dated jobs, or
@@ -165,8 +174,8 @@ is scored. A tailored resume is told the same rules, and its tab has a
 were near the work; "no figure" stays a note, since a figure may only come
 from your resume.
 
-- **View resume** shows it, and under *The text the fit score and the AI
-  read*, exactly what jobdork could read from it, with the skills it found.
+- **The text it reads**, over the preview, shows it, and under *The text the fit
+  score and the AI read*, exactly what jobdork could read from it, with the skills it found.
   If something is missing there, the file's layout hid it (usually a table,
   columns or a text box): applicant tracking systems will miss it too.
   **Download original** gives you your file back.
@@ -177,6 +186,8 @@ from your resume.
   at once too: the AI writes either again on request.
 
 ## Projects
+
+![Projects and education](images/resume-projects.png)
 
 Work your resume does not describe well, in your own words: any kind of
 project, not only software. An app, articles you wrote, a campaign you ran,

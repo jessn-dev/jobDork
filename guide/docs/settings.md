@@ -5,6 +5,12 @@ you things and keeps itself up to date.
 
 ![Settings](images/settings.png)
 
+It has three parts, chosen at the top:
+
+- **General**: how it looks, the schedule, notifications and updates.
+- **Keys & Files**: where your keys are held, and the folders.
+- **Data & Reset**: everything that deletes.
+
 ## Appearance
 
 **Dark mode** on or off. Until you choose, it follows your computer's
@@ -20,7 +26,7 @@ open, and the new job posts are waiting the next time you look.
 - A time missed while the computer was asleep runs when it wakes.
 - Once a day is plenty: job boards are read slowly on purpose, and more
   scans get you blocked for a while.
-- **Run a scan now** starts one at once.
+- To scan at once, use **Run a scan** on the [Dashboard](dashboard.md).
 
 Turned off (*Never by itself*, then **Save**), the schedule is kept here:
 *Off. Kept from before: every day at 08:00*, with **Run it now** (one scan,
@@ -170,12 +176,6 @@ at once, in the same window as below (from the release after 0.16.0; in
   check is one request for the number of the latest release; nothing about
   you is sent ([privacy policy](https://github.com/jessn-dev/jobDork/blob/main/PRIVACY.md)).
 
-## Built-in employer boards
-
-All of the [built-in employer boards](sources.md#built-in-employer-boards)
-on or off at once. Choose industries, or switch single boards off, on the
-Sources page.
-
 ## Where your files are
 
 Buttons that open the folders jobdork keeps things in: settings and the
@@ -184,6 +184,8 @@ to back up, move to another computer, or attach a log to a
 [feedback report](feedback.md).
 
 ## Clean up job posts
+
+![Data & Reset](images/settings-data.png)
 
 Delete old job posts you are not pursuing:
 

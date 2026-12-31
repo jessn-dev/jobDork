@@ -6,7 +6,7 @@ passes them; the [scores](scores.md) then put the best first.
 ![The Search page](images/search.png)
 
 **Saving.** Lists (titles, countries, dealbreakers…) save as soon as you add
-or remove a row. Location, work arrangement and pay save with **Save
+to them or take something out: click its **×**, then the tick. Location, work arrangement and pay save with **Save
 changes** at the bottom. Every change re-checks your stored job posts at
 once: posts that no longer fit, and that you have not acted on, move to
 [Dropped by your filters](job-posts.md#dropped-by-your-filters). Adding a job
@@ -19,7 +19,7 @@ The titles to look for, such as *registered nurse*, *store manager*,
 *accountant*. A post's title must match one. Whole words first ("charge
 nurse" finds "Charge Nurse - ICU"), then a looser pass that accepts the
 same words in another order ("nurse, charge"). **Add** one at a time;
-**Remove all** clears the list.
+**Remove all** clears a list of six or more.
 
 Several short titles find more than one long one: *registered nurse* and
 *charge nurse* rather than *registered nurse or charge nurse in a hospital*.
@@ -77,10 +77,10 @@ Each one either:
   [Match](scores.md#match-everything-you-asked-for-added-up), with a yellow
   warning.
 
-**Common ones, one click to add** offers the usual ones. Several ways of
+**Browse common dealbreakers** offers the usual ones, one click to add. Several ways of
 saying one thing can be separated by commas: *on call, pager duty*.
 
-**Try it**: paste a sentence from an advert to see whether your dealbreakers
+**Test a sentence**: type the words, then paste a sentence from an advert to see whether your dealbreakers
 catch it, before you rely on them.
 
 **Advanced: match with a regular expression** is for patterns plain words

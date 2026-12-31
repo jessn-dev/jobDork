@@ -19,8 +19,8 @@ read them.
 
 ## The list of sources
 
-Each source and its state. **Active** sources run on every scan. One that
-is not says why ("No credential. Get a free key at …", "skipped: only
+The page opens with how many **active sources** run on every scan; click it for
+their names. Under it, each one that is **not running** and why ("No credential. Get a free key at …", "skipped: only
 Philippine and Indonesian postings"), rather than quietly finding nothing.
 
 ## Keys
@@ -80,4 +80,5 @@ for example "3 hire outside your countries (Philippines): add a country
 under Search, or read every country". A scan says the same in its log, and
 so does `jobdork sources` in the terminal.
 
-**Settings → Built-in employer boards** switches them all off or on.
+**Read the built-in boards**, at the top of the section, switches them all off
+or on.

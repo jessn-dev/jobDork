@@ -218,12 +218,17 @@ try {
   await run(view('settings'));
   await sleep(1500);
   await shoot('search');
+  await run(`document.getElementById('deal-common').open = true;`);
   await shoot('search-dealbreakers', {clip: '#view-settings .sgroup.wide'});
 
   await run(view('resume'));
   await sleep(1500);
   await shoot('resume');
   await shoot('resume-suggested', {clip: '#suggested'});
+  await run(`document.querySelector('#resume-tabs [data-part=record]').click();`);
+  await sleep(300);
+  await shoot('resume-projects');
+  await run(`document.querySelector('#resume-tabs [data-part=main]').click();`);
   // A tailored resume chosen: its PDF in the preview, then its checks.
   await run(`document.querySelector('#rcards [data-card]:not([data-card="master"]):not([data-card="add"])').click()`);
   await sleep(2500);
@@ -244,6 +249,7 @@ try {
   await run(view('ai'));
   await sleep(1500);
   await shoot('ai');
+  await run(`document.getElementById('ai-check').open = true;`);
   await shoot('ai-checkers', {clip: '#ai-check'});
   // Coding agent chosen for Reader 1, Ollama after it, not saved: the
   // commands to connect one.
@@ -258,7 +264,7 @@ try {
       cursor: JSON.stringify({mcpServers: {jobdork: {command: '${app}', args: ['--mcp']}}}, null, 2),
       vscode: JSON.stringify({servers: {jobdork: {type: 'stdio', command: '${app}', args: ['--mcp']}}}, null, 2),
       cli: '${app} --agent'};
-    ai.readers = [{provider: 'agent', model: '', ollama_url: ''},
+    ai.readers = [{provider: 'agent', model: '', ollama_url: '', edit: true},
                   {provider: 'ollama', model: 'gemma4:26b', ollama_url: ''}];
     ai.agent_activity = {reader: true, checker: false, seen: null, answers: 0, last_answer: '',
                          changes: 0, last_change: '', checks_waiting: 0,
@@ -297,6 +303,9 @@ try {
   await run(view('prefs'));
   await sleep(1500);
   await shoot('settings');
+  await run(`showPrefs('data');`);
+  await sleep(500);
+  await shoot('settings-data');
 
   await run(view('tools'));
   await sleep(800);
