@@ -4,7 +4,7 @@
 <title>jobdork</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020b17'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(4 4)'%3E%3Cpath d='M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Crect x='3' y='6' width='18' height='14' rx='2.5' stroke='%230284c7' stroke-width='1.8' fill='%23082f49' fill-opacity='0.3'/%3E%3Ccircle cx='12' cy='13' r='4.2' stroke='%2306b6d4' stroke-width='1.6' fill='%23020617' fill-opacity='0.8'/%3E%3Cpath d='M12 7.8v1M12 17.2v1M6.8 13h1M16.2 13h1' stroke='%2306b6d4' stroke-width='1.6'/%3E%3Cpath d='M10.2 11.8l1.3 1.2-1.3 1.2M12.5 14.2h1.5' stroke='%2310b981' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E"><style>
 :root { color-scheme: light;
-  --bg:#fff; --fg:#18181b; --muted:#71717a; --line:#e4e4e7; --card:#fafafa;
+  --bg:#f8f9fb; --fg:#18181b; --muted:#6b6b74; --line:#e4e4e7; --card:#fff; --tint:#eff0f3;
   --accent:#1d4ed8; --flag:#92400e; --flagbg:#fef3c7; --btn:#fff;
   --ok:#15803d; --bad:#991b1b; --warn:#b45309;
   --nav-bg:#fff; --nav-fg:#3f3f46; --nav-icon:#71717a; --nav-hover:#f4f4f5;
@@ -18,7 +18,7 @@
   --fb-up:#2a78d6; --fb-down:#e34948; --grid:#e4e4e7; --axis:#a1a1aa}
 /* Dark: the system's choice, unless the toggle chose light (and vice versa). */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
-  --bg:#0b0b0d; --fg:#e7e7ea; --muted:#a1a1aa; --line:#27272a; --card:#141417;
+  --bg:#0b0b0d; --fg:#e7e7ea; --muted:#a1a1aa; --line:#27272a; --card:#141417; --tint:#222227;
   --accent:#93b4ff; --flag:#fde68a; --flagbg:#3f2d0a; --btn:#1c1c20;
   --ok:#4ade80; --bad:#f87171; --warn:#fbbf24;
   --nav-bg:#151518; --nav-fg:#e4e4e7; --nav-icon:#d4d4d8; --nav-hover:#202025;
@@ -26,7 +26,7 @@
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300;
   --fb-up:#3987e5; --fb-down:#e66767; --grid:#27272a; --axis:#52525b} }
 :root[data-theme="dark"] { color-scheme: dark;
-  --bg:#0b0b0d; --fg:#e7e7ea; --muted:#a1a1aa; --line:#27272a; --card:#141417;
+  --bg:#0b0b0d; --fg:#e7e7ea; --muted:#a1a1aa; --line:#27272a; --card:#141417; --tint:#222227;
   --accent:#93b4ff; --flag:#fde68a; --flagbg:#3f2d0a; --btn:#1c1c20;
   --ok:#4ade80; --bad:#f87171; --warn:#fbbf24;
   --nav-bg:#151518; --nav-fg:#e4e4e7; --nav-icon:#d4d4d8; --nav-hover:#202025;
@@ -135,26 +135,24 @@ main > section:not(#view-scan):not(#view-settings):not(#view-setup):not(#view-re
   main > section.has-split{max-width:1500px}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem;align-items:start}
   .dpane{display:block;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;
-    border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+    border:1px solid var(--line);border-radius:10px;background:var(--card)}
   .dpane:focus{outline:none}
   .dpane:empty::before{content:attr(data-empty);display:block;padding:2rem 1.25rem;
     color:var(--muted);font-size:.875rem;text-align:center}
   .dpane .dlg-body{max-height:none;overflow:visible}
   .split.solo{display:block}.split.solo .dpane{display:none}
-  /* Narrower than the window: its title first, then Apply and the rest. */
-  .dpane .dh-top{flex-direction:column;gap:.65rem}
   .split:not(.solo) .role{cursor:pointer}
   .split:not(.solo) .role:hover{border-color:var(--accent)}
   .split:not(.solo) .role.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
   .split:not(.solo) .apps tr.on td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-  /* Its status and note are set beside it, in the post. */
-  .split:not(.solo) .role .acts :is(.open,select,.note){display:none}
+  /* The post's title, status and Apply stay in reach while its advert scrolls. */
+  .dpane .dlg-head{position:sticky;top:0;z-index:20;background:var(--card);border-radius:10px 10px 0 0}
 }
 h2{font-size:1.125rem;margin:0 0 .35rem}
 .bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
 /* The job post search takes the room left on its row, so a typed company
    name reads in full rather than scrolling inside a narrow box. */
-#q{flex:1 1 22rem;min-width:min(100%,16rem);max-width:40rem}
+#q{flex:1 1 14rem;min-width:min(100%,12rem);max-width:40rem}
 select,input,textarea{background:var(--btn);color:var(--fg);
   border:1px solid var(--line);border-radius:6px;padding:.4rem .55rem;
   font:inherit;font-size:.875rem}
@@ -184,7 +182,37 @@ button.act.main.armed,button.act.main.armed:hover:not(:disabled){background:var(
 .role{border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;
   margin-bottom:.6rem;background:var(--card)}
 .role.busy{opacity:.45}
-#role-filters{margin-top:-.4rem}
+/* The filters used now and then, behind the Filters button; what is on shows
+   as chips under it, so a list is never narrowed without saying by what. */
+#role-filters{margin-top:-.4rem;padding:.75rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.fchips{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:-.4rem 0 .8rem}
+.fchip{display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.8125rem;cursor:pointer;
+  color:var(--nav-on-fg);background:var(--nav-on-bg);border:0;border-radius:999px;padding:.15rem .6rem}
+.fchip:hover{text-decoration:line-through}
+/* A button that opens a short list of actions. */
+details.menu{position:relative;display:inline-block}
+details.menu > summary{list-style:none;display:inline-flex;align-items:center;gap:.35rem;background:var(--btn);
+  border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;font-size:.8125rem;cursor:pointer}
+details.menu > summary::-webkit-details-marker{display:none}
+details.menu > summary:hover,details.menu[open] > summary{border-color:var(--accent);color:var(--accent)}
+details.menu > summary.spend svg.bi{color:var(--warn)}
+details.menu > summary .car{width:12px;height:12px;flex:none}
+details.menu .items{position:absolute;top:calc(100% + 4px);left:0;z-index:35;min-width:15rem;width:max-content;
+  max-width:min(24rem,80vw);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.3rem;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);display:flex;flex-direction:column}
+details.menu.end .items{left:auto;right:0}
+details.menu .items button{display:grid;grid-template-columns:14px 1fr;column-gap:.5rem;align-items:center;
+  text-align:left;border:0;background:none;padding:.45rem .55rem;border-radius:6px;white-space:normal}
+details.menu .items button:hover:not(:disabled){background:var(--nav-hover);color:var(--fg)}
+details.menu .items small{grid-column:2;color:var(--muted);font-size:.75rem;line-height:1.35}
+/* Scores side by side in one box, not a box each. */
+.scores{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:6px}
+.scores .badge{border:0;background:none}
+.scores .badge + .badge{border-left:1px solid var(--line);border-radius:0 6px 6px 0}
+.scores .badge:hover .k,.scores .badge:focus .k{color:var(--accent)}
+.role .scores{position:relative}
+.role .scores .badge{position:static}
+.role .scores .tip{left:auto;right:0;width:min(23rem,82vw)}
 #role-filters .fnum{font-size:.875rem;color:var(--muted);display:inline-flex;gap:.3rem;align-items:center}
 p#count{margin:-.4rem 0 .8rem}
 p#count a{cursor:pointer}
@@ -193,28 +221,39 @@ p#count a{cursor:pointer}
 .head{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
 .score{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);min-width:3ch}.title{font-weight:600;cursor:pointer}
 .title:hover{text-decoration:underline}
-.age{font-size:.75rem;padding:.08rem .45rem;border-radius:999px;border:1px solid var(--line);
+/* Tags say something and do nothing: tinted, no border. A border means it can
+   be pressed or typed in. */
+.age{font-size:.75rem;padding:.08rem .45rem;border-radius:999px;background:var(--tint);
   color:var(--muted);white-space:nowrap}
-.age.new{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
-.age.older{color:var(--warn);border-color:var(--warn)}
-.age.stale,.age.ghost{color:var(--bad);border-color:var(--bad)}
+.age.new{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent)}
+.age.older{color:var(--warn);background:color-mix(in srgb,var(--warn) 11%,transparent)}
+.age.stale,.age.ghost{color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
 .age.ghost{text-decoration:line-through}
 .pill{display:inline-flex;align-items:center;gap:.375rem;padding:.0625rem .5rem;border-radius:999px;
-  font-size:.75rem;font-weight:500;color:var(--fg);border:1px solid var(--line);white-space:nowrap}
+  font-size:.75rem;font-weight:500;color:var(--fg);background:var(--tint);white-space:nowrap}
 .pill::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--c,var(--muted));flex:none}
 .meta{color:var(--muted);font-size:.875rem;margin-top:.3rem;display:flex;
   gap:.3rem 1rem;flex-wrap:wrap}
 .thin{color:var(--bad)}
-.recr{font-size:.75rem;border:1px solid var(--muted);color:var(--muted);
-  border-radius:999px;padding:0 .45rem}
+.recr{font-size:.75rem;background:var(--tint);color:var(--muted);
+  border-radius:999px;padding:.08rem .45rem}
 .overlap{margin-top:.5rem;font-size:.8125rem;color:var(--warn);border-radius:8px;
   border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));padding:.375rem .625rem}
 .overlap a{color:inherit;text-decoration:underline;cursor:pointer}
 .flags{margin-top:.4rem;display:flex;gap:.3rem;flex-wrap:wrap}
 .flag.w{display:inline-flex;align-items:center;gap:.375rem}
 .flag.w::before{content:"";width:.375rem;height:.375rem;border-radius:50%;background:var(--warn);flex:none}
-.flag{background:var(--card);color:var(--fg);border:1px solid var(--line);font-size:.75rem;
+.flag{background:var(--tint);color:var(--fg);font-size:.75rem;
   padding:.1rem .45rem;border-radius:6px}
+/* One job post in the list: title and score, one line of facts, one of tags. */
+#list .role .head{flex-wrap:nowrap;align-items:flex-start;justify-content:space-between}
+#list .role .title{min-width:0;overflow-wrap:anywhere}
+.facts{color:var(--muted);font-size:.875rem;margin-top:.2rem}
+.signs{display:flex;align-items:center;gap:.35rem;margin-top:.5rem;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
+.signs .key{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16rem}
+.quick{margin-left:auto;display:inline-flex;gap:.15rem}
+.quick button.act{border-color:transparent;background:none;padding:.35rem .45rem;color:var(--muted)}
+.quick button.act.armed{color:var(--warn);border-color:var(--warn)}
 .acts{margin-top:.6rem;display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
 .note{flex:1;min-width:11rem}
 .uid{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:var(--muted)}
@@ -341,8 +380,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .dlg-head{padding:1rem 1.25rem;border-bottom:1px solid var(--line);
   display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
 .dlg-body{padding:1rem 1.25rem;max-height:66vh;overflow:auto}
-.toolsnote{font-size:.8125rem;line-height:1.5;padding:.6rem .8rem;border:1px solid var(--line);
-  background:var(--card);border-radius:8px;margin:.2rem 0 .75rem;max-width:75ch}
+.toolsnote{font-size:.8125rem;line-height:1.5;color:var(--muted);margin:1rem 0 0;max-width:75ch}
+.toolsnote summary{cursor:pointer}
+.toolgroup h4{margin:1rem 0 .4rem;font-size:.875rem}
+.toolgroup .bar{margin-bottom:.6rem}
 .toolbar{flex-wrap:wrap}
 .toolcard{border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem;margin:.75rem 0;font-size:.875rem}
 .writingform label{display:block;margin:.35rem 0}
@@ -382,9 +423,7 @@ table.letters td.acts .act{padding:.15rem .55rem;font-size:.75rem}
    title needs; Open posting and Close stay put at the top right. */
 .dh-top{display:flex;gap:1rem;align-items:flex-start;width:100%}
 .dh-main{flex:1;min-width:0}
-.dh-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.dh-title{font-size:1.125rem;line-height:1.35;margin:.45rem 0 0;overflow-wrap:anywhere}
-.dh-btns{display:flex;gap:.4rem;flex:none}
+.dh-title{font-size:1.125rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
 #detail:focus{outline:none}
 /* The advert as read: headings, lists and paragraphs from plain text. */
 .advert.read{white-space:normal;max-width:78ch}
@@ -514,10 +553,10 @@ dialog{overflow:visible}
 .paste textarea{width:100%;min-height:12rem;margin:.5rem 0;box-sizing:border-box;
   font:inherit;font-size:.875rem}
 .copies{font-size:.75rem;padding:.05rem .45rem;border-radius:4px;
-  border:1px solid var(--line);color:var(--muted)}
+  background:var(--tint);color:var(--muted)}
 .judged{font-size:.75rem;padding:.05rem .45rem;border-radius:4px;white-space:nowrap;
-  border:1px solid var(--line);color:var(--muted)}
-.judged.last{color:var(--accent);border-color:var(--accent);font-weight:600}
+  background:var(--tint);color:var(--muted)}
+.judged.last{color:var(--nav-on-fg);background:var(--nav-on-bg);font-weight:500}
 .toast .go{margin-left:.5rem}
 .alsoat{width:100%;display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;
   margin-top:.45rem;font-size:.8125rem}
@@ -572,7 +611,7 @@ dialog{overflow:visible}
 .projform textarea{min-height:3.5rem;font-family:inherit}
 .projform input:not([type=hidden]){width:100%;box-sizing:border-box}
 .hint.warn{color:var(--warn)}
-/* Google Jobs for your titles: above the list, where it is seen, as chips. */
+/* Google Jobs for your titles, under the list, as chips. */
 .gjobs{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.1rem 0 .9rem;
   padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .gjobs .lead{font-size:.875rem;color:var(--fg);margin-right:.2rem}
@@ -637,6 +676,9 @@ dialog{overflow:visible}
 .cleanup .row{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;padding:.35rem 0}
 .aged{margin:.5rem 0}
 .aged p{margin:0 0 .45rem}
+/* The offer is one line; the step that lists what would go takes its room. */
+.aged.line{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;padding:.4rem .75rem;font-size:.875rem}
+.aged.line p{margin:0 auto 0 0}
 .cleanup .row + .row{border-top:1px solid var(--line);margin-top:.3rem;padding-top:.65rem}
 .check-inline{display:inline-flex;gap:.3rem;align-items:center;font-size:.875rem}
 #cl-result{margin-top:.5rem;font-size:.875rem}
@@ -652,10 +694,15 @@ button.act.danger.later:hover:not(:disabled){background:none;border-color:var(--
 .bar .endacts{display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto}
 #scanstate{margin-left:.25rem}
 button.danger:hover:not(:disabled){background:var(--bad);color:var(--bg)}
-.statusbar{width:100%;display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.5rem}
-.statusbar button.cur:disabled{color:var(--fg);background:var(--card);border-color:var(--c);
-  font-weight:500;opacity:1}
-.statusbar button.cur svg{color:var(--c)}
+/* The status, set where it is read. */
+.statuspick{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:6px;
+  background:var(--btn);padding-left:.6rem}
+.statuspick::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--c,var(--muted));flex:none}
+.statuspick select{border:0;background:none;padding:.35rem .4rem .35rem 0;font-size:.8125rem;font-weight:500}
+.statuspick:focus-within{border-color:var(--accent)}
+.dh-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;width:100%}
+.dh-note{width:100%;font-size:.8125rem}
+.dh-note .note{width:100%}
 .tabs button{background:none;border:1px solid var(--line);border-radius:999px;
   padding:.2rem .7rem;font:inherit;font-size:.8125rem;color:var(--muted);cursor:pointer}
 .tabs button.on{color:var(--accent);border-color:var(--accent)}
@@ -1004,18 +1051,14 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
 
   <section id="view-roles" class="has-split" hidden>
     <div class="bar">
-      <select id="status"></select>
-      <select id="scope">
+      <input type="search" id="q" placeholder="Search" aria-label="Search job posts by title or company">
+      <select id="status" aria-label="Status"></select>
+      <select id="f-rule" aria-label="Why it was dropped" hidden></select>
+      <select id="scope" aria-label="Which job posts">
         <option value="open">Open job posts</option>
         <option value="new">New since last scan</option>
         <option value="all">Including settled</option>
         <option value="dropped">Dropped by your filters</option>
-      </select>
-      <select id="posted" aria-label="Posted within">
-        <option value="">Posted any time</option>
-        <option value="2">Posted in the last 2 days</option>
-        <option value="7">Posted in the last week</option>
-        <option value="21">Posted in the last 3 weeks</option>
       </select>
       <select id="sort" aria-label="Sort job posts, or show the unscored ones">
         <option value="score:desc">Match: high to low</option>
@@ -1026,12 +1069,17 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <option value="ai_score:asc">AI score: low to high</option>
         <option value="unscored">Unscored only</option>
       </select>
-      <input type="search" id="q" placeholder="Search" aria-label="Search job posts by title or company">
+      <button data-icon="filter" class="act" id="f-open" aria-expanded="false" aria-controls="role-filters">Filters</button>
     </div>
     <!-- Narrow what is loaded, in the page: nothing here re-scans or changes
          a filter of the scan, except the age limit, which is a setting. -->
-    <div class="bar" id="role-filters">
-      <select id="f-rule" aria-label="Why it was dropped" hidden></select>
+    <div class="bar" id="role-filters" hidden>
+      <select id="posted" aria-label="Posted within">
+        <option value="">Posted any time</option>
+        <option value="2">Posted in the last 2 days</option>
+        <option value="7">Posted in the last week</option>
+        <option value="21">Posted in the last 3 weeks</option>
+      </select>
       <select id="f-mode" aria-label="Work arrangement">
         <option value="">Any arrangement</option>
         <option value="remote">Remote</option>
@@ -1068,10 +1116,9 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <option value="60">Hide posts older than 2 months</option>
         <option value="90">Hide posts older than 3 months</option>
       </select>
-      <button data-icon="x" class="act" id="f-clear" hidden>Clear filters</button>
     </div>
+    <div class="fchips" id="f-chips" hidden></div>
     <p class="count" id="count"></p>
-    <div class="gjobs" id="gjobs" hidden></div>
     <div class="cleanup aged" id="aged-roles" role="status" hidden></div>
     <!-- The list, and beside it the job post you chose, when the window is
          wide enough for both; narrower, a post opens in a window over the page. -->
@@ -1080,6 +1127,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <aside class="dpane" id="roles-pane" tabindex="-1" aria-label="The job post you chose"
         data-empty="Choose a job post to read it here."></aside>
     </div>
+    <div class="gjobs" id="gjobs" hidden></div>
   </section>
 
   <section id="view-apps" class="has-split" hidden>
@@ -2067,8 +2115,8 @@ function googleJobsUrl(title) {
     : place ? `${title} jobs ${place}` : `${title} jobs`;
   return 'https://www.google.com/search?udm=8&q=' + encodeURIComponent(words);
 }
-// Above the list, not after its last post: it was a small grey line at the
-// bottom of a long list, seen only by someone who scrolled to the end.
+// Under the list: "not finding it here?" is a question for someone who has
+// looked. With nothing to list it is the first thing under the filters.
 function drawGoogleJobs(empty) {
   const box = $('gjobs'), titles = ((cfg && cfg.titles_include) || []).slice(0, 6);
   box.hidden = !titles.length;
@@ -2386,14 +2434,36 @@ function passesFilters(r) {
   return true;
 }
 
+// The filters that are on, as [its words, how to take it off]. Status, scope,
+// sort and search are in view in the bar and need no chip.
 function filtersOn() {
-  return !!($('f-mode').value || $('f-poster').value || $('f-ai').value || $('f-place').value.trim() || $('f-dist').value ||
-            $('f-pay').value || $('f-paid').checked || (!$('f-rule').hidden && $('f-rule').value));
+  const picked = id => $(id).selectedOptions[0].textContent;
+  const on = [], unset = id => () => { $(id).value = ''; };
+  if ($('posted').value) on.push([picked('posted'), unset('posted')]);
+  for (const id of ['f-mode', 'f-poster', 'f-ai']) if ($(id).value) on.push([
+    id === 'f-mode' && $(id).value === 'none' ? 'Arrangement not stated' : picked(id), unset(id)]);
+  if ($('f-place').value.trim()) on.push([$('f-place').value.trim(), unset('f-place')]);
+  if ($('f-dist').value) on.push([`Within ${$('f-dist').value} ${$('f-units').textContent}`, unset('f-dist')]);
+  if ($('f-pay').value) on.push([`Pay at least ${Number($('f-pay').value).toLocaleString()} ${$('f-cur').textContent}`, unset('f-pay')]);
+  if ($('f-paid').checked) on.push(['Pay stated only', () => { $('f-paid').checked = false; }]);
+  return on;
 }
 
-$('f-clear').onclick = () => {
-  for (const id of ['f-mode', 'f-poster', 'f-ai', 'f-place', 'f-dist', 'f-pay', 'f-rule']) $(id).value = '';
-  $('f-paid').checked = false; drawRoles();
+function drawFilterChips() {
+  const on = filtersOn(), box = $('f-chips');
+  $('f-open').textContent = on.length ? `Filters (${on.length})` : 'Filters';
+  box.hidden = !on.length;
+  box.innerHTML = on.map(([words], i) => `<button type="button" class="fchip" data-chip="${i}"
+      aria-label="Remove filter: ${esc(words)}">${esc(words)} ×</button>`).join('')
+    + '<button type="button" class="act linkish" id="f-clear">Clear filters</button>';
+  box.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { on[+b.dataset.chip][1](); drawRoles(); });
+  $('f-clear').onclick = () => { on.forEach(([, off]) => off()); drawRoles(); };
+}
+
+$('f-open').onclick = () => {
+  const show = $('role-filters').hidden;
+  $('role-filters').hidden = !show;
+  $('f-open').setAttribute('aria-expanded', show);
 };
 
 function drawDropped() {
@@ -2420,12 +2490,8 @@ function droppedCard(r) {
     r.pay_top != null ? `${r.pay_currency} ${Math.round(r.pay_top).toLocaleString()}` : '',
     platformName(r.platform), r.seen ? 'Last dropped ' + r.seen : ''];
   return `<div class="role" id="d-${r.uid}">
-    <div class="head">
-      <span class="title">${esc(r.title)}</span>
-      ${ageTag(r.age)}
-      <span class="pill" style="--c:#6b7280">Dropped</span>
-    </div>
-    <div class="meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join('')}</div>
+    <div class="head"><span class="title">${esc(r.title)}</span>${ageTag(r.age)}</div>
+    <div class="facts">${meta.filter(Boolean).map(esc).join(' · ')}</div>
     <div class="why"><b>${esc(cap(RULE_WORDS[r.rule] || r.rule))}:</b> ${esc(r.reason)}</div>
     <div class="acts">
       <button data-icon="external-link" class="act" data-url="${esc(r.url)}"
@@ -2464,13 +2530,15 @@ async function offerAged(id) {
     t.stale && `${t.stale} stale (over ${d.older_days} days, may be filled)`,
     t.ghost && `${t.ghost} ghost listings (already hidden)`].filter(Boolean);
   const n = d.count.toLocaleString(), posts = d.count === 1 ? 'job post' : 'job posts';
-  box.innerHTML = `<p><b>${n} ${posts} you have not acted on ${d.count === 1 ? 'is' : 'are'} risky or stale:</b>
-      ${esc(parts.join(', '))}. They stay listed, ranked lower, unless you remove them.</p>
+  box.classList.add('line');
+  box.innerHTML = `<p title="They stay listed, ranked lower, unless you remove them."><b>${n} old ${posts}</b>
+      you have not acted on: ${esc(parts.join(', '))}.</p>
     <button data-icon="trash-2" class="act danger later" data-go>Remove ${n} ${posts}</button>
     <button data-icon="x" class="act" data-no>Not now</button>`;
   box.hidden = false;
   box.querySelector('[data-no]').onclick = () => { agedDismissed[id] = d.count; box.hidden = true; };
   box.querySelector('[data-go]').onclick = () => {
+    box.classList.remove('line');
     const copies = d.copies > d.count ? ` with their ${(d.copies - d.count).toLocaleString()} grouped copies` : '';
     box.innerHTML = `<p><b>${n} ${posts}</b>${copies} will be deleted, for example:</p>
       <ul>${d.sample.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -2521,7 +2589,7 @@ function mixSources(list, field) {
 }
 
 function drawRoles(d = rolesMeta) {
-  $('f-clear').hidden = !filtersOn();
+  drawFilterChips();
   if ($('scope').value === 'dropped') return drawDropped();
   const q = $('q').value.toLowerCase();
   // A post with no date cannot be said to be recent, so a "posted within"
@@ -2593,40 +2661,41 @@ function judgedTag(r) {
     last ? ', in its last run' : ''}">${last ? 'Judged in the last run' : 'Judged ' + esc(shortDay(r.ai_at))}</span>`;
 }
 
+// Flags whose words are elsewhere on the card or in the Fit score's own box.
+const SAID_ELSEWHERE = f => /^(arrangement not stated|posting date not stated|fit: |posted \d|first seen \d)/.test(f);
+
 function card(r) {
   const colour = COLOURS[r.status] || '#6b7280';
-  const meta = [r.company, r.location, r.distance, cap(r.work_mode), cap(r.salary),
-                platformName(r.platform), r.first_seen ? 'First seen ' + r.first_seen : ''];
+  const place = [r.location, r.distance ? `(${r.distance})` : ''].filter(Boolean).join(' ');
+  const facts = [r.company, place, cap(r.salary), cap(r.work_mode)].filter(Boolean);
+  const rest = [platformName(r.platform), r.first_seen ? 'first seen ' + r.first_seen : ''].filter(Boolean).join(', ');
   // Dealbreakers and fit scoring both read the advert body; this number is
   // the difference between a screened role and a guess.
   const thin = r.advert_chars && r.advert_chars <= THIN_ADVERT
-    ? `<span class="thin">Advert is only ${r.advert_chars} chars, too short to screen</span>` : '';
-  const flags = (r.flags || []).map(f => `<span class="flag w">${esc(flagLabel(f))}</span>`).join('');
-  const opts = STATUSES.map(s =>
-    `<option value="${s}"${s === r.status ? ' selected' : ''}>${cap(s)}</option>`).join('');
+    ? `<span class="thin" title="Only ${r.advert_chars} characters were stored. Open it to paste the full advert.">Advert too short to screen</span>` : '';
+  const flags = (r.flags || []).filter(f => !SAID_ELSEWHERE(f)).map(flagLabel);
+  const key = flags.length ? `<span class="key" title="${esc(flags.join('\n'))}">${esc(flags[0])}${
+    flags.length > 1 ? ` +${flags.length - 1}` : ''}</span>` : '';
+  // The score the list is sorted by, and the AI's; the third is in the post.
+  const byFit = $('sort').value.startsWith('fit');
+  const quick = (icon, label, js, more = '') => `<button type="button" class="act" data-icon="${icon}"
+    title="${label}" aria-label="${label}: ${esc(r.title)}" ${more} onclick="${js}"></button>`;
   return `<div class="role${r.uid === chosen() ? ' on' : ''}" id="r-${r.uid}" data-uid="${r.uid}" onclick="cardClick(event, '${r.uid}')">
     <div class="head">
-      ${matchTag(r.score, r.parts)}
-      ${fitTag(r.fit, r.parts)}
-      ${aiTag(r.ai)}
-      ${judgedTag(r)}
-      <span class="title" onclick="openRole('${r.uid}')">${esc(r.title)}</span>
-      ${ageTag(r.age)}
-      ${recrTag(r.poster)}
-      <span class="pill" style="--c:${colour}">${esc(cap(r.status))}</span>
-      ${r.copies > 1 ? `<span class="copies" title="Posted in ${r.copies} places. Open it to see every link.">+${r.copies - 1} ${r.copies === 2 ? 'copy' : 'copies'}</span>` : ''}
+      <span class="title" role="button" tabindex="0" onclick="openRole('${r.uid}')"
+        onkeydown="if(event.key==='Enter')openRole('${r.uid}')">${esc(r.title)}</span>
+      <span class="scores">${byFit ? fitTag(r.fit, r.parts) : matchTag(r.score, r.parts)}${aiTag(r.ai)}</span>
     </div>
-    <div class="meta">${listingTag(r.listing)}${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join('')}${thin}</div>
-    ${flags ? `<div class="flags">${flags}</div>` : ''}
+    <div class="facts" title="${esc(rest)}">${facts.map(esc).join(' · ')}</div>
     ${overlapBox(r.overlap, false)}
-    <div class="acts">
-      <button data-icon="eye" class="act open" onclick="openRole('${r.uid}')">Open</button>
-      <button data-icon="star" class="act" onclick="act('${r.uid}','interested')">Interested</button>
-      <button data-icon="external-link" class="act" data-url="${esc(r.url)}" onclick="apply('${r.uid}', this.dataset.url, this)">Apply</button>
-      <button data-icon="skip-forward" class="act" onclick="act('${r.uid}','skipped')">Skip</button>
-      <select onchange="act('${r.uid}', this.value)">${opts}</select>
-      <input class="note" value="${esc(r.note)}" placeholder="Note (Enter saves)"
-        onkeydown="if(event.key==='Enter')act('${r.uid}', null, this.value)">
+    <div class="signs">
+      <span class="pill" style="--c:${colour}">${esc(cap(r.status))}</span>
+      ${ageTag(r.age)}${listingTag(r.listing)}${recrTag(r.poster)}${judgedLast(r) ? judgedTag(r) : ''}
+      ${r.copies > 1 ? `<span class="copies" title="Posted in ${r.copies} places. Open it to see every link.">+${r.copies - 1} ${r.copies === 2 ? 'copy' : 'copies'}</span>` : ''}
+      ${thin || key}
+      <span class="quick">${r.status === 'interested' ? '' : quick('star', 'Interested', `act('${r.uid}','interested')`)}
+        ${quick('external-link', 'Apply', `apply('${r.uid}', this.dataset.url, this)`, `data-url="${esc(r.url)}"`)}
+        ${quick('skip-forward', 'Skip', `act('${r.uid}','skipped')`)}</span>
     </div></div>`;
 }
 
@@ -2646,8 +2715,10 @@ async function act(uid, status, note) {
 function apply(uid, url, btn) {
   const r = roles.find(x => x.uid === uid);
   if (btn && r && (r.overlap || []).length && !btn.classList.contains('armed')) {
+    // The card's button is an icon alone: put back what it said before.
+    const said = btn.textContent.trim();
     btn.classList.add('armed'); btn.textContent = 'Apply anyway?';
-    setTimeout(() => { btn.classList.remove('armed'); btn.textContent = 'Apply'; }, 4000);
+    setTimeout(() => { btn.classList.remove('armed'); btn.textContent = said; }, 4000);
     return;
   }
   openOut(url); act(uid, 'applied');
@@ -2776,7 +2847,7 @@ function closeDetail() {
 // do their own thing.
 function cardClick(e, uid) {
   if (e.target.closest('button, a, select, input, textarea, label, .badge, .title')) return;
-  if (detailPane()) openRole(uid);
+  openRole(uid);
 }
 
 function openPosting() {
@@ -2935,53 +3006,71 @@ async function skipEmployer(company) {
   if (await saveList('skip_employers', [...have, company], 'msg-skip')) closeDetail();
 }
 
+// A button that opens a list of actions. `items`: its buttons, as HTML.
+const menu = (label, items, {icon = '', cls = '', end = false} = {}) => `<details class="menu${end ? ' end' : ''}">
+  <summary class="${cls}">${icon ? svgBi(icon) : ''}${esc(label)}<svg class="car" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="items">${items}</div></details>`;
+const svgBi = name => `<svg class="bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+// One menu open at a time; a choice, a click elsewhere or Escape closes it.
+document.addEventListener('click', e => {
+  document.querySelectorAll('details.menu[open]').forEach(m => {
+    if (!m.contains(e.target) || e.target.closest('.items button')) m.open = false;
+  });
+});
+document.addEventListener('keydown', e => {
+  const open = e.key === 'Escape' && document.querySelector('details.menu[open]');
+  // Escape also closes the window the menu is in: once for each.
+  if (open) { e.preventDefault(); open.open = false; open.querySelector('summary').focus(); }
+});
+
+// The advert's own actions, run from the header whichever tab is showing.
+function fromAdvert(then) { if (detailTab !== 'advert') drawDetail('advert'); then(); }
+function showPaste() { $('paste-box').hidden = false; $('paste-text').focus(); }
+function editNote(btn) {
+  const box = $('dlg-head').querySelector('.dh-note');
+  btn.hidden = true; box.hidden = false; box.querySelector('input').focus();
+}
+
 function drawDetail(tab) {
   const d = detail;
   detailTab = tab;
   const gen = k => `<button class="act spend" data-icon="${TAB_ICON[k] || 'file-text'}" ${hasClaude ? '' : 'disabled'}
     onclick="generate('${d.uid}','${k}')">${esc(cap(tabLabel(k)))}</button>`;
+  // new and viewed are recorded for you: listed only while they are the status.
+  const statuses = STATUSES.filter(s => (s !== 'new' && s !== 'viewed') || s === d.status);
   $('dlg-head').innerHTML = `
     <div class="dh-top">
       <div class="dh-main">
-        <div class="dh-badges">
-          ${matchTag(d.score == null ? null : Math.round(d.score), d.parts)}
-          ${fitTag(d.fit == null ? null : Math.round(d.fit), d.parts)}
-          ${aiTag(d.ai)}
-          ${d.ai ? fbButtons(d.ai.ai_output_id, d.ai.feedback, 'Was the AI verdict useful?', true) : ''}
-          <span class="pill" style="--c:${COLOURS[d.status] || '#6b7280'}">${esc(cap(d.status))}</span>
-        </div>
         <h2 class="dh-title" id="detail-title">${esc(d.title)}</h2>
+        <div class="facts">${listingTag(d.listing, true)} ${[d.company, d.location, cap(d.work_mode), platformName(d.platform),
+          d.advert_chars <= THIN_ADVERT ? `Advert only ${Number(d.advert_chars).toLocaleString()} characters` : '']
+          .filter(Boolean).map(esc).join(' · ')}</div>
       </div>
-      <div class="dh-btns">
-        <button data-icon="send" class="act main" data-url="${esc(d.url)}" onclick="apply('${d.uid}', this.dataset.url, this)"
-          title="Opens the posting and marks it applied">Apply</button>
-        <button data-icon="external-link" class="act" onclick="openPosting()">Open posting</button>
-        <button data-icon="x" class="act" onclick="closeDetail()">Close</button>
-      </div>
+      <button data-icon="x" class="act" onclick="closeDetail()">Close</button>
     </div>
-    <div class="meta" style="width:100%">${
-      listingTag(d.listing, true) + [d.company, d.location, cap(d.work_mode), platformName(d.platform),
-       `Advert ${Number(d.advert_chars).toLocaleString()} chars`].filter(Boolean)
-        .map(m => `<span>${esc(m)}</span>`).join('')}</div>
-    ${(d.copies || []).length ? `<div class="alsoat"><span class="hint">Also posted at</span>${
-      d.copies.map(c => `<a href="${esc(webHref(c.url))}" data-url="${esc(c.url)}"
-        onclick="event.preventDefault(); openOut(this.dataset.url)"
-        title="${esc(cap(c.note || 'not checked yet'))} · last listed ${esc(c.last_seen)} · advert ${c.advert_chars} chars">${
-        esc(platformName(c.platform))}${c.listing ? ' ' + listingTag({state: c.listing, note: c.note, checked_at: ''}, true) : ''}</a>`).join('')
-    }<span class="hint">A status set here applies to every copy.</span></div>` : ''}
-    ${d.company ? `<div class="hint skipemp" style="width:100%">Never want posts from ${esc(d.company)}?
-      <button type="button" class="act linkish" data-company="${esc(d.company)}"
-        onclick="skipEmployer(this.dataset.company)">Skip this employer</button></div>` : ''}
-    ${d.poster && d.poster.agency ? `<div class="hint" style="width:100%">Posted by a recruitment
-      firm: ${esc(d.poster.why)}. The employer may be named in the advert, or only to you.</div>` : ''}
-    ${overlapBox(d.overlap, true)}
-    <div class="statusbar">${
-      // new and viewed are recorded for you; these are the ones you decide.
-      STATUSES.filter(s => s !== 'new' && s !== 'viewed').map(s => s === d.status
-        ? `<button class="act cur" data-icon="${STATUS_ICON[s] || 'circle-dot'}" style="--c:${COLOURS[s] || '#6b7280'}" disabled>${cap(s)}</button>`
-        : `<button class="act" data-icon="${STATUS_ICON[s] || 'circle-dot'}" onclick="act('${d.uid}','${s}')">${cap(s)}</button>`).join('')}
-      <input class="note" value="${esc(d.note)}" placeholder="Note (Enter saves)" aria-label="Your note on this job post"
-        onkeydown="if(event.key==='Enter')act('${d.uid}', null, this.value)"></div>`;
+    <div class="dh-row">
+      <span class="scores">${matchTag(d.score == null ? null : Math.round(d.score), d.parts)}${
+        fitTag(d.fit == null ? null : Math.round(d.fit), d.parts)}${aiTag(d.ai)}</span>
+      ${d.ai ? fbButtons(d.ai.ai_output_id, d.ai.feedback, 'Was the AI verdict useful?', true) : ''}
+    </div>
+    <div class="dh-row">
+      <span class="statuspick" style="--c:${COLOURS[d.status] || '#6b7280'}"><select aria-label="Status of this job post"
+        onchange="act('${d.uid}', this.value)">${statuses.map(s =>
+          `<option value="${s}"${s === d.status ? ' selected' : ''}>${cap(s)}</option>`).join('')}</select></span>
+      <button data-icon="send" class="act main" data-url="${esc(d.url)}" onclick="apply('${d.uid}', this.dataset.url, this)"
+        title="Opens the posting and marks it applied">Apply</button>
+      <button data-icon="external-link" class="act" onclick="openPosting()">Open posting</button>
+      ${menu('More', `<button type="button" class="act" data-icon="circle-check" onclick="fromAdvert(() => roleJob('check','${d.uid}'))">Check if still open</button>
+        <button type="button" class="act" data-icon="pen-line" onclick="fromAdvert(showPaste)">Replace the advert</button>
+        ${d.company ? `<button type="button" class="act" data-icon="skip-forward" data-company="${esc(d.company)}"
+          onclick="skipEmployer(this.dataset.company)">Skip this employer<small>Never show posts from ${esc(d.company)}</small></button>` : ''}`)}
+      ${d.note ? '' : `<button type="button" class="act linkish" onclick="editNote(this)">+ Add note</button>`}
+    </div>
+    <div class="dh-note" ${d.note ? '' : 'hidden'}><input class="note" value="${esc(d.note)}" placeholder="Note (Enter saves)"
+      aria-label="Your note on this job post" onkeydown="if(event.key==='Enter')act('${d.uid}', null, this.value)"></div>
+    ${overlapBox(d.overlap, true)}`;
 
   // AI tool results live together under one tab rather than a tab each.
   const tabs = [...(d.application && d.application.is_application ? ['application'] : []),
@@ -2990,30 +3079,10 @@ function drawDetail(tab) {
   const tabsBar = `<div class="tabs">${uniq.map(t =>
       `<button class="${t === tab ? 'on' : ''}" data-icon="${TAB_ICON[t] || 'file-text'}" onclick="drawDetail('${t}')">${esc(cap(tabLabel(t)))}</button>`).join('')}
     </div>`;
-  // The AI's buttons belong to the AI tools tab, not above the advert.
-  const aiBars = `<div class="bar">${!hasClaude
-      ? '<span class="hint">The claude CLI is not on PATH, so drafting is unavailable. Everything else works.</span>'
-      : 'Draft: ' + ['screen','cv','cover_letter'].map(gen).join(' ')}</div>
-    <div class="bar">
-      <button data-icon="cpu" class="act spend" onclick="roleJob('judge','${d.uid}')"
-        title="${esc(aiLabel || 'set up a model on the AI page')}">${d.ai ? 'Ask AI again' : 'Ask AI'}</button>
-      <button data-icon="pen-line" class="act spend" onclick="roleJob('letter','${d.uid}','cover_letter')"
-        title="${esc(aiLabel ? `${aiLabel} writes it from your resume and this advert, then checks its claims` : 'set up a model on the AI page')}">Write cover letter (AI)</button>
-      <button data-icon="file-user" class="act spend" onclick="roleJob('tailor','${d.uid}','tailored_resume')"
-        title="${esc(aiLabel ? `${aiLabel} rewrites your resume for this advert in the ATS template, then checks its claims` : 'set up a model on the AI page')}">Write tailored resume (AI)</button>
-      <button data-icon="file-search" class="act spend" onclick="roleJob('review','${d.uid}','resume_review')"
-        title="${esc(aiLabel ? `${aiLabel} reviews your resume against this advert` : 'set up a model on the AI page')}">Review resume for this post</button>
-      <button data-icon="messages-square" class="act spend" onclick="roleJob('prep','${d.uid}','interview_prep')"
-        title="${esc(aiLabel ? `${aiLabel} writes likely questions with answer points from your resume, and gaps to prepare` : 'set up a model on the AI page')}">Interview prep (AI)</button>
-      <button data-icon="send" class="act spend" onclick="roleJob('message','${d.uid}','recruiter_message')"
-        title="${esc(aiLabel ? `${aiLabel} writes a short message to a recruiter; you send it yourself` : 'set up a model on the AI page')}">Recruiter message (AI)</button>
-      <span id="rolejob" class="hint"></span>
-    </div>`;
   let body = tabsBar;
 
   if (tab === 'tools') {
-    $('dlg-body').innerHTML = body + aiBars + toolsIntro(d.uid) + '<div id="tools-out"><p class="empty">Loading…</p></div>'
-      + '<div class="writingbox" id="writing-post"></div>';
+    $('dlg-body').innerHTML = body + toolButtons(d, gen);
     drawTools(d.uid);
     return;
   }
@@ -3023,11 +3092,23 @@ function drawDetail(tab) {
     return;
   }
   if (tab === 'ats') {
-    $('dlg-body').innerHTML = body + '<div id="ats-out"><p class="empty">Loading…</p></div>';
-    drawAts(d.uid);
+    $('dlg-body').innerHTML = body + `<div id="ats-out"><p class="empty">Loading…</p></div>
+      <div class="bar" style="margin-top:1rem"><button data-icon="search" class="act spend" onclick="toolJob('${d.uid}','keywords')"
+        title="Ten terms the AI expects a tracking system to look for in this advert, found or missing in your resume">Keyword ideas (AI)</button>
+        <span id="tooljob" class="hint" aria-live="polite"></span></div>
+      <div id="ats-ideas"></div>`;
+    drawAts(d.uid); drawTools(d.uid, ['keywords'], $('ats-ideas'));
     return;
   }
   if (tab === 'advert') {
+    body += d.poster && d.poster.agency ? `<p class="hint" style="margin-top:0">Posted by a recruitment
+      firm: ${esc(d.poster.why)}. The employer may be named in the advert, or only to you.</p>` : '';
+    body += (d.copies || []).length ? `<div class="alsoat"><span class="hint">Also posted at</span>${
+      d.copies.map(c => `<a href="${esc(webHref(c.url))}" data-url="${esc(c.url)}"
+        onclick="event.preventDefault(); openOut(this.dataset.url)"
+        title="${esc(cap(c.note || 'not checked yet'))} · last listed ${esc(c.last_seen)} · advert ${c.advert_chars} chars">${
+        esc(platformName(c.platform))}${c.listing ? ' ' + listingTag({state: c.listing, note: c.note, checked_at: ''}, true) : ''}</a>`).join('')
+    }<span class="hint">A status set here applies to every copy.</span></div>` : '';
     body += (d.flags || []).length
       ? `<div class="flags" style="margin-bottom:.6rem">${
           d.flags.map(f => `<span class="flag w">${esc(flagLabel(f))}</span>`).join('')}</div>` : '';
@@ -3036,13 +3117,9 @@ function drawDetail(tab) {
     // person reading the posting in a browser can copy it.
     const thinAd = d.advert_chars <= THIN_ADVERT;
     body += `<div class="advbar">
-      <button data-icon="pen-line" class="act${thinAd ? ' primary' : ''}"
-        onclick="const p = document.getElementById('paste-box'); p.hidden = !p.hidden;
-                 if (!p.hidden) document.getElementById('paste-text').focus()">${
-        thinAd ? 'Paste the full advert' : 'Replace the advert'}</button>
-      <button data-icon="circle-check" class="act" onclick="roleJob('check','${d.uid}')">Check if still open</button>
-      <span id="rolejob" class="hint"></span>
-      ${thinAd ? `<span class="hint">Only ${d.advert_chars} characters were stored, too few to screen.</span>` : ''}
+      ${thinAd ? `<button data-icon="pen-line" class="act primary" onclick="showPaste()">Paste the full advert</button>
+        <span class="hint">Only ${d.advert_chars} characters were stored, too few to screen.</span>` : ''}
+      <span id="rolejob" class="hint" aria-live="polite"></span>
     </div>
     <div class="paste" id="paste-box" hidden>
       <textarea id="paste-text" placeholder="Open the posting, select all of the job description, copy, paste here"></textarea>
@@ -3429,23 +3506,39 @@ async function roleJob(which, uid, tab, direct) {
 // The model edits; you are the author. Every result says how it was checked:
 // items the script could not find where the model said were dropped, the
 // humanizer's tells that remain, and the hallucination check.
-function toolsIntro(uid) {
-  const local = /^Ollama/.test(aiLabel || '');
-  return `<div class="toolsnote">
-    <b>You are the author; the AI is an editor.</b> Take only what is true, in your own
-    words. Read the result aloud, and be ready to speak to every line in an interview.
-    Some employers set rules on using AI in an application: check theirs.
-    ${agentOn && !agentFallback ? 'Your coding agent does these: each button says what to ask it, ready to copy.'
-      : aiLabel ? (local ? `${esc(aiLabel)} runs on this machine: nothing is sent anywhere.`
-      : `${esc(aiLabel)} is a hosted model: your email, phone number and profile links are removed before anything is sent.`)
-      : 'Set up a model on the AI page to use these.'}</div>
-  <div class="bar toolbar">
-    <button data-icon="pen-line" class="act spend" onclick="toolJob('${uid}','resume_edits')">Tailor my resume</button>
-    <button data-icon="search" class="act spend" onclick="toolJob('${uid}','keywords')"
-      title="The AI's ten terms a tracking system would look for, found or missing in your resume. The ATS match tab scores the same advert by script, for free">Keyword ideas (AI)</button>
-    <button data-icon="lightbulb" class="act spend" onclick="toolJob('${uid}','highlight')">Skills to highlight</button>
-    <button data-icon="messages-square" class="act spend" onclick="toolJob('${uid}','feedback')">Recruiter feedback</button>
-    <span id="tooljob" class="hint"></span>
+// Grouped by what you are doing, and tools that do nearly the same thing
+// share a button that says how they differ (17 buttons in 4 rows, 2026-12).
+function toolButtons(d, gen) {
+  const uid = d.uid, local = /^Ollama/.test(aiLabel || '');
+  const by = what => esc(aiLabel ? `${aiLabel} ${what}` : 'set up a model on the AI page');
+  const job = (which, tab, icon, label, small, what) => `<button type="button" data-icon="${icon}" class="act spend"
+    onclick="roleJob('${which}','${uid}','${tab}')" title="${by(what)}">${label}${small ? `<small>${small}</small>` : ''}</button>`;
+  const tool = (kind, icon, label, small) => `<button type="button" data-icon="${icon}" class="act spend"
+    onclick="toolJob('${uid}','${kind}')">${label}${small ? `<small>${small}</small>` : ''}</button>`;
+  const prep = (kind, icon, label, small) => `<button type="button" data-icon="${icon}" class="act spend"
+    onclick="writingForm('writing-post','${kind}')">${label}${small ? `<small>${small}</small>` : ''}</button>`;
+  return `<div class="bar"><button data-icon="cpu" class="act spend" onclick="roleJob('judge','${uid}')"
+      title="${esc(aiLabel || 'set up a model on the AI page')}">${d.ai ? 'Ask AI again' : 'Ask AI'}</button>
+      <span class="hint">Is this job worth applying to?</span></div>
+  <span id="rolejob" class="hint" aria-live="polite"></span><span id="tooljob" class="hint" aria-live="polite"></span>
+  <div class="toolgroup"><h4>Write</h4><div class="bar">
+    ${menu('Tailor resume',
+      job('tailor', 'tailored_resume', 'file-user', 'Write tailored resume (AI)', 'A new resume for this post, as PDF and Word', 'rewrites your resume for this advert in the ATS template, then checks its claims')
+      + tool('resume_edits', 'pen-line', 'Tailor my resume', 'Suggested edits to your own resume; you tick the ones to keep')
+      + prep('prep_tailoring', 'clipboard-check', 'Tailoring report', 'What the advert asks for, and where your resume shows it'),
+      {icon: 'file-user', cls: 'spend'})}
+    ${job('letter', 'cover_letter', 'mail', 'Write cover letter (AI)', '', 'writes it from your resume and this advert, then checks its claims')}
+    ${menu('Message someone',
+      job('message', 'recruiter_message', 'send', 'Recruiter message (AI)', 'About this job, to the recruiter or hiring manager', 'writes a short message to a recruiter; you send it yourself')
+      + prep('prep_outreach', 'messages-square', 'Outreach message', 'To someone who works there, asking one small thing'),
+      {icon: 'send', cls: 'spend'})}
+  </div></div>
+  <div class="toolgroup"><h4>Improve my resume</h4><div class="bar">
+    ${menu('Review my resume',
+      job('review', 'resume_review', 'file-search', 'Review resume for this post', 'What to change, line by line', 'reviews your resume against this advert')
+      + tool('feedback', 'messages-square', 'Recruiter feedback', 'Strengths and gaps, as this recruiter would see them'),
+      {icon: 'file-search', cls: 'spend'})}
+    ${tool('highlight', 'lightbulb', 'Skills to highlight')}
   </div>
   <details class="paste" id="ownwords-wrap">
     <summary>Your own words into resume edits</summary>
@@ -3464,7 +3557,25 @@ function toolsIntro(uid) {
       <button data-icon="refresh-cw" class="act spend" onclick="toolJob('${uid}','revise')">Revise: 5 versions</button>
       <button data-icon="messages-square" class="act spend" onclick="toolJob('${uid}','feedback', true)">Recruiter feedback on this letter</button>
     </div>
-  </details>`;
+  </details></div>
+  <div class="toolgroup"><h4>Interview and after</h4><div class="bar">
+    ${job('prep', 'interview_prep', 'messages-square', 'Interview prep (AI)', '', 'writes likely questions with answer points from your resume, and gaps to prepare')}
+    ${prep('prep_star', 'star', 'Interview story (STAR)')}
+    ${prep('prep_thank_you', 'mail', 'Thank-you email')}
+    ${prep('prep_offer', 'award', 'Offer negotiation')}
+  </div></div>
+  <div class="writingbox" id="writing-post"></div>
+  <div id="tools-out"><p class="empty">Loading…</p></div>
+  ${hasClaude ? `<details class="paste"><summary>Drafts through Claude Code</summary>
+    <div class="bar" style="margin:.4rem 0 0">${['screen','cv','cover_letter'].map(gen).join(' ')}</div></details>` : ''}
+  <details class="toolsnote"><summary>${agentOn && !agentFallback ? 'Your coding agent does these: each button says what to ask it'
+      : aiLabel ? `Using ${esc(aiLabel)}${local ? ', on this machine' : ', a hosted model'}. Read every draft before you send it`
+      : 'Set up a model on the AI page to use these'}</summary>
+    <b>You are the author; the AI is an editor.</b> Take only what is true, in your own
+    words. Read the result aloud, and be ready to speak to every line in an interview.
+    Some employers set rules on using AI in an application: check theirs.
+    ${aiLabel ? (local ? 'Nothing is sent anywhere.'
+      : 'Your email, phone number and profile links are removed before anything is sent.') : ''}</details>`;
 }
 
 // What to ask a coding agent for each AI tool, when it is the only reader
@@ -3496,7 +3607,7 @@ async function toolJob(uid, kind, withText) {
     return;
   }
   $('tooljob').textContent = 'The AI is working; the result appears below when it is done…';
-  detailTab = 'tools';
+  detailTab = kind === 'keywords' ? 'ats' : 'tools';
   const r = await api('/api/tool', {method: 'POST', body: form({uid, kind, text})});
   if (!r.ok) { const why = cap(await r.text()); $('tooljob').textContent = ''; toast(why, 'err'); }
 }
@@ -3545,14 +3656,13 @@ const q = text => `<q>${esc(text)}</q>`;
 const figs = f => (f || []).length ? `<div class="chk bad">Adds a figure your text does not have: ${esc(f.join(', '))}</div>` : '';
 
 let toolData = {};
-async function drawTools(uid) {
-  drawWriting('writing-post', uid);
+async function drawTools(uid, order = ['own_words', 'resume_edits', 'highlight', 'feedback', 'revise'], out = $('tools-out')) {
+  if (out.id === 'tools-out') drawWriting('writing-post', uid);
   const r = await api('/api/tools?uid=' + uid);
-  if (!$('tools-out')) return;
-  if (!r.ok) { $('tools-out').innerHTML = `<p class="err">${esc(await r.text())}</p>`; return; }
+  if (!out.isConnected) return;
+  if (!r.ok) { out.innerHTML = `<p class="err">${esc(await r.text())}</p>`; return; }
   const d = await r.json();
   toolData = d.tools;
-  const order = ['own_words', 'resume_edits', 'keywords', 'highlight', 'feedback', 'revise'];
   const cards = order.filter(k => d.tools[k]).map(k => {
     const t = d.tools[k], x = t.data || {};
     let inner = '';
@@ -3605,7 +3715,7 @@ async function drawTools(uid) {
       <span class="hint">${esc(t.model || '')} · ${esc((t.created_at || '').slice(0, 16).replace('T', ' '))}</span></div>
       ${checks(t)}${inner}</section>`;
   });
-  $('tools-out').innerHTML = cards.join('') || '<p class="hint">No results yet for this job post. Pick a tool above.</p>';
+  out.innerHTML = cards.join('');
 }
 
 // The writing and preparing tools (ai/prep.py): a button each, a small form
@@ -3620,8 +3730,8 @@ async function drawWriting(box, uid) {
   const d = await r.json();
   const tools = d.catalog.filter(t => t.post === !!uid);
   writingData[box] = {uid, tools, results: d.results};
-  el.innerHTML = `${uid ? '<h4 style="margin-top:1rem">Prepare</h4>' : ''}
-    <div class="bar toolbar">${tools.map(t => `<button type="button" class="act spend" data-icon="pen-line"
+  // A job post's buttons are in the tab's own groups (toolButtons).
+  el.innerHTML = `<div class="bar toolbar">${uid ? '' : tools.map(t => `<button type="button" class="act spend" data-icon="pen-line"
       data-writing="${esc(t.kind)}" title="${esc(t.blurb)}">${esc(t.label)}</button>`).join('')}
       <span class="hint" id="${box}-state"></span></div>
     <div id="${box}-form"></div>
@@ -3646,6 +3756,8 @@ function writingCard(box, t, res) {
 }
 
 function writingForm(box, kind) {
+  // The job post's buttons are drawn before their forms have loaded.
+  if (!writingData[box]) return;
   const w = writingData[box], t = w.tools.find(x => x.kind === kind);
   const prior = (w.results[kind] || {}).given || {};
   const field = f => `<label>${esc(f.label)}${f.long

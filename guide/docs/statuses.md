@@ -3,11 +3,9 @@
 ## Statuses
 
 A status is where you are with a job. jobdork sets the first two for you;
-the rest are yours. Set one with the buttons on a post
+the rest are yours. Set one with the small buttons on a post
 ([Job posts](job-posts.md#one-job-post)) or in its
 [window](job-window.md).
-
-![The status buttons in a job post's window](images/job-window-statuses.png)
 
 | Status | Means | Set by |
 |---|---|---|
