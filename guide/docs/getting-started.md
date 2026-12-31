@@ -78,5 +78,5 @@ if you closed the jobdork window while it ran.
 !!! tip "Change anything later"
     Every answer can be changed later on the [Search](search.md),
     [Resume](resume.md), [AI](ai.md) and [Sources](sources.md) pages.
-    **Start over** on the [Dashboard](dashboard.md) deletes everything and
+    **Start over** in [Settings](settings.md#delete-and-start-over) deletes everything and
     runs setup again.

@@ -13,7 +13,7 @@ on [Job posts](job-posts.md).
 A [coding agent](ai.md#coding-agent), and **Ask**, can change an
 application only with your OK: a new status, the next step and its date, a
 contact, the documents you sent or a note. Each change it asks for waits at
-the top of this page, with a count beside **My applications** in the menu:
+the top of this page, and is counted beside **My applications** in the menu:
 
 ![A change your coding agent asked for](images/applications-suggested.png)
 
@@ -30,8 +30,8 @@ reason. At most 25 suggestions wait at once, these and the
 
 ## Add a job post you applied to
 
-Applied somewhere jobdork did not find, or before you used it? Open
-**Add a job post you applied to** at the top. It is the same form as
+Applied somewhere jobdork did not find, or before you used it? Click
+**Add application** at the top: **Add a job post you applied to** opens. It is the same form as
 **Add a Job Post** on the [Sources](sources.md#add-a-job-post) page, with
 **I already applied** ticked: paste the job post's link, set the day (today,
 unless you change it; not a day still to come) and press **Add**. jobdork
@@ -74,7 +74,7 @@ saved), its [status](statuses.md#statuses), the day you applied, and the
 next step with its date. A next step past its date is red, with *past*.
 
 Click a row to see it. On a wide window it opens beside the list, as on Job
-posts; on a narrower one, in the [job post window](job-window.md). Either
+posts, and each job takes two lines; on a narrower one, in the [job post window](job-window.md). Either
 way it opens on its **Application** tab.
 
 ## The Application tab
@@ -91,7 +91,7 @@ wherever it is opened:
   on Tuesday, or *Follow up* in a week.
 - **Contact**: the recruiter or hiring manager, with an email address or
   a link (a LinkedIn profile, say).
-- **Documents sent**: which resume and cover letter you sent: one jobdork
+- **Documents sent** (click it to open): which resume and cover letter you sent: one jobdork
   wrote for this post (from its **AI tools** tab), or a file of yours.
   Under **Upload what you sent**, pick **Resume** or **Cover letter** and
   choose the file: it is kept with the post and chosen at once; uploading
@@ -101,7 +101,7 @@ wherever it is opened:
 **Save application** keeps the next step, the contact and the documents
 chosen. Everything stays on this computer.
 
-**Replies**: what came back short of a stage. Choose **Viewed notice**, **Recruiter
+**Replies** (click it to open): what came back short of a stage. Choose **Viewed notice**, **Recruiter
 call**, **Questionnaire** or **Other reply**, the day it came (today, unless
 you change it) and a note if you like, then **Add reply**. **Delete** removes
 one. Replies are counted on the [Dashboard](dashboard.md#your-applications);
@@ -116,7 +116,7 @@ when one job is posted in several places, every copy shares them.
 
 ## Review your rejections
 
-Open **Review your rejections** for what your newest rejections have in
+Click **Review rejections**, at the top of the page, for what your newest rejections have in
 common: up to ten of them, and five or more give a clearer picture. It is a
 checklist to work through, each line **Fine** or **Check**, not text to paste
 into your resume:
@@ -145,7 +145,8 @@ AI to make this.
 ## Follow-ups past their date
 
 When a next step's date has passed on an application still going, the menu
-shows how many beside **My applications**, in red, and the
+counts it beside **My applications**, in red (point at the number for what it
+adds up), and the
 [Dashboard](dashboard.md) says which, with **Open My applications**. Set a
 new date, or a new status, and it goes.
 
