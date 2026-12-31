@@ -6,45 +6,62 @@ here, from a schedule or from a terminal.
 
 ![The Dashboard](images/dashboard.png)
 
+It has three parts, chosen at the top:
+
+- **Overview**: the buttons, how your applications are going, and the last run
+  of each kind.
+- **Activity & Logs**: one run in full, its log, warnings and errors, and every
+  run before it.
+- **AI & Metrics**: the weeks behind it as numbers and charts, AI usage included.
+
 When a follow-up on one of [your applications](applications.md) is past its
 date, a note above the buttons says which, with **Open My applications**.
 
 ## Your applications
 
-Once you have applied to one job, two rows of figures show how your
+Once you have applied to one job, a row of figures shows how your
 applications are going:
 
 - **Applications**, and how many had any reply; **Interviews** and **Offers**
-  (each counted once it reached that stage); **Rejected or closed**; **No reply
-  yet**: still applied, with nothing back and no reply recorded; and **No reply
-  after 30 days**, in amber, worth a follow-up or letting go.
+  (each counted once it reached that stage); **Rejected or closed**; and **No reply
+  yet**: still applied, with nothing back and no reply recorded. Under it, in
+  amber, how many have waited over 30 days: worth a follow-up, or letting go.
 - The [replies you recorded](applications.md#the-application-tab) short of a
   stage: **Viewed notices**, **Recruiter calls**, **Questionnaires** and
-  **Other replies**, each the number of applications with one.
+  **Other replies**, each the number of applications with one. A kind shows
+  once you have recorded one.
 
 ## The buttons
 
 ![The Dashboard's buttons](images/dashboard-buttons.png)
 
-**Run a scan** is the one filled button. The three that delete sit apart at
-the end of the row, with a red icon, and turn red when you point at one; the
-button that confirms a delete is red throughout.
+**Run a scan** is the one filled button. **More actions** opens the three used
+now and then. The buttons that delete (**Run fresh scan**, **Delete all scanned
+posts** and **Start over**) are in
+[Settings](settings.md#delete-and-start-over).
 
 | Button | What it does |
 |---|---|
 | **Run a scan** | Reads every source for new job posts and checks them against your rules. Posts you have seen before are updated, not repeated. Once a day is plenty: boards are read slowly on purpose, and scanning more often gets you blocked for a while |
-| **Fetch missing adverts** | Some sources send only a short summary. This fetches the full advert from the posting page, so the rules and the scores can read it. A post you already acted on (applied, say) keeps its status even when the fuller advert misses a rule |
-| **Re-apply filters** | Checks every stored post against your current [Search](search.md) settings again. Changing a setting does this by itself; this is for when you want to be sure |
-| **Check still open** | Asks each posting whether the job is still up, and closes the ones that are gone (see [listing tags](statuses.md#is-it-still-open)). A job found on several sites is checked at each, so it counts more postings than Job posts shows jobs; one checked in the last 12 hours is left as it is, and the run's first line says how many of each |
+| **More actions → Fetch missing adverts** | Some sources send only a short summary. This fetches the full advert from the posting page, so the rules and the scores can read it. A post you already acted on (applied, say) keeps its status even when the fuller advert misses a rule |
+| **More actions → Re-apply filters** | Checks every stored post against your current [Search](search.md) settings again. Changing a setting does this by itself; this is for when you want to be sure |
+| **More actions → Check still open** | Asks each posting whether the job is still up, and closes the ones that are gone (see [listing tags](statuses.md#is-it-still-open)). A job found on several sites is checked at each, so it counts more postings than Job posts shows jobs; one checked in the last 12 hours is left as it is, and the run's first line says how many of each |
 | **AI: judge top job posts** | The AI reads your best-scored posts against your resume and gives each an [AI score](scores.md#ai-the-models-opinion). Needs an AI on the [AI page](ai.md). Buttons with an amber icon use the AI, which may cost money with a paid provider |
-| **Run fresh scan** | *Deletes.* Deletes every job post scans found (with its status, notes and AI verdict), then scans from nothing. Jobs you applied to are kept, with their stages, notes and documents, so My applications stays as it is; the confirmation says how many. The database is backed up first, and you confirm the number before anything goes |
-| **Delete all scanned posts** | *Deletes.* The same delete, without a scan after it |
-| **Start over** | *Deletes.* Deletes everything: settings, job posts, your uploaded resume, documents and keys. Then setup opens from the start. You see exactly what goes, then confirm with **Delete everything and start setup**, or **Cancel** |
 
 While a job runs, a progress line shows under the buttons; only one runs at
 a time. A yellow or red box under them says what went wrong, if anything did:
 a source that returned nothing, a scan that never finished, or a last scan
 over 15 days old.
+
+While a job runs or waits, **Running and waiting** shows on **Overview** and
+**Activity & Logs**: the job running now, and the ones waiting
+their turn, first in first out, each with what started it ("Search: added
+Nurse Practitioner"). A change to your search, Projects or Education
+starts a scan or a re-scoring by itself, and waits here while another job
+runs. **Cancel** takes a waiting one off. **Stop**, beside a running scan,
+stops it reading more boards: the boards being read at that moment
+finish, and every job post found so far is kept. The AI reading after a
+scan is skipped when it is stopped.
 
 After a scan, jobdork may offer to remove posts that are old (*risky*,
 *stale* or *ghost*, see [age tags](statuses.md#how-old-a-post-is)) that you
@@ -52,9 +69,11 @@ have not acted on. **Not now** keeps them.
 
 ## A run in detail
 
-Under the buttons, a card for the last run of each kind (**Last scan**,
-**Last check**, **Last AI judging**); pick one to show it below. Then that
-run in full:
+On **Overview**, a card for the last run of each kind (**Last scan**,
+**Last check**, **Last AI judging**); pick one to show it below. **Activity &
+Logs** has that run in full:
+
+![Activity & Logs](images/dashboard-activity.png)
 
 - **Progress**, **Rate**, **Time left** (or **Took**, once it ends),
   **Requests** and **AI calls**, as tiles.
@@ -67,7 +86,9 @@ run in full:
 
 ## The numbers
 
-Below the run, the weeks behind it. Pick **7 days**, **30 days** or **90 days** to see that period.
+**AI & Metrics** shows the weeks behind the runs. Pick **7 days**, **30 days** or **90 days** to see that period.
+
+![AI & Metrics](images/dashboard-metrics.png)
 
 | Tile | Means |
 |---|---|
@@ -88,14 +109,6 @@ The charts below them:
   The **Hallucination** tile mixes every checker used in the period, so
   after you change checker, **By checker** shows the new one's rate at
   once, while the tile catches up as the old runs leave the period.
-- **Running and waiting**: the job running now, and the ones waiting
-  their turn, first in first out, each with what started it ("Search: added
-  Nurse Practitioner"). A change to your search, Projects or Education
-  starts a scan or a re-scoring by itself, and waits here while another job
-  runs. **Cancel** takes a waiting one off. **Stop**, beside a running scan,
-  stops it reading more boards: the boards being read at that moment
-  finish, and every job post found so far is kept. The AI reading after a
-  scan is skipped when it is stopped.
 - **Feedback on AI output, per day**: your thumbs up and down on AI
   writing ([how to rate it](job-window.md#rate-the-ai)).
 
@@ -146,7 +159,7 @@ tokens.
 
 ## Log and history
 
-At the bottom:
+Under the run, on **Activity & Logs**:
 
 - **Log**: what the run printed, line by line.
 - **Warnings and errors**: the last 7 days' problems, from every run and

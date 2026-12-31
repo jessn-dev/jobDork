@@ -142,8 +142,15 @@ try {
 
   await open(url);
   await shoot('dashboard');
+  await run(`document.querySelector('#dash-buttons details.menu').open = true;`);
+  await shoot('dashboard-buttons', {clip: '#dash-buttons', height: 165});
+  await run(`document.querySelector('#dash-buttons details.menu').open = false; showDash('activity');`);
+  await sleep(500);
+  await shoot('dashboard-activity');
+  await run(`showDash('metrics');`);
+  await sleep(1200);
+  await shoot('dashboard-metrics');
   await shoot('dashboard-usage', {clip: '#m-usage'});
-  await shoot('dashboard-buttons', {clip: '#view-scan > .bar:has(#run)'});
 
   await run(view('roles'));
   await sleep(1500);
@@ -201,6 +208,7 @@ try {
   // post back, so the tab's picture showed only "Choose an application".
   await run(`const t = [...document.querySelectorAll('#apps tr[data-uid]')].find(t => t.textContent.includes('Remote Care'));
     await openRole(t.dataset.uid, 'application');
+    document.getElementById('ap-docs').open = true; document.getElementById('ap-replies').open = true;
     const p = document.getElementById('apps-pane'); p.style.maxHeight = 'none'; p.style.position = 'static';`);
   await sleep(1500);
   await shoot('application-tab', {clip: '#apps-pane', tall: 2000});

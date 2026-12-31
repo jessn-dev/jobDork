@@ -113,7 +113,7 @@ USAJOBS) go. Never into a file or the settings.
       keychain to keep them in; the page says so. In a container, give keys in
       its environment instead.
 - **Forget saved keys** removes every key kept in the keychain. Keys held
-  now stay until jobdork closes. **Start over** on the Dashboard and removing
+  now stay until jobdork closes. **Start over** ([below](#delete-and-start-over)) and removing
   jobdork ([below](#remove-jobdork-from-this-computer)) also remove them,
   always: kept keys never outlive jobdork on your computer.
 
@@ -194,6 +194,19 @@ Delete old job posts you are not pursuing:
 the red button. Posts you applied to, or are interviewing or have an offer
 for, are always kept. The database is backed up to `data/backups/` before
 every delete, and a deleted post stays deleted: later scans leave it out.
+
+## Delete and start over
+
+Three buttons that delete, each with a red icon. Every one first says what
+goes, and nothing is deleted until you confirm. While a job runs they are off.
+
+| Button | What it does |
+|---|---|
+| **Delete all scanned posts** | The same delete, without a scan after it |
+| **Run fresh scan** | Deletes every job post scans found (with its status, notes and AI verdict), then scans from nothing. Jobs you applied to are kept, with their stages, notes and documents, so My applications stays as it is; the confirmation says how many. The database is backed up first, and you confirm the number before anything goes |
+| **Start over** | Deletes everything: settings, job posts, your uploaded resume, documents and keys. Then setup opens from the start. You see exactly what goes, then confirm with **Delete everything and start setup**, or **Cancel** |
+
+(They were on the Dashboard before.)
 
 ## Remove jobdork from this computer
 

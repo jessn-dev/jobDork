@@ -81,10 +81,6 @@ nav .status{display:flex;align-items:center;gap:.45rem;color:var(--warn);font-si
   background:color-mix(in srgb, var(--warn) 12%, transparent)}
 nav .status .dot{margin:0;background:var(--warn);animation:blink 1.2s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-nav .item .info{margin-left:auto;display:grid;place-items:center;opacity:.45;
-  padding:.15rem;border-radius:50%}
-nav .item .info svg{width:15px;height:15px}
-nav .item:hover .info,nav .item:focus-visible .info{opacity:.9}
 .navtip{position:fixed;z-index:50;width:17rem;padding:.65rem .8rem;border-radius:8px;
   background:var(--card);color:var(--fg);border:1px solid var(--line);
   box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:.8125rem;line-height:1.45;pointer-events:none}
@@ -106,7 +102,7 @@ nav .item:hover .info,nav .item:focus-visible .info{opacity:.9}
   border-radius:9px;background:var(--nav-bg);opacity:0;transition:opacity .15s}
 .shell.rail .brand:hover .fold,.shell.rail .brand .fold:focus-visible{opacity:1}
 .shell.rail .brand .name,.shell.rail nav .label,.shell.rail nav .count,
-.shell.rail nav .sec,.shell.rail nav .info,.shell.rail nav .switch,.shell.rail nav #net-text{display:none}
+.shell.rail nav .sec,.shell.rail nav .switch,.shell.rail nav #net-text{display:none}
 .shell.rail nav .status{justify-content:center;padding:.5rem 0}
 .shell.rail .brand .fold svg{transform:rotate(180deg)}
 .shell.rail nav .item{justify-content:center;padding:.62rem 0}
@@ -115,7 +111,7 @@ nav .item:hover .info,nav .item:focus-visible .info{opacity:.9}
   .shell nav{padding:1.25rem .6rem}
   .shell .brand{flex-direction:column;gap:.6rem;padding:0}
   .shell .brand .name,.shell nav .label,.shell nav .count,.shell nav .sec,
-  .shell nav .info,.shell nav #net-text,.shell nav .switch,.shell .brand .fold{display:none}
+  .shell nav #net-text,.shell nav .switch,.shell .brand .fold{display:none}
   .shell nav .item{justify-content:center;padding:.62rem 0}}
 main{padding:1.5rem 1.75rem;min-width:0}
 /* The Dashboard uses the whole width; pages of forms and reading keep a
@@ -575,17 +571,6 @@ dialog{overflow:visible}
 .lastrun ul{margin:.35rem 0 0;padding-left:1rem;color:var(--warn);font-weight:600}
 .lastrun.pick{cursor:pointer} .lastrun.pick:hover{border-color:var(--accent)}
 .allruns summary{cursor:pointer;font-weight:600;font-size:.875rem}
-/* the fresh-scan warning */
-.warnwrap{position:relative;display:inline-flex}
-.warntip{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:21rem;
-  padding:.6rem .75rem;border-radius:8px;background:var(--card);color:var(--fg);
-  border:1px solid color-mix(in srgb, var(--bad) 55%, var(--line));
-  box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:.8125rem;line-height:1.45;font-weight:400}
-.warntip b{display:flex;align-items:center;gap:.35rem;color:var(--bad);margin-bottom:.25rem}
-.warntip svg{width:15px;height:15px;fill:currentColor;flex:none}
-.warnwrap:hover .warntip,.warnwrap:has(:focus-visible) .warntip{display:block}
-/* Never over the confirm step it warns about: that panel says it all. */
-.warnwrap.open .warntip{display:none}
 .datawarn{border:1px solid var(--bad);border-radius:8px;padding:.6rem .85rem;margin:.5rem 0;
   max-width:60rem}
 .datawarn code{white-space:nowrap}
@@ -594,6 +579,7 @@ dialog{overflow:visible}
 #fresh-confirm .bar,#start-over-confirm .bar{margin:.55rem 0 0}
 .seg.small button{padding:.15rem .55rem;font-size:.75rem}
 .legend.lines i{width:.9rem;height:2px;border-radius:1px;vertical-align:.22rem}
+.m-grid:not(.u-three) > .panel:last-child:nth-child(odd){grid-column:1/-1}
 /* feedback on an AI output */
 .fb{display:inline-flex;align-items:center;gap:.2rem;vertical-align:middle}
 .fb .q{font-size:.75rem;color:var(--muted);margin-right:.15rem}
@@ -689,9 +675,6 @@ button.danger{border-color:var(--bad);color:var(--bad);font-weight:500}
 button.act.danger.later{border-color:var(--line);color:var(--fg);font-weight:400}
 button.act.danger.later svg.bi{color:var(--bad)}
 button.act.danger.later:hover:not(:disabled){background:none;border-color:var(--bad);color:var(--bad)}
-.warnwrap.end .warntip{left:auto;right:0}
-/* Kept together at the right of the row, and together on a line of their own when it wraps. */
-.bar .endacts{display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto}
 #scanstate{margin-left:.25rem}
 button.danger:hover:not(:disabled){background:var(--bad);color:var(--bg)}
 /* The status, set where it is read. */
@@ -835,6 +818,22 @@ table.apps tr[data-uid]:hover td{background:color-mix(in srgb,var(--accent) 5%,t
 table.apps tr[data-uid]:focus-visible{outline:2px solid var(--accent)}
 table.apps td b{display:block}
 table.apps .when{color:var(--muted);white-space:nowrap}
+/* Beside an open application, two lines each: the job and its stage, then
+   the employer and what is next. The day you applied is in the application. */
+@media (min-width:1100px){
+  #view-apps .split:not(.solo) table.apps,#view-apps .split:not(.solo) table.apps tbody{display:block}
+  #view-apps .split:not(.solo) table.apps thead,#view-apps .split:not(.solo) table.apps td:nth-child(3),#view-apps .split:not(.solo) table.apps td:nth-child(4) > .hint{display:none}
+  #view-apps .split:not(.solo) table.apps tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);
+    gap:.15rem .6rem;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+  #view-apps .split:not(.solo) table.apps td{padding:0;border:0;background:none}
+  #view-apps .split:not(.solo) table.apps td:nth-child(1){display:contents}
+  #view-apps .split:not(.solo) table.apps td:nth-child(1) .hint{grid-area:2/1}
+  #view-apps .split:not(.solo) table.apps td:nth-child(2){grid-area:1/2;justify-self:end}
+  #view-apps .split:not(.solo) table.apps td:nth-child(4){grid-area:2/2;justify-self:end;font-size:.8125rem;max-width:14rem;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #view-apps .split:not(.solo) table.apps tr:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+  #view-apps .split:not(.solo) table.apps tr.on{background:var(--nav-on-bg)}
+}
 .late,.late .when{color:var(--bad)}
 .appdetail h4{margin:1rem 0 .4rem;font-size:.875rem}
 .appdetail h4:first-child,.appdetail p.late + h4{margin-top:0}
@@ -1024,15 +1023,15 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
   <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="6" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.8v1M12 17.2v1M6.8 13h1M16.2 13h1" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 11.8l1.3 1.2-1.3 1.2M12.5 14.2h1.5" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="name">jobdork</span><button class="fold" id="fold" title="Collapse menu" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 1 0 1.4L10.4 12l4.3 4.3a1 1 0 0 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0z"/></svg></button></div>
   <button class="item on" data-view="scan" title="Dashboard"><span class="pip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 10v4h2.5v-4H7zm3.75-6v10h2.5V7h-2.5zM14.5 10v7H17v-7h-2.5z"/></svg><span id="act-dot" class="dot live" hidden></span></span><span class="label">Dashboard</span></button>
   <button class="item" data-view="roles" title="Job posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v4H2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 1.8V6h6V4.8H9zM2 13.8h8v.7a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.7h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.2z"/></svg><span class="label">Job posts</span><span class="count" id="nav-new" title="new since you last looked" hidden></span></button>
-  <button class="item" data-view="apps" title="My applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm1 1.8v1.4h4V3.8h-4zm5.7 7.5-1.4-1.4-3.3 3.3-1.6-1.6-1.4 1.4 3 3 4.7-4.7z"/></svg><span class="label">My applications</span><span class="count due" id="nav-apps" title="follow-ups past their date" hidden></span><span class="count" id="nav-appsugg" title="changes from your coding agent, waiting for your OK" hidden></span></button>
-  <button class="item" data-view="ask" hidden data-label="Ask" data-info="Ask Claude Code about your job search, in the desktop app: it answers from your job posts, resume and applications through jobdork's tools, and can draft and save documents. Every question is checked first, and only job-search questions are sent." aria-description="Ask Claude Code about your job search, in the desktop app: it answers from your job posts, resume and applications through jobdork's tools, and can draft and save documents. Every question is checked first, and only job-search questions are sent."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7.6l-4.7 3.8A1 1 0 0 1 5 20v-3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v1.8h10V8H7zm0 3.4v1.8h7v-1.8H7z"/></svg><span class="label">Ask</span><span class="info" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.1 8.5v7h2.2v-7h-2.2zm1.1-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/></svg></span></button>
+  <button class="item" data-view="apps" title="My applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm1 1.8v1.4h4V3.8h-4zm5.7 7.5-1.4-1.4-3.3 3.3-1.6-1.6-1.4 1.4 3 3 4.7-4.7z"/></svg><span class="label">My applications</span><span class="count" id="nav-apps" hidden></span></button>
+  <button class="item" data-view="ask" hidden data-label="Ask" data-info="Ask Claude Code about your job search, in the desktop app: it answers from your job posts, resume and applications through jobdork's tools, and can draft and save documents. Every question is checked first, and only job-search questions are sent." aria-description="Ask Claude Code about your job search, in the desktop app: it answers from your job posts, resume and applications through jobdork's tools, and can draft and save documents. Every question is checked first, and only job-search questions are sent."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7.6l-4.7 3.8A1 1 0 0 1 5 20v-3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v1.8h10V8H7zm0 3.4v1.8h7v-1.8H7z"/></svg><span class="label">Ask</span></button>
   <button class="item" data-view="notes" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a6 6 0 0 1 6 6v3.6l1.7 3.4a1 1 0 0 1-.9 1.5H5.2a1 1 0 0 1-.9-1.5L6 11.6V8a6 6 0 0 1 6-6zm-2.6 16h5.2a2.6 2.6 0 0 1-5.2 0z"/></svg><span class="label">Notifications</span><span class="count" id="nav-notes" title="notifications you have not seen" hidden></span></button>
   <div class="sec">Setup</div>
-  <button class="item" data-view="settings" data-label="Search" data-info="What you are looking for: job titles to include and exclude, where you are and how far you will travel, work arrangement, salary floor and dealbreakers. Saved to your config and applied by every scan and re-screen." aria-description="What you are looking for: job titles to include and exclude, where you are and how far you will travel, work arrangement, salary floor and dealbreakers. Saved to your config and applied by every scan and re-screen."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><span class="label">Search</span><span class="info" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.1 8.5v7h2.2v-7h-2.2zm1.1-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/></svg></span></button>
-  <button class="item" data-view="resume" data-label="Resume" data-info="Upload your resume as PDF, Word, Markdown or text. Its skills drive the fit score, and the AI reader compares adverts against it. Have the AI review it here too. It stays on this machine." aria-description="Upload your resume as PDF, Word, Markdown or text. Its skills drive the fit score, and the AI reader compares adverts against it. Have the AI review it here too. It stays on this machine."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.8V8a1 1 0 0 0 1 1h4.2L13 3.8zM8 12.2h8v1.6H8v-1.6zm0 3.6h8v1.6H8v-1.6z"/></svg><span class="label">Resume</span><span class="count" id="nav-sugg" title="suggestions from your coding agent, waiting for your OK" hidden></span><span class="info" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.1 8.5v7h2.2v-7h-2.2zm1.1-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/></svg></span></button>
-  <button class="item" data-view="sources" data-label="Sources" data-info="Where job posts come from: boards searched by keyword (Adzuna, Workable, USAJOBS) and employers' own boards (Greenhouse, Ashby, Lever and others). Shows which are active and why any are not, holds the keys for Adzuna and USAJOBS, adds a job post from a link, and adds or removes employer boards." aria-description="Where job posts come from: boards searched by keyword (Adzuna, Workable, USAJOBS) and employers' own boards (Greenhouse, Ashby, Lever and others). Shows which are active and why any are not, holds the keys for Adzuna and USAJOBS, adds a job post from a link, and adds or removes employer boards."><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 8.2C5.6 9.3 8.6 10 12 10s6.4-.7 8-1.8V12c0 1.66-3.6 3-8 3s-8-1.34-8-3V8.2zm0 7c1.6 1.1 4.6 1.8 8 1.8s6.4-.7 8-1.8V19c0 1.66-3.6 3-8 3s-8-1.34-8-3v-3.8z"/></svg><span class="label">Sources</span><span class="info" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.1 8.5v7h2.2v-7h-2.2zm1.1-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/></svg></span></button>
-  <button class="item" data-view="ai" data-label="AI" data-info="Choose a model (local through Ollama, or Anthropic, Gemini, OpenAI or Groq) to judge fit against your resume and read posting pages that do not say whether a job is open. API keys are never written to a file: held in memory, or kept in your keychain if you choose." aria-description="Choose a model (local through Ollama, or Anthropic, Gemini, OpenAI or Groq) to judge fit against your resume and read posting pages that do not say whether a job is open. API keys are never written to a file: held in memory, or kept in your keychain if you choose."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2.5 4.5v5h5v-5h-5zM8 2h2v3H8zm6 0h2v3h-2zM8 19h2v3H8zm6 0h2v3h-2zM2 8h3v2H2zm0 6h3v2H2zm17-6h3v2h-3zm0 6h3v2h-3z"/></svg><span class="label">AI</span><span class="info" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.1 8.5v7h2.2v-7h-2.2zm1.1-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/></svg></span></button>
-  <button class="item" data-view="tools" data-label="Feedback" data-info="Send a problem, an idea or a question to the people who make jobdork." aria-description="Send a problem, an idea or a question to the people who make jobdork."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3"/><rect x="11" y="5.75" width="10" height="2.5" rx="1.25"/><circle cx="18" cy="17" r="3"/><rect x="3" y="15.75" width="10" height="2.5" rx="1.25"/></svg><span class="label">Feedback</span><span class="info" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.1 8.5v7h2.2v-7h-2.2zm1.1-4a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/></svg></span></button>
+  <button class="item" data-view="settings" data-label="Search" data-info="What you are looking for: job titles to include and exclude, where you are and how far you will travel, work arrangement, salary floor and dealbreakers. Saved to your config and applied by every scan and re-screen." aria-description="What you are looking for: job titles to include and exclude, where you are and how far you will travel, work arrangement, salary floor and dealbreakers. Saved to your config and applied by every scan and re-screen."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><span class="label">Search</span></button>
+  <button class="item" data-view="resume" data-label="Resume" data-info="Upload your resume as PDF, Word, Markdown or text. Its skills drive the fit score, and the AI reader compares adverts against it. Have the AI review it here too. It stays on this machine." aria-description="Upload your resume as PDF, Word, Markdown or text. Its skills drive the fit score, and the AI reader compares adverts against it. Have the AI review it here too. It stays on this machine."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.8V8a1 1 0 0 0 1 1h4.2L13 3.8zM8 12.2h8v1.6H8v-1.6zm0 3.6h8v1.6H8v-1.6z"/></svg><span class="label">Resume</span><span class="count" id="nav-sugg" title="suggestions from your coding agent, waiting for your OK" hidden></span></button>
+  <button class="item" data-view="sources" data-label="Sources" data-info="Where job posts come from: boards searched by keyword (Adzuna, Workable, USAJOBS) and employers' own boards (Greenhouse, Ashby, Lever and others). Shows which are active and why any are not, holds the keys for Adzuna and USAJOBS, adds a job post from a link, and adds or removes employer boards." aria-description="Where job posts come from: boards searched by keyword (Adzuna, Workable, USAJOBS) and employers' own boards (Greenhouse, Ashby, Lever and others). Shows which are active and why any are not, holds the keys for Adzuna and USAJOBS, adds a job post from a link, and adds or removes employer boards."><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 8.2C5.6 9.3 8.6 10 12 10s6.4-.7 8-1.8V12c0 1.66-3.6 3-8 3s-8-1.34-8-3V8.2zm0 7c1.6 1.1 4.6 1.8 8 1.8s6.4-.7 8-1.8V19c0 1.66-3.6 3-8 3s-8-1.34-8-3v-3.8z"/></svg><span class="label">Sources</span></button>
+  <button class="item" data-view="ai" data-label="AI" data-info="Choose a model (local through Ollama, or Anthropic, Gemini, OpenAI or Groq) to judge fit against your resume and read posting pages that do not say whether a job is open. API keys are never written to a file: held in memory, or kept in your keychain if you choose." aria-description="Choose a model (local through Ollama, or Anthropic, Gemini, OpenAI or Groq) to judge fit against your resume and read posting pages that do not say whether a job is open. API keys are never written to a file: held in memory, or kept in your keychain if you choose."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2.5 4.5v5h5v-5h-5zM8 2h2v3H8zm6 0h2v3h-2zM8 19h2v3H8zm6 0h2v3h-2zM2 8h3v2H2zm0 6h3v2H2zm17-6h3v2h-3zm0 6h3v2h-3z"/></svg><span class="label">AI</span></button>
+  <button class="item" data-view="tools" data-label="Feedback" data-info="Send a problem, an idea or a question to the people who make jobdork." aria-description="Send a problem, an idea or a question to the people who make jobdork."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3"/><rect x="11" y="5.75" width="10" height="2.5" rx="1.25"/><circle cx="18" cy="17" r="3"/><rect x="3" y="15.75" width="10" height="2.5" rx="1.25"/></svg><span class="label">Feedback</span></button>
   <div class="foot">
     <div class="status" id="net" role="status" hidden><span class="dot"></span><span id="net-text"></span></div>
     <button class="item" data-view="prefs" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6a7.9 7.9 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.7a8 8 0 0 1 0 2.2l2 1.7-1.7 2.9-2.5-.9a7.9 7.9 0 0 1-1.9 1.1l-.5 2.6h-3.4l-.5-2.6a7.9 7.9 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.7a8 8 0 0 1 0-2.2l-2-1.7 1.7-2.9 2.5.9a7.9 7.9 0 0 1 1.9-1.1L10.3 2zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg><span class="label">Settings</span></button>
@@ -1131,22 +1130,24 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
   </section>
 
   <section id="view-apps" class="has-split" hidden>
-    <h2>My applications</h2>
-    <p class="hint" style="margin-top:0">Every job you applied to, newest change first: a post
-      you marked applied, submitted, interviewing or offer, or that was turned down or withdrawn
-      from after. Choose one for its Application tab: the next step and its date, who you are
-      talking to, what you sent, and your notes.</p>
+    <div class="noteshead"><h2>My applications</h2>
+      <div class="bar" style="margin:0">
+        <button type="button" class="act" data-icon="plus" data-opens="track" aria-expanded="false" aria-controls="track">Add application</button>
+        <button type="button" class="act" data-icon="search-check" data-opens="rej-review" aria-expanded="false" aria-controls="rej-review">Review rejections</button>
+      </div></div>
+    <p class="hint" style="margin-top:0">Every job you applied to, newest change first. Choose one for
+      its next step, contact, documents and notes.</p>
     <div class="cleanup suggested" id="suggested-apps" role="status" hidden></div>
-    <details class="paste" id="track">
-      <summary>Add a job post you applied to</summary>
+    <div class="cleanup" id="track" hidden>
+      <h3 style="margin-top:0">Add a job post you applied to</h3>
       <div class="addpost" data-prefix="apa" data-applied="1"></div>
-    </details>
-    <details class="paste" id="rej-review">
-      <summary>Review your rejections</summary>
+    </div>
+    <div class="cleanup" id="rej-review" hidden>
+      <h3 style="margin-top:0">Review your rejections</h3>
       <p class="hint">What your newest rejections have in common, as a checklist to work
         through: something to fix in your resume, in your own words, not text to paste.</p>
       <div id="rej-out"><p class="hint">Loading…</p></div>
-    </details>
+    </div>
     <div class="appchips" id="app-chips"></div>
     <div class="split">
       <div id="apps"><p class="empty">Loading…</p></div>
@@ -1156,78 +1157,54 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
   </section>
 
   <section id="view-scan">
-    <div class="bar" style="margin-bottom:.4rem">
+    <div class="bar" style="margin-bottom:.6rem">
       <h2 style="margin:0">Dashboard</h2>
-      <span class="count" id="act-updated"></span>
-    </div>
-    <p class="hint" style="margin-top:0">Start a run here. Every run, whether started here or in the
-      terminal, shows below. Scans are paced per host on
-      purpose: running several in a day is how you earn a rate limit.</p>
-    <div class="cleanup" id="apps-due" role="status" hidden></div>
-    <div id="app-funnel" hidden>
-      <h3 style="margin-bottom:0">Your applications</h3>
-      <div class="tiles" id="funnel-tiles"></div>
-      <div class="tiles" id="reply-tiles"></div>
-    </div>
-    <div class="bar">
-      <button data-icon="play" class="act main" id="run">Run a scan</button>
-      <button data-icon="download" class="act" id="btn-enrich">Fetch missing adverts</button>
-      <button data-icon="filter" class="act" id="btn-rescreen">Re-apply filters</button>
-      <button data-icon="circle-check" class="act" id="btn-check" title="Ask each posting whether the job is still up; close the ones that are gone">Check still open</button>
-      <button data-icon="cpu" class="act spend" id="btn-judge" title="The model on the AI page reads the best job posts against your resume">AI: judge top job posts</button>
-      <span class="count" id="scanstate"></span>
-      <div class="endacts">
-        <span class="warnwrap end">
-          <button data-icon="rotate-ccw" class="act danger later" id="btn-fresh" aria-describedby="fresh-tip">Run fresh scan</button>
-          <span class="warntip" id="fresh-tip" role="tooltip">
-            <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5zm-1 7h2v6h-2v-6zm0 8h2v2h-2v-2z"/></svg>
-              Deletes all job posts</b>
-            Every job post found by scans is deleted, with its status, notes, AI
-            verdict and document records, then a new scan starts from nothing.
-            Jobs you applied to are kept, and My applications with them. The
-            database is backed up first, and you confirm the number before
-            anything is deleted.
-          </span>
-        </span>
-        <span class="warnwrap end">
-          <button data-icon="trash-2" class="act danger later" id="btn-delete-scanned" aria-describedby="delete-tip">Delete all scanned posts</button>
-          <span class="warntip" id="delete-tip" role="tooltip">
-            <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5zm-1 7h2v6h-2v-6zm0 8h2v2h-2v-2z"/></svg>
-              Deletes all job posts</b>
-            Every job post found by scans is deleted, with its status, notes, AI
-            verdict and document records, and no scan follows: run one when you
-            are ready. Jobs you applied to are kept, and My applications with them. The
-            database is backed up first, and you confirm the number before
-            anything is deleted.
-          </span>
-        </span>
-        <span class="warnwrap end">
-          <button data-icon="rotate-ccw" class="act danger later" id="btn-start-over" aria-describedby="start-over-tip">Start over</button>
-          <span class="warntip" id="start-over-tip" role="tooltip">
-            <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5zm-1 7h2v6h-2v-6zm0 8h2v2h-2v-2z"/></svg>
-              Deletes everything and runs setup again</b>
-            Your settings, every job post with its status, notes and AI verdict,
-            your uploaded resume, the documents written for job posts, reports,
-            and every AI and job-source key, those kept in your computer's keychain
-            included. Then setup opens from the start. You
-            see exactly what goes, and confirm, before anything is deleted.
-          </span>
-        </span>
+      <div class="seg" id="dash-tabs" role="group" aria-label="Part of the Dashboard">
+        <button data-dash="overview" class="on" aria-pressed="true">Overview</button><button data-dash="activity" aria-pressed="false">Activity & Logs</button><button data-dash="metrics" aria-pressed="false">AI & Metrics</button>
       </div>
+      <span class="count" id="act-updated"></span>
     </div>
     <div class="datawarn" id="datawarn" role="alert" hidden></div>
     <p class="bgscan" id="bgscan" role="status" hidden></p>
-    <p class="hint" id="aihint"></p>
-    <div id="scanmsg"></div>
-    <div class="cleanup aged" id="aged-scan" role="status" hidden></div>
-    <div id="fresh-confirm"></div>
-    <div id="start-over-confirm"></div>
 
-    <div class="lastruns" id="last-runs"></div>
+    <div data-dash-in="overview">
+      <div class="cleanup" id="apps-due" role="status" hidden></div>
+      <div class="bar" id="dash-buttons">
+        <button data-icon="play" class="act main" id="run" title="Once a day is plenty: boards are read slowly on purpose, and more scans earn a rate limit">Run a scan</button>
+        <button data-icon="cpu" class="act spend" id="btn-judge" title="The model on the AI page reads the best job posts against your resume">AI: judge top job posts</button>
+        <details class="menu">
+          <summary>More actions<svg class="car" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="items">
+            <button data-icon="download" class="act" id="btn-enrich" title="For posts whose source sent only a summary">Fetch missing adverts</button>
+            <button data-icon="filter" class="act" id="btn-rescreen" title="Checks every stored post against your Search settings again">Re-apply filters</button>
+            <button data-icon="circle-check" class="act" id="btn-check" title="Ask each posting whether the job is still up; close the ones that are gone">Check still open</button>
+          </div>
+        </details>
+        <span class="count" id="scanstate"></span>
+      </div>
+      <p class="hint" id="aihint"></p>
+      <div id="scanmsg"></div>
+      <div class="cleanup aged" id="aged-scan" role="status" hidden></div>
+      <div id="app-funnel" hidden>
+        <h3 style="margin-bottom:0">Your applications</h3>
+        <div class="tiles" id="funnel-tiles"></div>
+        <div class="tiles" id="reply-tiles" hidden></div>
+      </div>
+      <div class="lastruns" id="last-runs"></div>
+    </div>
 
-    <div id="act-head"></div>
-    <div class="tiles" id="act-tiles"></div>
-    <div id="act-progress"></div>
+    <div data-dash-in="overview activity">
+      <div class="panel" id="q-panel" hidden>
+      <div class="panel-head"><h3>Running and waiting</h3>
+        <span class="sub" id="q-sub"></span></div>
+      <div id="q-box"></div>
+    </div>
+      <div id="act-head"></div>
+      <div class="tiles" id="act-tiles"></div>
+      <div id="act-progress"></div>
+    </div>
+
+    <div data-dash-in="activity" hidden>
     <div id="act-counts"></div>
 
     <div class="act-grid">
@@ -1237,6 +1214,22 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <div id="act-listing"></div></div>
     </div>
 
+    <h3>Log</h3>
+    <div class="log" id="act-log" style="height:16rem"></div>
+
+    <h3 style="margin-top:1.2rem">Warnings and errors <span class="hint" id="act-problems-sum"></span></h3>
+    <p class="hint" style="margin-top:0">The last 7 days, newest first: every job's,
+      from the dashboard or the terminal, and the app's own (the server, setup, settings).
+      Pick a job's line to show that run above.</p>
+    <div class="log" id="act-problems" style="max-height:16rem"></div>
+
+    <details class="allruns" style="margin-top:1.2rem">
+      <summary>All runs <span class="hint">(pick one to show it above)</span></summary>
+      <div id="act-history"></div>
+    </details>
+    </div>
+
+    <div data-dash-in="metrics" hidden>
     <div class="metrics" id="metrics">
       <div class="bar" style="margin:.2rem 0 0">
         <div class="seg" id="m-days" role="group" aria-label="Period">
@@ -1261,11 +1254,6 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
             <button data-icon="table-2" class="linkbtn" data-table="m-hal">Show as table</button></div>
           <div class="legend lines" id="m-hal-legend" style="margin-top:.35rem"></div>
           <div class="chart" id="m-hal"></div>
-        </div>
-        <div class="panel" id="q-panel">
-          <div class="panel-head"><h3>Running and waiting</h3>
-            <span class="sub" id="q-sub"></span></div>
-          <div id="q-box"></div>
         </div>
         <div class="panel">
           <div class="panel-head"><h3>Feedback on AI output, per day</h3>
@@ -1322,20 +1310,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       </div>
     </div>
-    <h3>Log</h3>
-    <div class="log" id="act-log" style="height:16rem"></div>
-
-    <h3 style="margin-top:1.2rem">Warnings and errors <span class="hint" id="act-problems-sum"></span></h3>
-    <p class="hint" style="margin-top:0">The last 7 days, newest first: every job's,
-      from the dashboard or the terminal, and the app's own (the server, setup, settings).
-      Pick a job's line to show that run above.</p>
-    <div class="log" id="act-problems" style="max-height:16rem"></div>
-
-    <details class="allruns" style="margin-top:1.2rem">
-      <summary>All runs <span class="hint">(pick one to show it above)</span></summary>
-      <div id="act-history"></div>
-    </details>
-
+    </div>
   </section>
 
   <section id="view-notes" hidden>
@@ -1462,6 +1437,23 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <button data-icon="eye" class="act" data-mode="status">Preview</button>
       </div>
       <div id="cl-result"></div>
+    </div>
+
+    <h3 class="psec">Delete and start over</h3>
+    <p class="hint" style="margin-top:0">Each one shows what goes and asks before anything is
+      deleted. The database is backed up first, and the jobs you applied to are kept by
+      the first two.</p>
+    <div class="cleanup" id="reset-box">
+      <div class="row"><span class="said-line">Delete every job post scans found, with its status,
+        notes and AI verdict</span>
+        <button data-icon="trash-2" class="act danger later" id="btn-delete-scanned">Delete all scanned posts</button></div>
+      <div class="row"><span class="said-line">The same, then scan again from nothing</span>
+        <button data-icon="rotate-ccw" class="act danger later" id="btn-fresh">Run fresh scan</button></div>
+      <div id="fresh-confirm"></div>
+      <div class="row"><span class="said-line">Delete everything, your settings, resume, documents and keys
+        included, and run setup again</span>
+        <button data-icon="rotate-ccw" class="act danger later" id="btn-start-over">Start over</button></div>
+      <div id="start-over-confirm"></div>
     </div>
 
     <h3 class="psec">Remove jobdork from this computer</h3>
@@ -3335,13 +3327,8 @@ $('run').onclick = () => runJob('/api/scan');
 // Fresh scan, and delete without a scan: preview the count, then a red
 // button that carries it. The server refuses if the number moved since, as
 // Clean up does.
-const warnOpen = (btn, on) => {
-  document.querySelectorAll('.warnwrap').forEach(w => w.classList.remove('open'));
-  if (on) $(btn).closest('.warnwrap').classList.add('open');
-};
-async function confirmDelete(btn, scanAfter) {
+async function confirmDelete(scanAfter) {
   const box = $('fresh-confirm');
-  warnOpen(btn, true);
   box.innerHTML = '<span class="hint">Counting…</span>';
   const r = await api('/api/scan/fresh/preview', {method: 'POST'});
   if (!r.ok) { box.innerHTML = `<span class="err">${esc(await r.text())}</span>`; return; }
@@ -3364,23 +3351,25 @@ async function confirmDelete(btn, scanAfter) {
         ? `Delete ${n} job posts and scan` : `Delete ${n} job posts`}</button>
       <button data-icon="x" class="act" id="fresh-cancel">Cancel</button>
     </div>`;
-  $('fresh-cancel').onclick = () => { box.innerHTML = ''; warnOpen(btn, false); };
+  $('fresh-cancel').onclick = () => { box.innerHTML = ''; };
   $('fresh-go').onclick = async () => {
     $('fresh-go').disabled = true;
     const go = await api(scanAfter ? '/api/scan/fresh' : '/api/scan/delete',
       {method: 'POST', body: form({expect: d.count})});
     if (!go.ok) { box.innerHTML = `<span class="err">${esc(await go.text())}</span>`; return; }
-    box.innerHTML = ''; warnOpen(btn, false);
+    box.innerHTML = '';
     $('scanmsg').innerHTML = ''; actPick = 0;
-    pollActivity(); loadRoles();
+    loadRoles(); loadApps();
+    // The scan is followed on the Dashboard; a delete alone is told here.
+    if (scanAfter) { showDash('overview'); window.openView('scan'); }
+    else { pollActivity(); toast(`Deleted ${n} job posts`); }
   };
 }
-$('btn-fresh').onclick = () => confirmDelete('btn-fresh', true);
-$('btn-delete-scanned').onclick = () => confirmDelete('btn-delete-scanned', false);
+$('btn-fresh').onclick = () => confirmDelete(true);
+$('btn-delete-scanned').onclick = () => confirmDelete(false);
 // Start over: say what goes, then ask twice — a typed phrase and the button.
 $('btn-start-over').onclick = async () => {
-  const box = $('start-over-confirm'), btn = 'btn-start-over';
-  warnOpen(btn, true);
+  const box = $('start-over-confirm');
   box.innerHTML = '<span class="hint">Looking at what you have…</span>';
   const r = await api('/api/start-over/preview', {method: 'POST', body: form({})});
   if (!r.ok) { box.innerHTML = `<span class="err">${esc(await r.text())}</span>`; return; }
@@ -3407,7 +3396,7 @@ $('btn-start-over').onclick = async () => {
     </div>`;
   $('so-words').oninput = () =>
     $('so-go').disabled = $('so-words').value.trim().toLowerCase() !== d.words;
-  $('so-cancel').onclick = () => { box.innerHTML = ''; warnOpen(btn, false); };
+  $('so-cancel').onclick = () => { box.innerHTML = ''; };
   $('so-go').onclick = async () => {
     $('so-go').disabled = true;
     const go = await api('/api/start-over', {method: 'POST',
@@ -4031,8 +4020,7 @@ async function refreshState() {
   agentOn = !!s.agent;
   $('nav-sugg').hidden = !s.suggested;
   $('nav-sugg').textContent = s.suggested || '';
-  $('nav-appsugg').hidden = !s.suggested_apps;
-  $('nav-appsugg').textContent = s.suggested_apps || '';
+  appsBadge({waiting: s.suggested_apps || 0});
   agentFallback = s.agent_fallback || '';
   $('aihint').textContent = s.ai_problem ? `AI: ${s.ai_problem}` : `AI: ${s.ai}`;
   // Docker without -v: the data lives in the container and goes with it.
@@ -4085,6 +4073,8 @@ function drawQueue(s) {
   const waiting = s.waiting || [];
   const ago = t => { const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
     return m < 1 ? 'just now' : m === 1 ? 'a minute ago' : `${m} minutes ago`; };
+  // Nothing running or waiting needs no box to say so.
+  $('q-panel').hidden = !s.busy && !waiting.length;
   $('q-sub').textContent = waiting.length ? `${waiting.length} waiting` : '';
   const now = s.busy ? `<div class="q-row q-now"><span><b>${esc(cap(s.job))}</b> running</span>${
       /scan$/.test(s.job) ? `<button data-icon="circle-x" class="act danger" id="q-stop" type="button"
@@ -4094,7 +4084,7 @@ function drawQueue(s) {
       `<li class="q-row"><span><b>${esc(cap(w.name))}</b>${w.why ? ` · ${esc(w.why)}` : ''}
         <span class="hint">queued ${ago(w.at)}</span></span>
         <button class="linkbtn" data-q-cancel="${w.id}" type="button">Cancel</button></li>`).join('')}</ol>`
-    : '<p class="hint">Nothing waiting. A change to your search, Projects or Education waits here while a job runs.</p>');
+    : '');
   if ($('q-stop')) $('q-stop').onclick = async () => {
     $('q-stop').disabled = true; $('q-stop').textContent = 'Stopping…';
     const r = await api('/api/stop', {method: 'POST'});
@@ -4934,6 +4924,21 @@ async function judgingEnded(running) {
 }
 
 const LEVEL_CLASS = {error: 'bad', warning: 'warn'};
+// The Dashboard's three parts. Charts are drawn to their width, which a
+// hidden part does not have, so they are drawn when it is shown.
+let dashTab = 'overview';
+function showDash(tab) {
+  dashTab = tab;
+  document.querySelectorAll('#dash-tabs [data-dash]').forEach(b => {
+    b.classList.toggle('on', b.dataset.dash === tab);
+    b.setAttribute('aria-pressed', b.dataset.dash === tab);
+  });
+  document.querySelectorAll('[data-dash-in]').forEach(el =>
+    el.hidden = !el.dataset.dashIn.split(' ').includes(tab));
+  if (tab === 'metrics') loadMetrics();
+}
+document.querySelectorAll('#dash-tabs [data-dash]').forEach(b => b.onclick = () => showDash(b.dataset.dash));
+
 async function pollActivity() {
   clearTimeout(actTimer);
   const visible = !$('view-scan').hidden;
@@ -5138,7 +5143,7 @@ document.querySelectorAll('#metrics [data-table]').forEach(b => b.onclick = () =
 });
 let mResize = null;
 window.addEventListener('resize', () => { clearTimeout(mResize);
-  mResize = setTimeout(() => { if (mData && !$('view-scan').hidden) drawMetrics(); }, 150); });
+  mResize = setTimeout(() => { if (mData && !$('view-scan').hidden && dashTab === 'metrics') drawMetrics(); }, 150); });
 
 function drawMetrics() {
   const d = mData, runs = d.runs, calls = d.ai_calls, h = d.hallucination;
@@ -6758,8 +6763,13 @@ const shortDay = iso => iso ? new Date(iso.slice(0, 10) + 'T12:00').toLocaleDate
 
 // "Review your rejections" on My applications (api.rejection_review): read
 // when it is opened, from the newest rejections.
-$('rej-review').addEventListener('toggle', async () => {
-  if (!$('rej-review').open) return;
+document.querySelectorAll('#view-apps [data-opens]').forEach(b => b.addEventListener('click', () => {
+  const box = $(b.dataset.opens);
+  box.hidden = !box.hidden;
+  b.setAttribute('aria-expanded', !box.hidden);
+}));
+document.querySelector('[data-opens="rej-review"]').addEventListener('click', async () => {
+  if ($('rej-review').hidden) return;
   const box = $('rej-out');
   const r = await api('/api/applications/rejections');
   if (!r.ok) { box.innerHTML = `<p class="err">${esc(cap(await r.text()))}</p>`; return; }
@@ -6797,14 +6807,29 @@ function drawFunnel(f) {
     tile('Interviews', n(f.interviews), share(f.interviews)) +
     tile('Offers', n(f.offers), share(f.offers)) +
     tile('Rejected or closed', n(f.rejected_or_closed), share(f.rejected_or_closed)) +
-    tile('No reply yet', n(f.no_reply), share(f.no_reply)) +
-    tile(`No reply after ${f.no_reply_days} days`,
-         f.no_reply_30 ? `<span class="warnc">${n(f.no_reply_30)}</span>` : '0',
-         f.no_reply_30 ? 'worth a follow-up, or letting go' : '');
+    tile('No reply yet', n(f.no_reply), f.no_reply_30
+      ? `<span class="warnc" title="Worth a follow-up, or letting go">${n(f.no_reply_30)} for over ${f.no_reply_days} days</span>`
+      : share(f.no_reply));
   const plural = {viewed: 'Viewed notices', recruiter_call: 'Recruiter calls',
                   questionnaire: 'Questionnaires', other: 'Other replies'};
-  $('reply-tiles').innerHTML = Object.keys(f.reply_labels).map(k =>
-    tile(plural[k] || f.reply_labels[k], n(f.replies[k] || 0), 'applications with one')).join('');
+  // Only the kinds that came: four zeros told nobody anything.
+  const came = Object.keys(f.reply_labels).filter(k => f.replies[k]);
+  $('reply-tiles').hidden = !came.length;
+  $('reply-tiles').innerHTML = came.map(k =>
+    tile(plural[k] || f.reply_labels[k], n(f.replies[k]), 'applications with one')).join('');
+}
+
+// One count beside My applications for what needs you there: red when a
+// follow-up is past its date, and in words what it adds up.
+const appsNeed = {overdue: 0, waiting: 0};
+function appsBadge(change) {
+  Object.assign(appsNeed, change);
+  const {overdue, waiting} = appsNeed, el = $('nav-apps');
+  el.hidden = !(overdue + waiting);
+  el.textContent = overdue + waiting;
+  el.classList.toggle('due', overdue > 0);
+  el.title = [overdue && `${overdue} follow-up${overdue === 1 ? '' : 's'} past ${overdue === 1 ? 'its' : 'their'} date`,
+    waiting && `${waiting} change${waiting === 1 ? '' : 's'} from your coding agent, waiting for your OK`].filter(Boolean).join('; ');
 }
 
 async function loadApps() {
@@ -6817,8 +6842,7 @@ async function loadApps() {
   apps = d;
   drawFunnel(d.funnel);
   drawSuggested();
-  $('nav-apps').hidden = !d.overdue;
-  $('nav-apps').textContent = d.overdue;
+  appsBadge({overdue: d.overdue || 0});
   const due = d.applications.filter(a => a.overdue);
   $('apps-due').hidden = !due.length;
   $('apps-due').innerHTML = due.length ? `<b>${due.length === 1 ? 'A follow-up is' : due.length + ' follow-ups are'}
@@ -7021,16 +7045,17 @@ function applicationHtml(d) {
       <label>Email <input id="ap-email" type="email" maxlength="200" value="${esc(k.contact_email)}"></label>
       <label>Link <input id="ap-link" type="url" maxlength="500" value="${esc(k.contact_link)}" placeholder="https://www.linkedin.com/in/..."></label>
     </div>
-    <h4>Documents sent</h4>
+    <details class="paste" id="ap-docs"><summary>Documents sent <span class="hint">${[a.resumes.some(x => x.id === k.resume_id) && 'resume', a.letters.some(x => x.id === k.letter_id) && 'cover letter'].filter(Boolean).join(' and ') || 'none chosen'}</span></summary>
     <div class="appform">
       <label>Resume <select id="ap-resume">${docOpt(a.resumes, k.resume_id, a.resumes.length ? 'Not chosen' : 'None yet: write one, or upload yours')}</select></label>
       <label>Cover letter <select id="ap-letter">${docOpt(a.letters, k.letter_id, a.letters.length ? 'Not chosen' : 'None yet: write one, or upload yours')}</select></label>
     </div>
     ${sentUploadHtml('ap-up')}
     <span class="hint" id="ap-up-msg"></span>
+    </details>
     <div class="bar"><button type="button" class="act primary" data-icon="save" id="ap-save">Save application</button>
       <span class="hint" id="ap-msg">Saves the next step, the contact and the documents chosen above.</span></div>
-    <h4>Replies</h4>
+    <details class="paste" id="ap-replies"><summary>Replies <span class="hint">${(a.replies || []).length || 'none yet'}</span></summary>
     <p class="hint">What came back short of a stage: a notice it was viewed, a recruiter's
       call, a questionnaire. Counted on the Dashboard.</p>
     <div class="appform">
@@ -7043,6 +7068,7 @@ function applicationHtml(d) {
     ${(a.replies || []).length ? `<ul class="appnotes">${a.replies.map(r => `<li><span class="hint">${esc(shortDay(r.on_day))} ·
       ${esc(r.label)}</span><span class="txt">${esc(r.note)}</span>
       <button type="button" class="act linkish" data-reply="${r.id}">Delete</button></li>`).join('')}</ul>` : ''}
+    </details>
     <h4>Notes</h4>
     <div class="appnote"><textarea id="ap-note" maxlength="2000" placeholder="e.g. Interview went well; they asked about telemetry"></textarea>
       <button type="button" class="act" data-icon="plus" id="ap-add">Add note</button></div>
@@ -7052,6 +7078,7 @@ function applicationHtml(d) {
   </div>`;
 }
 
+const appOpen = {};
 function bindApplication(d) {
   const after = async (r, done) => {
     if (!r.ok) { $('ap-msg').className = 'err'; $('ap-msg').textContent = cap(await r.text()); return; }
@@ -7080,6 +7107,11 @@ function bindApplication(d) {
       letter_id: letter ? up.id : $('ap-letter').value})}),
       `The ${letter ? 'letter' : 'resume'} you sent is kept`);
   };
+  // Saving draws the tab again: a part you opened stays open.
+  for (const id of ['ap-docs', 'ap-replies']) {
+    $(id).open = !!appOpen[d.uid + id];
+    $(id).addEventListener('toggle', () => { appOpen[d.uid + id] = $(id).open; });
+  }
   $('ap-reply-day').value = new Date().toLocaleDateString('en-CA');
   $('ap-reply-day').max = $('ap-reply-day').value;
   $('ap-reply-add').onclick = async () => after(await api('/api/application/reply', {method: 'POST',
@@ -7219,8 +7251,7 @@ async function drawSuggested() {
 
 function drawAppSuggestions(list) {
   const box = $('suggested-apps');
-  $('nav-appsugg').hidden = !list.length;
-  $('nav-appsugg').textContent = list.length;
+  appsBadge({waiting: list.length});
   box.hidden = !list.length;
   if (!list.length) { box.innerHTML = ''; return; }
   box.innerHTML = `<b>Your coding agent asked to change ${list.length === 1 ? 'an application' :
@@ -7916,7 +7947,7 @@ setTheme(store.get('jobdork-theme'));
 
 // ── setup explanations ───────────────────────────────────────────────────────
 // One floating tip, positioned beside the item: inside the nav it would be
-// clipped by the nav's own scrolling. Hover the ⓘ, or tab to the item.
+// clipped by the nav's own scrolling. Rest on the item, or tab to it.
 const navtip = document.createElement('div');
 navtip.className = 'navtip'; navtip.hidden = true;
 document.body.appendChild(navtip);
@@ -7931,9 +7962,11 @@ function showTip(item) {
   navtip.style.setProperty('--arrow', (r.top - Math.max(8, top) + r.height / 2 - 5) + 'px');
 }
 document.querySelectorAll('nav .item[data-info]').forEach(item => {
-  const info = item.querySelector('.info');
-  info.addEventListener('mouseenter', () => showTip(item));
-  info.addEventListener('mouseleave', () => navtip.hidden = true);
+  // After a rest on the item, so the menu can be crossed without them opening.
+  let wait = null;
+  item.addEventListener('mouseenter', () => { wait = setTimeout(() => showTip(item), 600); });
+  item.addEventListener('mouseleave', () => { clearTimeout(wait); navtip.hidden = true; });
+  item.addEventListener('click', () => { clearTimeout(wait); navtip.hidden = true; });
   item.addEventListener('focus', () => item.matches(':focus-visible') && showTip(item));
   item.addEventListener('blur', () => navtip.hidden = true);
 });
