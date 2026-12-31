@@ -22,9 +22,11 @@ it and into an entry when the work is done.
   updated.
 - **Security updates** in the desktop app (dnspython and cryptography) and in
   the Docker image (OpenSSL, busybox and sqlite).
-- **Fresher employer boards**: 332 of the 420 built-in employer boards have
-  newer job counts and countries. The weekly check also no longer proposes
-  dropping employers whose site only told it to slow down.
+- **Fresher employer boards**: 334 of the 413 built-in employer boards have
+  newer job counts and countries, and 7 that no longer answer with jobs are
+  gone (Alorica, JCPenney, McGraw Hill, Okta, Spirit AeroSystems, Spotify and
+  TSMC). The weekly check also no longer proposes dropping employers whose
+  site only told it to slow down.
 
 Updating from 0.17.1: **Update** under Settings, Updates downloads 0.17.2,
 checks it, puts it in place and opens it again. The database and your
