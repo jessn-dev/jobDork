@@ -265,10 +265,14 @@ p#count a{cursor:pointer}
    Notes keep a readable line length whatever the width. */
 /* The lists, the place picker and the fields under it share one set of
    columns, so each lines up with the one above it. */
-.sgrid,#cfgform,#view-settings .picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+#cfgform,#view-settings .picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:0 1.75rem;align-items:start}
-@media (max-width:1100px){.sgrid,#cfgform,#view-settings .picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.sgrid,#cfgform,#view-settings .picker{grid-template-columns:1fr}}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:stretch}
+#view-settings .sgroup{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:.9rem 1rem}
+#view-settings .sgroup h3{margin-top:0}
+@media (max-width:1100px){#cfgform,#view-settings .picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr}}
+@media (max-width:700px){#cfgform,#view-settings .picker{grid-template-columns:1fr}}
 .sgroup{min-width:0}
 .sgroup.wide{grid-column:1/-1}
 #view-settings h3{margin:1.4rem 0 .3rem;font-size:.9375rem}
@@ -360,6 +364,10 @@ button.armed:not(.del){color:var(--warn);border-color:var(--warn);font-weight:60
 .padd label{flex:1;min-width:0}
 .pchips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .2rem}
 .pchips:empty{display:none}
+/* A long list scrolls in its box, so one of a hundred words stays one box. */
+.sgroup .pchips{max-height:11rem;overflow:auto;margin:.5rem 0}
+.sgroup .pchip{background:var(--tint);border-color:transparent}
+.sgroup .pchip .delconfirm button{font-size:.75rem}
 .pchip{display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .2rem .12rem .6rem;
   border:1px solid var(--line);border-radius:999px;font-size:.8125rem}
 .pchip.bad{border-color:var(--bad);color:var(--bad)}
@@ -580,6 +588,9 @@ dialog{overflow:visible}
 .seg.small button{padding:.15rem .55rem;font-size:.75rem}
 .legend.lines i{width:.9rem;height:2px;border-radius:1px;vertical-align:.22rem}
 .m-grid:not(.u-three) > .panel:last-child:nth-child(odd){grid-column:1/-1}
+.aifold > summary{cursor:pointer;font-weight:600;font-size:.875rem;margin-bottom:.5rem}
+.reader.compact{padding-block:.55rem}
+.reader.compact .rhead{margin:0}
 /* feedback on an AI output */
 .fb{display:inline-flex;align-items:center;gap:.2rem;vertical-align:middle}
 .fb .q{font-size:.75rem;color:var(--muted);margin-right:.15rem}
@@ -873,7 +884,8 @@ nav .item .count.due{background:var(--bad);color:#fff}
 .rcard .meter i.mid{background:var(--warn)}.rcard .meter i.low{background:var(--bad)}
 .rcard.add{align-items:center;justify-content:center;border-style:dashed;color:var(--accent);text-align:center}
 .rcard.add .plus{font-size:1.75rem;line-height:1}
-.rpanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.1rem;align-items:start}
+.rpart{max-width:60rem}
+.rpanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:1.1rem;align-items:start}
 @media (max-width:1150px){.rpanes{grid-template-columns:minmax(0,1fr)}.rpreview{order:-1}}
 .rpreview{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;margin-top:1.25rem}
 .rptabs{display:flex;gap:.25rem;align-items:center;border-bottom:1px solid var(--line);margin:-.2rem 0 .55rem;flex-wrap:wrap}
@@ -899,6 +911,7 @@ td,th{text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--line)}
 /* First run: no menu, one step at a time, until setup is finished. */
 /* Master resume or one you send: the choice, under the resume it is about. */
 .rkind{margin:.75rem 0 1rem;max-width:44rem}
+.rkind select{max-width:100%}
 .rkind label{font-size:.8125rem;color:var(--muted);margin-right:.5rem}
 .rkind .hint{margin-top:.375rem}
 .shell.setup{grid-template-columns:1fr}
@@ -1160,14 +1173,14 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
     <div class="bar" style="margin-bottom:.6rem">
       <h2 style="margin:0">Dashboard</h2>
       <div class="seg" id="dash-tabs" role="group" aria-label="Part of the Dashboard">
-        <button data-dash="overview" class="on" aria-pressed="true">Overview</button><button data-dash="activity" aria-pressed="false">Activity & Logs</button><button data-dash="metrics" aria-pressed="false">AI & Metrics</button>
+        <button data-part="overview" class="on" aria-pressed="true">Overview</button><button data-part="activity" aria-pressed="false">Activity & Logs</button><button data-part="metrics" aria-pressed="false">AI & Metrics</button>
       </div>
       <span class="count" id="act-updated"></span>
     </div>
     <div class="datawarn" id="datawarn" role="alert" hidden></div>
     <p class="bgscan" id="bgscan" role="status" hidden></p>
 
-    <div data-dash-in="overview">
+    <div data-in="overview">
       <div class="cleanup" id="apps-due" role="status" hidden></div>
       <div class="bar" id="dash-buttons">
         <button data-icon="play" class="act main" id="run" title="Once a day is plenty: boards are read slowly on purpose, and more scans earn a rate limit">Run a scan</button>
@@ -1193,7 +1206,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <div class="lastruns" id="last-runs"></div>
     </div>
 
-    <div data-dash-in="overview activity">
+    <div data-in="overview activity">
       <div class="panel" id="q-panel" hidden>
       <div class="panel-head"><h3>Running and waiting</h3>
         <span class="sub" id="q-sub"></span></div>
@@ -1204,7 +1217,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <div id="act-progress"></div>
     </div>
 
-    <div data-dash-in="activity" hidden>
+    <div data-in="activity" hidden>
     <div id="act-counts"></div>
 
     <div class="act-grid">
@@ -1229,7 +1242,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
     </details>
     </div>
 
-    <div data-dash-in="metrics" hidden>
+    <div data-in="metrics" hidden>
     <div class="metrics" id="metrics">
       <div class="bar" style="margin:.2rem 0 0">
         <div class="seg" id="m-days" role="group" aria-label="Period">
@@ -1320,9 +1333,14 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
   </section>
 
   <section id="view-prefs" hidden>
-    <h2>Settings</h2>
-    <p class="hint">How jobdork looks, runs by itself, tells you things, and keeps itself up to date.</p>
+    <div class="bar" style="margin-bottom:.2rem">
+      <h2 style="margin:0">Settings</h2>
+      <div class="seg" id="prefs-tabs" role="group" aria-label="Part of the Settings">
+        <button data-part="general" class="on" aria-pressed="true">General</button><button data-part="files" aria-pressed="false">Keys & Files</button><button data-part="data" aria-pressed="false">Data & Reset</button>
+      </div>
+    </div>
 
+    <div data-in="general">
     <h3 class="psec">Appearance</h3>
     <div class="cleanup"><div class="row">
       <span>Dark mode</span>
@@ -1330,11 +1348,8 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
     </div></div>
 
     <h3 class="psec">Schedule a run</h3>
-    <p class="hint" style="margin-top:0">Your computer starts a scan at the time you pick,
-      whether or not jobdork is open, and its job posts are waiting the next time you look;
-      with notifications on, it tells you when it finds new ones. A time missed while the
-      computer slept runs when it wakes. Once a day is plenty: boards are paced on purpose,
-      and more scans earn rate limits. To scan now instead, <b>Run a scan now</b>.</p>
+    <p class="hint" style="margin-top:0">Your computer starts a scan at the time you pick, whether or not
+      jobdork is open. Once a day is plenty: more scans earn rate limits.</p>
     <div class="cleanup" id="sched">
       <div class="row">
         <span>Scan</span>
@@ -1355,16 +1370,10 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <div class="row said" id="sched-state" role="status"></div>
     </div>
-    <div class="bar" style="margin:.5rem 0 0">
-      <button data-icon="play" class="act" id="pref-run" type="button">Run a scan now</button>
-      <span class="hint" id="pref-run-said"></span>
-    </div>
 
     <h3 class="psec">Notifications</h3>
-    <p class="hint" style="margin-top:0">Your computer's own notifications, with a bell, when
-      a scan finds new job posts (yours or the schedule's), when one fails, when a newer
-      jobdork is out, and on the day a follow-up on My applications is due. Nothing else,
-      and never for a scan that found nothing new.</p>
+    <p class="hint" style="margin-top:0">When a scan finds new job posts or fails, a newer jobdork is
+      out, or a follow-up is due. Nothing else.</p>
     <div class="cleanup">
       <div class="row">
         <span id="note-state" class="said-line"></span>
@@ -1375,9 +1384,6 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <p class="hint" id="note-said" style="margin:.3rem 0 0"></p>
     </div>
-
-    <h3 class="psec">Your keys</h3>
-    <div class="cleanup" id="keys-box"></div>
 
     <h3 class="psec">Updates</h3>
     <div class="cleanup">
@@ -1397,23 +1403,19 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         only thing jobdork asks the network by itself: see the
         <a href="https://github.com/jessn-dev/jobDork/blob/main/PRIVACY.md" data-out>privacy policy</a>.</p>
     </div>
-
-    <h3 class="psec">Built-in employer boards</h3>
-    <div class="cleanup">
-      <div class="row">
-        <span id="pb-state" class="said-line"></span>
-        <button class="act" id="pb-toggle" type="button"></button>
-      </div>
-      <p class="hint" style="margin:.3rem 0 0">Employers' own boards that come with jobdork.
-        Choose industries, or switch single boards off, on the
-        <a href="#" id="pb-sources">Sources page</a>.</p>
     </div>
+
+    <div data-in="files" hidden>
+    <h3 class="psec">Your keys</h3>
+    <div class="cleanup" id="keys-box"></div>
 
     <h3 class="psec">Where your files are</h3>
     <p class="hint" style="margin-top:0">To back them up, move them to another
       computer, or attach a log to a report.</p>
     <div class="cleanup"><div class="folders" id="folders"></div></div>
+    </div>
 
+    <div data-in="data" hidden>
     <h3 class="psec">Clean up job posts</h3>
     <p class="hint" style="margin-top:0">Preview first; nothing is deleted until
       you press the red button. The database is backed up to
@@ -1461,6 +1463,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       keys kept in this computer's keychain are always removed. Of yours, tick what to delete
       as well: anything not ticked is kept, so a reinstall finds it.</p>
     <div class="cleanup" id="rm-box"><p class="hint" id="rm-msg"></p></div>
+    </div>
   </section>
 
   <section id="view-tools" hidden>
@@ -1507,11 +1510,10 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
 
   <section id="view-ai" hidden>
     <h2>AI reader</h2>
-    <p class="hint">A model reads the full advert against your resume and gives
-      its own verdict beside the match score, and can read posting pages that
-      do not say plainly whether the job is still open. It never hides a job post.
-      Local models cost nothing; the others spend tokens on your key.</p>
+    <p class="hint">A model reads each advert against your resume and gives its own verdict beside the
+      match score. It never hides a job post. Local models cost nothing; the others use your key.</p>
 
+    <details class="paste" id="ai-code-box"><summary>Use a connection code</summary>
     <form class="bar" id="ai-code" style="margin:0 0 .5rem">
       <input id="ai-code-text" type="password" autocomplete="off" spellcheck="false"
         placeholder="A connection code, if someone gave you one" style="flex:1;min-width:20rem"
@@ -1519,23 +1521,17 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <button data-icon="key-round" class="act" type="submit">Use this code</button>
       <span id="ai-code-msg" class="hint"></span>
     </form>
-    <p class="hint" style="margin-top:-.2rem">Using someone else's Ollama? They can give you
-      a connection code: it fills in their address and models, and holds the key their
-      Ollama asks for. Keep it private, like a password.</p>
+    <p class="hint" style="margin-top:-.2rem">Using someone else's Ollama? The code they give you fills
+      in their address, models and key. Keep it private, like a password.</p>
+    </details>
     <div id="ai-readers"></div>
     <div class="agentbox" id="ai-agent" hidden></div>
     <div class="bar" style="margin:-.2rem 0 .3rem">
       <button data-icon="plus" class="act" id="ai-add">Add another reader</button>
       <span class="hint" id="ai-add-note"></span>
     </div>
-    <p class="hint" style="margin:0 0 1rem">Readers are asked in order: the first does the
-      work, and when it cannot answer (no key held, not reachable, rate limited, an error)
-      the next one does, so a second reader keeps things going when the first is down. The
-      same provider can be listed again with another model. A key is per provider, never
-      written to a file, the config, the database or a log, nor sent back to this page:
-      held in memory and forgotten when you stop jobdork, when you click Forget, or a
-      minute after the last dashboard tab closes, or kept in this computer's keychain if
-      you chose that under Settings, Your keys.</p>
+    <p class="hint" style="margin:0 0 1rem">Asked in order: when one cannot answer, the next one does.
+      Keys are never written to a file; where they are held is under Settings, Your keys.</p>
 
     <div class="field" id="ai-when"><label>When to use it</label>
       <label class="check"><input type="checkbox" id="ai-on-scan"> After each scan,
@@ -1553,7 +1549,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         advert. A 26B local model takes about a minute per job post, and the
         check adds two more calls to each.</div></div>
 
-    <div class="field" id="ai-free"><label>Free Gemini and Groq keys: today's allowance</label>
+    <details class="field aifold" id="ai-free"><summary>Free Gemini and Groq keys: today's allowance</summary>
       <div id="ai-allowance"></div>
       <div class="picker">
         <label>Gemini, requests a day<input id="ai-lim-gemini" type="number" min="0"
@@ -1561,30 +1557,19 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <label>Groq, requests a day<input id="ai-lim-groq" type="number" min="0"
           placeholder="Groq says" style="width:8rem"></label>
       </div>
-      <div class="hint">A free key allows so many requests a minute and a day, set per
-        model by the provider. jobdork keeps under them so the key does not run out:
-        it spaces its requests, and stops scans' AI reading a few requests short of the
-        day's limit, keeping those for what you ask yourself; the next reader in your
-        list (Ollama, say) answers instead. Groq tells jobdork its numbers with every
-        answer; Gemini only when it refuses, so jobdork learns them then. To stop
-        sooner, type the daily limit Google AI Studio or the Groq console shows you.
-        Gemini's day starts at midnight Pacific time.</div></div>
+      <div class="hint">jobdork spaces its requests to stay under a free key's limits, and a scan stops a
+        few short of the day's, keeping those for you. To stop sooner, type the daily limit
+        Google AI Studio or the Groq console shows you.</div></details>
 
-    <div class="field" id="ai-check"><label>Second models, to check the readers</label>
+    <details class="field aifold" id="ai-check"><summary>Second models, to check the readers</summary>
       <div id="ai-checkers"></div>
       <div class="bar" style="margin:-.2rem 0 .3rem">
         <button data-icon="plus" class="act" id="ai-c-add">Add another checker</button>
         <span class="hint" id="ai-c-add-note"></span>
       </div>
-      <div class="hint">Off unless you choose one. A checker runs the claim checks on
-        everything a reader judges, writes and suggests, and scores each judged job post
-        itself: scores 20 or more points apart are marked <b>models disagree</b>. Checkers
-        are tried in order, like readers, so one that cannot answer does not leave an
-        output unchecked. With none chosen or none ready, the claim checks go to another
-        reader than the one that wrote it, and to the same one only when no other is
-        ready. It never hides or blocks anything. About three more calls per output on
-        its key; a local Ollama model costs nothing. Your coding agent can be a checker
-        too, when it is not a reader: it checks later, when you ask it.</div></div>
+      <div class="hint">Optional. A checker looks for claims your resume and the advert do not support, and
+        scores each judged job post itself: 20 or more points apart is marked <b>models
+        disagree</b>. With none, another reader checks. About three more calls per output.</div></details>
 
     <div class="bar">
       <button data-icon="save" class="act primary" id="ai-save">Save</button>
@@ -1629,17 +1614,13 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
 
   <section id="view-settings" hidden>
     <h2>What you are looking for</h2>
-    <p class="hint">Lists save as soon as you add or remove a row. Location, work
-      arrangement and pay save with <b>Save changes</b> at the bottom. Each change
-      applies itself to your job posts: they are re-screened, and posts that no longer
-      fit, which you have not acted on, move to Dropped by your filters. Adding a job
-      title, a country or an industry also starts a scan, to find the posts it brings.</p>
+    <p class="hint">Lists save as you change them; location, work arrangement and pay with <b>Save
+      changes</b>. Your job posts are checked against each change at once.</p>
 
     <div class="sgrid">
       <div class="sgroup">
       <h3>Job titles</h3>
-      <p class="hint">Matched whole-word first, then a looser pass that accepts the
-        same words in another order.</p>
+      <p class="hint">What to look for, one title at a time. The words may come in another order.</p>
       <div id="ed-titles"></div>
       <form class="bar addform" id="f-titles">
         <input id="add-title" placeholder="A job title, e.g. Security engineer">
@@ -1649,8 +1630,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <div class="sgroup">
       <h3>Never show these titles</h3>
-      <p class="hint">A job post whose title contains any of these is dropped when a
-        scan screens it, before its advert is read.</p>
+      <p class="hint">A job post whose title contains one of these is dropped.</p>
       <div id="ed-exclude"></div>
       <form class="bar addform" id="f-exclude">
         <input id="add-exclude" placeholder="A word or phrase, e.g. Intern">
@@ -1660,9 +1640,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <div class="sgroup">
       <h3>Employers to skip</h3>
-      <p class="hint">Job posts from these employers are dropped wherever they come
-        from: a past employer, or a staffing agency that floods your results. Case and
-        endings like Inc or LLC do not matter: "Acme" skips "ACME Corp.", not "Acme Health".</p>
+      <p class="hint">Their job posts are dropped wherever they come from: a past employer, or an agency.</p>
       <div id="ed-skip"></div>
       <form class="bar addform" id="f-skip">
         <input id="add-skip" placeholder="An employer's name, e.g. Acme Staffing">
@@ -1672,8 +1650,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <div class="sgroup">
       <h3>Your certifications and licenses</h3>
-      <p class="hint">An opened job post checks the ones its advert asks for against
-        these and your resume. Write them as adverts do: RN, BLS, CPA, CDL, CISSP.</p>
+      <p class="hint">Checked against what an advert asks for. Write them as adverts do: RN, CPA, CDL.</p>
       <div id="ed-credentials"></div>
       <form class="bar addform" id="f-credentials">
         <input id="add-credential" placeholder="A certification or license, e.g. ACLS">
@@ -1682,13 +1659,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <div class="sgroup">
       <h3>Countries to keep job posts from</h3>
-      <p class="hint">Separate from the states and cities under Location, which
-        are only about where you would go to an office. List every country you
-        would work in or for: living in Baguio and
-        open to remote work for US employers is the Philippines and the United
-        States. A job post from anywhere else is dropped, and these also choose
-        which sources search (USAJOBS only runs for the United States). None
-        listed keeps job posts from every country.</p>
+      <p class="hint">Every country you would work in or for. None listed keeps them all.</p>
       <div id="ed-countries"></div>
       <form class="bar addform" id="f-countries">
         <select id="add-country"></select>
@@ -1697,13 +1668,8 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       </div>
       <div class="sgroup wide">
       <h3>Dealbreakers</h3>
-      <p class="hint">Words that rule a job post out, read in the advert, not the
-        title. Type them the way you would say them: <i>security clearance</i>,
-        <i>us citizen</i>, <i>client-site travel</i>. Capitals, hyphens, dots and
-        plurals do not matter, the usual other wordings are included ("security
-        clearance" also finds "TS/SCI" and "polygraph"), and "no clearance
-        required" does not count. One that hides the job post drops it; one that
-        costs points keeps it, 8 points lower, with a warning.</p>
+      <p class="hint">Words in the advert that rule a job post out, typed the way you would say them: <i>security
+        clearance</i>, <i>client-site travel</i>. "No clearance required" does not count.</p>
       <div id="ed-deal"></div>
       <form class="bar addform" id="f-deal">
         <input id="add-deal-words" placeholder="Words, e.g. security clearance" style="flex:1 1 18rem"
@@ -1713,14 +1679,20 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <button data-icon="plus" class="act primary">Add</button><span id="msg-deal"></span>
       </form>
       <div class="clearall" id="clear-deal"></div>
-      <p class="hint" style="margin:.25rem 0">Common ones, one click to add:</p>
-      <div class="samples" id="deal-samples"></div>
-      <p class="hint" style="margin:.25rem 0"><b>Try it.</b> Paste a sentence from an
-        advert to see whether the words above (or the advanced pattern) find it.</p>
+      <details class="pathelp" id="deal-common">
+        <summary>Browse common dealbreakers</summary>
+        <p>One click adds one.</p>
+        <div class="samples" id="deal-samples"></div>
+      </details>
+      <details class="pathelp" id="deal-try">
+      <summary>Test a sentence</summary>
+      <p>Type the words above (or the advanced pattern), then paste a sentence from an advert to
+        see whether they find it.</p>
       <div class="bar" style="margin:0 0 .5rem">
         <input id="try-text" placeholder="e.g. This role requires an active TS/SCI clearance." style="flex:1 1 20rem;max-width:34rem">
         <span id="try-out" class="hint"></span>
       </div>
+      </details>
       <details class="pathelp" id="deal-advanced">
         <summary>Advanced: match with a regular expression</summary>
         <p>For anything plain words cannot say. A pattern is a Python <i>regular
@@ -1765,16 +1737,22 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
   </section>
 
   <section id="view-resume" hidden>
-    <h2>Resume</h2>
-    <p class="hint">Used to rank job posts by skill overlap, offline and free. It
-      is also what every drafted document is built from. Without one, a CV
-      would be inventing a career rather than tailoring one.</p>
+    <div class="bar" style="margin-bottom:.4rem">
+      <h2 style="margin:0">Resume</h2>
+      <div class="seg" id="resume-tabs" role="group" aria-label="Part of the Resume page">
+        <button data-part="main" class="on" aria-pressed="true">Resumes & Preview</button><button data-part="record" aria-pressed="false">Projects & Education</button><button data-part="review" aria-pressed="false">AI Review & Writing</button><button data-part="letters" aria-pressed="false">Cover Letters</button>
+      </div>
+    </div>
     <div class="cleanup suggested" id="suggested" role="status" hidden></div>
+
+    <div data-in="main">
+    <p class="hint" style="margin-top:0">Job posts are ranked against it, and every drafted document is
+      built from it. It stays on this computer.</p>
     <div class="rcards" id="rcards" aria-label="Your resume and the ones tailored from it"></div>
     <div class="bar">
-      <input type="file" id="resume-file" accept=".pdf,.docx,.md,.txt">
-      <button data-icon="upload" class="act primary" id="btn-upload">Upload</button>
-      <button data-icon="eye" class="act" id="btn-resume-view" hidden>View resume</button>
+      <span class="bar" id="resume-pick" style="margin:0"><input type="file" id="resume-file" accept=".pdf,.docx,.md,.txt" aria-label="Your resume file">
+        <button data-icon="upload" class="act primary" id="btn-upload">Upload</button></span>
+      <button data-icon="refresh-cw" class="act" id="btn-replace" title="Choose a newer file: it takes this one's place" hidden>Replace your resume</button>
       <button data-icon="trash-2" class="act" id="btn-resume-del" hidden>Delete your resume</button>
       <span id="resumemsg"></span>
     </div>
@@ -1784,19 +1762,22 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       stops or starts. Upload the resume again after a restart, and download a
       letter you want to keep.</p>
     <div class="rpanes">
-    <div class="rleft">
-    <div id="resumeinfo"></div>
+    <div class="rleft"><div id="resumeinfo"></div></div>
+    <aside class="rpreview panel" id="rpreview" aria-label="Preview">
+      <div class="rptabs" role="tablist" id="rp-tabs"></div>
+      <div class="rp-head"><b id="rp-title"></b><span class="hint" id="rp-sub"></span>
+        <span class="rpact" id="rp-acts"></span></div>
+      <div id="rp-doc"></div>
+      <div id="rp-checks" hidden><div id="resume-readable" hidden></div><div id="rp-gates"></div></div>
+      <div id="rp-other" hidden></div>
+    </aside>
+    </div>
+    </div>
 
-    <h2 style="margin-top:1.25rem">Projects</h2>
-    <p class="hint">Work your resume does not describe well, in your own words: any kind
-      of project, not only software. An app, articles you wrote, a campaign you ran,
-      research, an event, volunteering, a personal project. Every project here goes
-      into a tailored resume, the most relevant to the job first, even where the resume
-      only lists it or links to it; its checks count them as part of your record. Fit
-      scores count their skills too: job posts are re-scored when you save one. Where
-      the section goes is decided per job post: near the top for a student or a career
-      changer, beside the jobs for a freelancer, after them for someone with years in
-      the field.</p>
+    <div class="rpart" data-in="record" hidden>
+    <h2>Projects</h2>
+    <p class="hint">Work your resume does not describe well, of any kind, in your own words. Each one
+      goes into a tailored resume, the most relevant first, and counts toward Fit.</p>
     <div id="projects-list"></div>
     <details class="paste" id="project-edit">
       <summary id="project-summary">Add a project</summary>
@@ -1834,11 +1815,8 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
     </details>
 
     <h2 style="margin-top:1.5rem">Education</h2>
-    <p class="hint">A degree, diploma, certificate programme or course your resume does
-      not show yet: one you finished since you wrote it, or are studying for now. Every
-      entry here goes under Education in a tailored resume, newest first, and replaces
-      the resume's own line for the same school and qualification. Job posts are
-      re-scored when you save one.</p>
+    <p class="hint">What your resume does not show yet, finished or still under way. It goes under
+      Education in a tailored resume, newest first.</p>
     <div id="edu-list"></div>
     <details class="paste" id="edu-edit">
       <summary id="edu-summary">Add education</summary>
@@ -1867,8 +1845,10 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         </div>
       </form>
     </details>
+    </div>
 
-    <h2 style="margin-top:1.5rem">Resume review</h2>
+    <div class="rpart" data-in="review" hidden>
+    <h2>Resume review</h2>
     <p class="hint">The model on the AI page reads your resume and lists what to
       fix, each point quoting the line it is about. A point that quotes something
       not in your resume is dropped. To compare it with one job post, use
@@ -1884,21 +1864,14 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
     <p class="hint">From your resume alone, by the model on the AI page and checked as
       everything it writes is. Text for you to read, change and copy.</p>
     <div class="writingbox" id="writing-career"></div>
+    </div>
 
-    <h2 style="margin-top:1.5rem">Cover letters</h2>
+    <div class="rpart" data-in="letters" hidden>
+    <h2>Cover letters</h2>
     <p class="hint">Every cover letter written for a job post. Write one from a job
       post's window with <b>Write cover letter (AI)</b>. Delete removes the file and
       its text at once.</p>
     <div id="letters"></div>
-    </div>
-    <aside class="rpreview panel" id="rpreview" aria-label="Preview">
-      <div class="rptabs" role="tablist" id="rp-tabs"></div>
-      <div class="rp-head"><b id="rp-title"></b><span class="hint" id="rp-sub"></span>
-        <span class="rpact" id="rp-acts"></span></div>
-      <div id="rp-doc"></div>
-      <div id="rp-checks" hidden><div id="resume-readable" hidden></div><div id="rp-gates"></div></div>
-      <div id="rp-other" hidden></div>
-    </aside>
     </div>
   </section>
 
@@ -2195,6 +2168,22 @@ const platformName = p => PLATFORMS[p] || cap(p);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const form = o => new URLSearchParams(o);
+// A page split into parts: the buttons of `bar` (data-part), and what each
+// shows (data-in, one part or several). Returns the function that opens one.
+function pageParts(bar, then) {
+  const buttons = $(bar).querySelectorAll('[data-part]');
+  const boxes = $(bar).closest('section').querySelectorAll('[data-in]');
+  const show = part => {
+    buttons.forEach(b => {
+      b.classList.toggle('on', b.dataset.part === part);
+      b.setAttribute('aria-pressed', b.dataset.part === part);
+    });
+    boxes.forEach(el => { el.hidden = !el.dataset.in.split(' ').includes(part); });
+    if (then) then(part);
+  };
+  buttons.forEach(b => b.onclick = () => show(b.dataset.part));
+  return show;
+}
 
 document.querySelectorAll('nav button[data-view]').forEach(b => {
   b.onclick = () => {
@@ -3984,7 +3973,7 @@ function connect() {
       }
     }
     if (e.kind === 'done') {
-      loadRoles(); cfg = null; redrawDetail(); loadMetrics();
+      loadRoles(); freshConfig(); redrawDetail(); loadMetrics();
       if (/^AI: /.test(e.job || '') && !$('view-resume').hidden) drawWriting('writing-career', '');
       // A scan just finished: offer to drop what it left risky or stale.
       if (/scan$/.test(e.job || '')) offerAged('aged-scan');
@@ -4927,17 +4916,10 @@ const LEVEL_CLASS = {error: 'bad', warning: 'warn'};
 // The Dashboard's three parts. Charts are drawn to their width, which a
 // hidden part does not have, so they are drawn when it is shown.
 let dashTab = 'overview';
-function showDash(tab) {
+const showDash = pageParts('dash-tabs', tab => {
   dashTab = tab;
-  document.querySelectorAll('#dash-tabs [data-dash]').forEach(b => {
-    b.classList.toggle('on', b.dataset.dash === tab);
-    b.setAttribute('aria-pressed', b.dataset.dash === tab);
-  });
-  document.querySelectorAll('[data-dash-in]').forEach(el =>
-    el.hidden = !el.dataset.dashIn.split(' ').includes(tab));
   if (tab === 'metrics') loadMetrics();
-}
-document.querySelectorAll('#dash-tabs [data-dash]').forEach(b => b.onclick = () => showDash(b.dataset.dash));
+});
 
 async function pollActivity() {
   clearTimeout(actTimer);
@@ -5757,6 +5739,7 @@ async function drawAI() {
   drawAllowance();
   showAIState(ai, false);
   ai.checkers = ai.checkers && ai.checkers.length ? ai.checkers : [blankReader()];
+  $('ai-check').open = !!ai.checkers[0].provider;
   drawReaders(true);
 }
 
@@ -5772,6 +5755,8 @@ function syncReaders() {
   document.querySelectorAll('#ai-readers .reader, #ai-checkers .reader').forEach(card => {
     const r = ai[card.dataset.list][Number(card.dataset.i)];
     if (!r) return;
+    // Open now, open when drawn again: only Save folds it.
+    if (!card.classList.contains('compact')) r.edit = true;
     const which = card.querySelector('.r-agent');
     r.model = r.provider === 'agent' ? (which ? which.value : '') : card.querySelector('.r-model').value.trim();
     if (r.provider === 'ollama') {
@@ -5803,6 +5788,8 @@ function drawReaders(loadAll) {
   drawList('readers', loadAll);
   // Checkers check readers: with no reader there is nothing to check.
   $('ai-check').hidden = !ai.readers[0].provider;
+  // The free keys' limits matter to someone using one.
+  $('ai-free').hidden = ![...ai.readers, ...(ai.checkers || [])].some(r => /^(gemini|groq)$/.test(r.provider));
   if (ai.checkers) drawList('checkers', loadAll);
   drawAgentSetup(agentLine('readers') ? 'reader'
     : agentLine('checkers') && !$('ai-check').hidden ? 'checker' : '');
@@ -5825,14 +5812,22 @@ function agentTaken(list, i) {
     || !agentChoices(list).length;
 }
 
+// A line that is set up says so in one line, with Edit; one that still needs
+// something (a model, a key) stays open. In setup every line is open.
+const readerDone = r => !setupStep && !r.edit && !!r.provider
+  && (r.provider === 'agent' || (!!r.model && !(needsKey(r) && !ai.keys[keyOf(r)])));
+const readerSays = r => r.provider === 'agent' ? `${ai.agent_label} · ${r.model ? ai.agents[r.model] : 'any'}`
+  : `${ai.providers[r.provider]} · ${r.model}`;
+
 function drawList(list, loadAll) {
   const max = ai.max_readers || 6, kind = AI_LISTS[list], items = ai[list];
-  $(kind.box).innerHTML = items.map((r, i) => `<div class="reader" data-list="${list}" data-i="${i}">
+  $(kind.box).innerHTML = items.map((r, i) => `<div class="reader${readerDone(r) ? ' compact' : ''}" data-list="${list}" data-i="${i}">
     <div class="rhead"><b>${kind.name} ${i + 1}</b>
-      <span class="hint">${kind.when(i)}</span>
-      <span class="acts">${items.length > 1 ? `${i > 0 ? `<button data-icon="chevron-left" class="act r-up" type="button" title="Ask this one earlier">Earlier</button>` : ''}
+      ${readerDone(r) ? `<span>${esc(readerSays(r))}</span>` : ''}<span class="hint">${kind.when(i)}</span>
+      <span class="acts">${readerDone(r) ? '<button data-icon="pen-line" class="act r-edit" type="button">Edit</button>' : ''}${items.length > 1 ? `${i > 0 ? `<button data-icon="chevron-left" class="act r-up" type="button" title="Ask this one earlier">Earlier</button>` : ''}
         ${i < items.length - 1 ? `<button data-icon="chevron-right" class="act r-down" type="button" title="Ask this one later">Later</button>` : ''}
         <button data-icon="trash-2" class="act r-del" type="button">Remove</button>` : ''}</span></div>
+    <div class="rbody"${readerDone(r) ? ' hidden' : ''}>
     <div class="field"><label>Provider</label><div class="seg r-prov">${
       // A coding agent: on one line at most, a reader or a checker (agentTaken).
       [...(i === 0 ? [''] : []), ...(!agentTaken(list, i) ? ['agent'] : []),
@@ -5867,7 +5862,7 @@ function drawList(list, loadAll) {
           placeholder="Choose or type a model name" value="${esc(r.model)}">
         <button data-icon="refresh-cw" class="act r-load" type="button">Load models</button>
         <span class="r-msg hint"></span></div></div>
-  </div>`).join('');
+  </div></div>`).join('');
   const off = !items[0].provider, what = list === 'readers' ? 'readers' : 'checkers';
   $(kind.add).hidden = off;
   $(kind.add).disabled = items.length >= max;
@@ -5948,6 +5943,8 @@ function wireReader(card, load) {
     const again = $(AI_LISTS[list].box).querySelector(`.reader[data-i="${i}"]`);
     if (again) loadReaderModels(again, true);
   });
+  const edit = card.querySelector('.r-edit');
+  if (edit) edit.onclick = () => { syncReaders(); r.edit = true; drawReaders(true); };
   const which = card.querySelector('.r-agent');
   // The other list's choices follow this one's.
   if (which) which.onchange = () => { syncReaders(); drawReaders(false); };
@@ -6227,6 +6224,15 @@ const rowName = (key, r) => typeof r === 'string'
   ? (key === 'countries' ? ((placeCountries || []).find(c => c.code === r) || {}).name || r : r)
   : r.name;
 
+// The settings again after a job, which may have changed them (a board added).
+// The ones in hand stay until then: emptied, the Search page's next Add found
+// nothing to add to and did nothing. A save meanwhile is newer, and is kept.
+async function freshConfig() {
+  const had = cfg;
+  const r = await api('/api/config').catch(() => null);
+  if (r && r.ok) { const now = await r.json(); if (cfg === had) cfg = now; }
+}
+
 async function saveList(key, rows, msgId) {
   const before = cfg[key] || [];
   const r = await api('/api/config', {method: 'POST',
@@ -6328,7 +6334,8 @@ function wireRemove(box, rows, save) {
 // the titles that replace them and saves both in one go.
 function drawClearAll(boxId, key, msgId, noun, replace) {
   const box = $(boxId), rows = cfg[key] || [];
-  if (!rows.length) { box.innerHTML = ''; return; }
+  // A few go one by one; the button is for a list worth clearing.
+  if (rows.length < 6) { box.innerHTML = ''; return; }
   box.innerHTML = `<button type="button" class="act danger later" data-icon="trash-2">Remove all ${rows.length}</button>`;
   box.querySelector('button').onclick = () => {
     const n = rows.length;
@@ -6358,22 +6365,24 @@ function drawClearAll(boxId, key, msgId, noun, replace) {
 }
 
 function drawLists() {
-  const word = [{label: 'Title', cell: t => esc(t), name: t => t}];
+  // A word each: chips, not a table with a Remove on every row.
+  const chips = (rows, empty, name = x => x) => rows.length
+    ? `<div class="pchips">${rows.map((x, i) => `<span class="pchip">${esc(name(x))}<button type="button" class="del"
+        data-i="${i}" title="Remove" aria-label="Remove ${esc(name(x))}">×</button></span>`).join('')}</div>`
+    : `<p class="hint">${empty}</p>`;
   for (const [box, key, msg, empty] of [
       ['ed-titles', 'titles_include', 'msg-titles', 'None yet. A scan needs at least one.'],
       ['ed-exclude', 'titles_exclude', 'msg-exclude', 'None. Every title is kept.'],
       ['ed-credentials', 'credentials', 'msg-credentials', 'None listed.'],
       ['ed-skip', 'skip_employers', 'msg-skip', 'None. Posts from every employer are kept.']]) {
     const rows = cfg[key] || [];
-    $(box).innerHTML = editorTable(word, rows, empty, key);
+    $(box).innerHTML = chips(rows, empty);
     wireRemove($(box), rows, async next => await saveList(key, next, msg) && (drawLists(), true));
   }
   const names = Object.fromEntries((placeCountries || []).map(c => [c.code, c.name]));
   const countries = cfg.countries || [];
-  $('ed-countries').innerHTML = editorTable([
-    {label: 'Country', cell: c => esc(names[c] || COUNTRIES[c] || c), name: c => names[c] || c},
-    {label: 'Code', cell: c => `<span class="uid">${esc(c)}</span>`}],
-    countries, 'None: job posts from every country are kept.', 'countries');
+  $('ed-countries').innerHTML = chips(countries, 'None: job posts from every country are kept.',
+    c => names[c] || COUNTRIES[c] || c);
   wireRemove($('ed-countries'), countries,
     async next => await saveList('countries', next, 'msg-countries') && (drawLists(), true));
   if (placeCountries) $('add-country').innerHTML = '<option value="">Choose a country</option>' +
@@ -7275,18 +7284,19 @@ function drawAppSuggestions(list) {
   });
 }
 
+pageParts('resume-tabs');
+
 async function drawResume() {
   drawSuggested();
   if (!cfg) cfg = await (await api('/api/config')).json();
   syncResumeDel();
-  $('btn-resume-view').hidden = !cfg.resume_path;
+  $('resume-pick').hidden = !!cfg.resume_path;
   if (cfg.resume_path) api('/api/resume/check').then(r => r.ok ? r.json() : null)
     .then(showReadable).catch(() => showReadable(null));
   else showReadable(null);
   drawResumeCards().then(() => { syncResumeDel(); drawPreview(); });
   $('resumeinfo').innerHTML = cfg.resume_path
-    ? `<p class="hint">Stored at <code>${esc(cfg.resume_file || cfg.resume_path)}</code></p>
-       <div id="resume-kind"></div>`
+    ? '<div id="resume-kind"></div>'
     : `<p class="hint">None set. Job posts are still found and filtered; they are
        just not ranked by how well they fit you, and drafting is unavailable.</p>`;
 }
@@ -7316,7 +7326,8 @@ function renderResumeCards() {
   if (!cfg) return;
   const have = !!cfg.resume_path, score = lastReadable && !lastReadable.error ? lastReadable.score : null;
   const file = (cfg.resume_file || cfg.resume_path || '').split(/[\\/]/).pop();
-  const master = `<button type="button" class="rcard${rsel === 'master' ? ' on' : ''}" data-card="master">
+  const master = `<button type="button" class="rcard${rsel === 'master' ? ' on' : ''}" data-card="master"
+      title="${have ? esc(`jobdork's copy: ${cfg.resume_file || cfg.resume_path}`) : ''}">
       <span class="top"><span class="ini">M</span>
         <span class="st ${have ? 'ok' : 'none'}">${have ? 'Ready' : 'None yet'}</span></span>
       <b>${lastReadable && lastReadable.resume_kind && lastReadable.resume_kind.kind === 'master'
@@ -7433,7 +7444,7 @@ async function drawPreview() {
     $('rp-title').textContent = 'Your resume';
     $('rp-sub').textContent = `${d.name} · ${d.skills.length} skills recognised`;
     $('rp-acts').innerHTML = `<button type="button" class="act" data-icon="eye" id="rp-full">The text it reads</button>`;
-    $('rp-full').onclick = () => $('btn-resume-view').click();
+    $('rp-full').onclick = viewResume;
     if (d.type === 'pdf') await previewPdf('/api/resume/file', d.name);
     else $('rp-doc').innerHTML = d.markdown ? `<div class="advert md-doc">${mdLite(d.markdown)}</div>`
       : `<div class="advert">${esc(d.text)}</div>`;
@@ -7520,7 +7531,9 @@ function syncResumeDel() {
   const b = $('btn-resume-del');
   b.classList.remove('armed', 'del');
   b.textContent = resumeDelLabel();
-  b.hidden = rsel === 'master' ? !(cfg && cfg.resume_path) : false;
+  const have = !!(cfg && cfg.resume_path);
+  b.hidden = rsel === 'master' && !have;
+  $('btn-replace').hidden = rsel !== 'master' || !have;
 }
 
 // Your own resume is asked twice, like Remove: the first click arms it for
@@ -7558,11 +7571,11 @@ async function deleteDocument(id, what) {
   return true;
 }
 
-// View resume: the file as it is (a PDF in the browser's own viewer, a Word
+// The text it reads: the file as it is (a PDF in the browser's own viewer, a Word
 // file or Markdown with its headings and bullets), and underneath, the text
 // the tools read.
 let resumeUrl = '';
-$('btn-resume-view').onclick = async () => {
+async function viewResume() {
   const r = await api('/api/resume/view');
   if (!r.ok) { toast(cap(await r.text()), 'err'); return; }
   const d = await r.json();
@@ -7587,7 +7600,7 @@ $('btn-resume-view').onclick = async () => {
   $('resume-body').textContent = d.text;
   $('resumedlg').dataset.name = d.name;
   $('resumedlg').showModal();
-};
+}
 $('resume-close').onclick = () => $('resumedlg').close();
 
 // ── projects (STAR) ───────────────────────────────────────────────────────────
@@ -7784,6 +7797,9 @@ $('letter-del').onclick = async () => {
   if (letterOpen && await deleteLetter(letterOpen.id)) $('letterdlg').close();
 };
 
+// With a resume in place, choosing the new file is the whole job.
+$('btn-replace').onclick = () => { $('resume-file').value = ''; $('resume-file').click(); };
+$('resume-file').onchange = () => { if (cfg && cfg.resume_path && $('resume-file').files[0]) $('btn-upload').click(); };
 $('btn-upload').onclick = async () => {
   const file = $('resume-file').files[0];
   const msg = $('resumemsg');
@@ -7795,29 +7811,30 @@ $('btn-upload').onclick = async () => {
   const d = await r.json();
   cfg = null;
   msg.textContent = ''; toast(`Resume uploaded: ${file.name}`);
-  $('btn-resume-view').hidden = false;
   $('resumeinfo').innerHTML =
-    `<p class="hint">${esc(file.name)}, stored at <code>${esc(d.file || d.path)}</code></p>
+    `<div id="resume-kind"></div>
      <p class="hint">${d.chars.toLocaleString()} characters read, ${d.years} years claimed,
        ${d.skills.length} skills recognised.</p>
      <div class="flags">${d.skills.map(s => `<span class="flag">${esc(s)}</span>`).join('')}</div>`;
-  showReadable(d.readable || null);
   // The new file on its card, and in the preview.
   cfg = await (await api('/api/config')).json();
+  showReadable(d.readable ? {...d.readable, resume_kind: d.resume_kind} : null);
+  $('resume-pick').hidden = true;
   rsel = 'master';
-  drawResumeCards().then(drawPreview);
+  drawResumeCards().then(() => { syncResumeDel(); drawPreview(); });
 };
 
 // ── sources ──────────────────────────────────────────────────────────────────
 async function drawSources() {
   const d = await (await api('/api/sources')).json();
+  // What does not run is what needs you; what does is a count to open.
   $('sourceinfo').innerHTML = `
-    <p class="hint">Active sources run on every scan. A dormant one says why it
-      will not, rather than silently finding nothing.</p>
-    <table><tr><th>Source</th><th>State</th></tr>
-    ${d.active.map(s => `<tr><td>${esc(platformName(s))}</td><td><span class="pill" style="--c:var(--ok)">Active</span></td></tr>`).join('')}
+    <details class="paste"><summary>${d.active.length} active source${d.active.length === 1 ? '' : 's'}
+      <span class="hint">read on every scan</span></summary>
+      <div class="pchips">${d.active.map(s => `<span class="pill" style="--c:var(--ok)">${esc(platformName(s))}</span>`).join('')}</div></details>
+    ${d.dormant.length ? `<table><tr><th>Not running</th><th>Why</th></tr>
     ${d.dormant.map(s => `<tr><td>${esc(platformName(s.name))}</td><td class="hint">${esc(cap(s.why))}</td></tr>`).join('')}
-    </table>`;
+    </table>` : ''}`;
   drawSourceKeys();
   drawDirectory();
   const boards = d.companies;
@@ -8117,9 +8134,11 @@ async function saveSetting(change, said) {
   return true;
 }
 
+const showPrefs = pageParts('prefs-tabs');
+
 async function drawPrefs() {
   cfg = await (await api('/api/config')).json();
-  drawSchedule(); drawFolders(); drawNotify(); drawUpdates(); drawPrefBoards(); drawKeys(); drawRemove();
+  drawSchedule(); drawFolders(); drawNotify(); drawUpdates(); drawKeys(); drawRemove();
 }
 
 function drawNotify() {
@@ -8426,25 +8445,6 @@ $('upd-toggle').onclick = async () => {
 document.querySelectorAll('#upd-said [data-out]').forEach(a =>
   a.onclick = e => { e.preventDefault(); openOut(a.href); });
 
-async function drawPrefBoards() {
-  const r = await api('/api/directory');
-  if (!r.ok) return;
-  const d = await r.json();
-  $('pb-state').textContent = d.enabled
-    ? `On: a scan reads ${d.read} of the ${d.total} built-in boards, for your countries and industries.`
-    : `Off: none of the ${d.total} built-in boards is read.`;
-  $('pb-toggle').textContent = d.enabled ? 'Turn off built-in boards' : 'Turn on built-in boards';
-  $('pb-toggle').dataset.icon = d.enabled ? 'power' : 'check';
-  $('pb-toggle').onclick = async () => {
-    if (await saveSetting({directory_enabled: !d.enabled},
-        d.enabled ? 'Built-in boards are off.' : 'Built-in boards are on.')) drawPrefBoards();
-  };
-}
-$('pb-sources').onclick = e => {
-  e.preventDefault();
-  document.querySelector('nav button[data-view="sources"]').click();
-};
-$('pref-run').onclick = () => $('run').click();
 
 // ── a newer version ──────────────────────────────────────────────────────────
 // Asked once per page load; the server asks GitHub at most once a day
@@ -8468,6 +8468,7 @@ async function checkVersion() {
   // update (a pip or Docker install) shows Settings' Updates, which says how.
   box.querySelector('#update-go').onclick = () => {
     if (d.can_install) { startUpdate(); return; }
+    showPrefs('general');
     document.querySelector('nav button[data-view="prefs"]').click();
     setTimeout(() => $('upd-state').scrollIntoView({block: 'center'}), 300);
   };

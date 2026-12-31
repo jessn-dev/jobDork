@@ -164,6 +164,9 @@ takes it out, the first one included once there are two (the next then
 becomes reader 1). A single reader is turned off with **Off**. The same
 provider can be listed twice with different models.
 
+A reader that is set up takes one line, with its provider and model: **Edit** opens
+it. One that still needs a model or a key stays open.
+
 Each reader card has the **Provider**, the **Ollama address** (empty uses
 Ollama on this computer; for Ollama on another computer, type its address,
 such as `http://100.101.102.103:11434`), the **API key** (for paid providers) and the **Model**
@@ -177,8 +180,8 @@ nothing is opened to your network:
 [the AI on two computers](https://github.com/jessn-dev/jobDork/blob/main/docs/run/ai-on-two-computers.md).
 
 **Using someone else's Ollama?** If its owner put it behind a gatekeeper
-that asks for a key, they can give you a **connection code**. Paste it in
-the box above the readers and click **Use this code**: it fills in their
+that asks for a key, they can give you a **connection code**. Open **Use a connection code**
+above the readers, paste it and click **Use this code**: it fills in their
 address and models, ticks **Send the Ollama key** on those lines, and holds
 the key like any other (in memory, or in this computer's keychain if you
 chose that). Click **Save** to keep the lines. Keep the code private, like
@@ -205,7 +208,7 @@ two more calls to each.
 
 A different model checks the readers' work better than the reader checks
 itself: one model marking its own work misses what it got wrong the same
-way twice. Add up to six **checkers** with **Add another checker**, tried in order like readers,
+way twice. Open **Second models, to check the readers** and add up to six **checkers** with **Add another checker**, tried in order like readers,
 and moved or removed the same way (a single checker is turned off with **None**). A
 checker:
 
@@ -322,7 +325,8 @@ next day. jobdork keeps under the limits, so a free key lasts:
   a free key, and nothing stops.
 - When a model is stopped, the AI page says why and when it is asked again.
 
-**Free Gemini and Groq keys: today's allowance** on the AI page shows each
+**Free Gemini and Groq keys: today's allowance** on the AI page (there when a
+reader or checker uses one of them; click it to open) shows each
 model's requests used and left today. Groq sends its numbers with every
 answer. Gemini says its limits only when it refuses, so jobdork learns them
 then; to stop sooner, type the daily limit Google AI Studio shows you in
