@@ -1,9 +1,9 @@
 {
- "version": "0.17.2",
+ "version": "0.17.3",
  "items": [
-  "**Plainer AI writing**: resumes, cover letters, messages and reviews drafted by local models (Gemma and Qwen in Ollama) follow tighter plain-English rules that cut corporate buzzwords, filler openers and trailing clauses, and the draft checks flag more of them.",
-  "**Safer resume reading**: a PDF made to cause trouble could use up your computer's memory when jobdork read it. The part that reads PDFs (pypdf) is updated.",
-  "**Security updates** in the desktop app (dnspython and cryptography) and in the Docker image (OpenSSL, busybox and sqlite).",
-  "**Fresher employer boards**: 334 of the 413 built-in employer boards have newer job counts and countries, and 7 that no longer answer with jobs are gone (Alorica, JCPenney, McGraw Hill, Okta, Spirit AeroSystems, Spotify and TSMC). The weekly check also no longer proposes dropping employers whose site only told it to slow down."
+  "**Job posts show more of the job**: the filters used now and then are behind **Filters**, cards are shorter, and an open post starts with its advert. Its status is a list beside **Apply**, and the AI tools are in three groups.",
+  "**The Dashboard has three parts**: **Overview**, **Activity & Logs** and **AI & Metrics**. **Run fresh scan**, **Delete all scanned posts** and **Start over** moved to **Settings**, under **Data & Reset**.",
+  "**Simpler setup pages**: Resume and Settings are split into parts, Search shows short lists as chips, and Sources and AI open with what needs you.",
+  "**Search**: a second **Add** right after the first works again."
  ]
 }

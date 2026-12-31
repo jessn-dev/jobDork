@@ -9,6 +9,106 @@ it and into an entry when the work is done.
 
 ---
 
+## Changed — 2026-12-31 — version 0.17.3
+
+0.17.3 carries the 4 entries below, everything since 0.17.2. For you:
+
+- **Job posts show more of the job**: the filters used now and then are behind
+  **Filters**, cards are shorter, and an open post starts with its advert. Its
+  status is a list beside **Apply**, and the AI tools are in three groups.
+- **The Dashboard has three parts**: **Overview**, **Activity & Logs** and **AI &
+  Metrics**. **Run fresh scan**, **Delete all scanned posts** and **Start over**
+  moved to **Settings**, under **Data & Reset**.
+- **Simpler setup pages**: Resume and Settings are split into parts, Search
+  shows short lists as chips, and Sources and AI open with what needs you.
+- **Search**: a second **Add** right after the first works again.
+
+Updating from 0.17.2: **Update** under Settings, Updates downloads 0.17.3,
+checks it, puts it in place and opens it again. The database and your
+settings do not change; some buttons are in new places.
+
+---
+
+## Changed — 2026-12-31 — Resume, Search, Sources, AI and Settings show what you need first
+
+The setup pages showed everything at once: six sections in a narrow column, a
+22-row table of sources that nearly all said *Active*, 18 dealbreaker buttons,
+and seven provider buttons on every AI card.
+
+- **Resume** has four parts: **Resumes & Preview**, **Projects & Education**, **AI
+  Review & Writing** and **Cover Letters**. **Replace your resume** takes the
+  place of the upload box once you have one, and the preview is wider.
+- **Search**: short lists are chips in two columns of boxes. The common
+  dealbreakers and the sentence test open when asked for.
+- **Sources**: the active ones are a count you can open, so what is not running,
+  **Add a Job Post** and the employer boards come first.
+- **AI**: a reader or checker that is set up takes one line, with **Edit**. The
+  connection code, the free keys' allowance and the checkers fold away.
+- **Settings** has three parts: **General**, **Keys & Files** and **Data &
+  Reset**. **Run a scan now** and the switch for the built-in employer boards
+  are gone from here: **Run a scan** is on the Dashboard, the switch on Sources.
+- Explanations are a line or two; the user guide has the rest.
+
+---
+
+## Fixed — 2026-12-31 — Search: a second Add right after the first works
+
+Each change on the Search page re-checks your job posts. When that finished, the
+page forgot the settings it was showing, and the next **Add** did nothing, with
+no message, until the page was opened again. It now keeps them, and reads the
+newer ones when the job ends.
+
+---
+
+## Changed — 2026-12-31 — The Dashboard has three parts, and what deletes moved to Settings
+
+The Dashboard was one page of about 3,000 pixels: eight equal buttons, three of
+which delete, then ten tiles on applications, the last run, eight charts, two
+logs and a table.
+
+- **Overview**, **Activity & Logs** and **AI & Metrics** split it. **Overview**
+  has the buttons, your applications and the last runs.
+- **Run a scan** and **AI: judge top job posts** stay in view; **Fetch missing
+  adverts**, **Re-apply filters** and **Check still open** are under **More
+  actions**.
+- **Run fresh scan**, **Delete all scanned posts** and **Start over** are in
+  **Settings**, under **Delete and start over**. They ask before deleting, as
+  before.
+- **Your applications** is five figures; replies show once you have recorded one.
+  **Running and waiting** shows only while something runs or waits.
+- **The menu** has one number per page. The one beside **My applications** adds
+  up what needs you there, red when a follow-up is past its date. The
+  explanation of a page opens when you rest on it, without an icon for it.
+- **My applications**: **Add application** and **Review rejections** are buttons
+  beside the title, a job takes two lines beside an open application, and
+  **Documents sent** and **Replies** fold away.
+
+---
+
+## Changed — 2026-12-31 — Job posts and the job window show more of the job and fewer controls
+
+Opening a job post showed no line of its advert before you scrolled: nine
+status buttons, a note field and two rows of links came first. Thirteen filters
+filled three rows above the list, and one card held up to eleven bordered boxes.
+
+- **Job posts**: search, status, which posts and sort stay in one row. The rest
+  are behind **Filters**, and each filter that is on shows as a chip you can
+  click off. The Google Jobs links moved under the list, and the offer to remove
+  old posts is one line.
+- **Cards**: title and score, one line of facts, one line of tags, and three
+  small buttons. The same fact is no longer shown twice.
+- **The job window**: the status is a list instead of nine buttons. **More**
+  holds **Check if still open**, **Replace the advert** and **Skip this
+  employer**. The note shows only when you add one. Beside the list, the title
+  and **Apply** stay in view while the advert scrolls.
+- **AI tools**: 17 buttons in four rows are now three groups. Tools that do
+  nearly the same thing share a button that says how they differ. **Keyword
+  ideas (AI)** moved to the **ATS match** tab. Nothing was removed.
+- Tags are tinted instead of outlined, so an outline now means something you can
+  press or type in.
+
+---
+
 ## Changed — 2026-12-28 — version 0.17.2
 
 0.17.2 carries the 8 entries below, everything since 0.17.1. For you:
