@@ -75,9 +75,9 @@ def test_the_google_jobs_link_carries_your_words_encoded_to_google_only():
     assert "return 'https://www.google.com/search?udm=8&q=' + encodeURIComponent(words);" in builder
     line = re.search(r"function drawGoogleJobs\(empty\) \{.*?\n\}", page, re.S).group(0)
     assert "openOut(this.dataset.url)" in line and "esc(t)" in line
-    # Above the list, where it is seen, not after its last post; drawn with
-    # every list, empty or not.
-    assert page.index('id="gjobs"') < page.index('<div id="list">')
+    # Under the list since 2026-12-31: it answers "not finding it here?", asked
+    # after looking. Drawn with every list, so an empty one shows it at once.
+    assert page.index('id="gjobs"') > page.index('<div id="list">')
     assert "drawGoogleJobs(!shown.length);" in page
 
 

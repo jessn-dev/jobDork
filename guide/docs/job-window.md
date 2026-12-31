@@ -10,28 +10,35 @@ window over the page. Both hold the same things.
 
 ## The top
 
-- **Match**, **Fit** and **AI** scores ([explained](scores.md)), and the
-  status.
+- The job title, the employer, place, arrangement and source. When the stored
+  advert is too short to screen, its length too. On a wide window this part
+  stays in view while the advert scrolls.
+- **Match**, **Fit** and **AI** scores ([explained](scores.md)).
 - <span id="rate-the-ai"></span>**Thumbs up and down** beside the AI score:
   was the AI verdict useful? Your answers are counted on the
   [Dashboard](dashboard.md#the-numbers); they are how you can tell whether
   a model is worth keeping.
+- **The status list** ([what each means](statuses.md#statuses)), with the
+  status's colour. Choose another to change it.
 - **Apply** opens the employer's page in your browser and marks the post
   *applied*, as the card's **Apply** does. **Open posting** only opens it.
   **Close** closes the window, or empties the space beside the list.
-- The employer, place, arrangement, source, and how long the stored advert
-  is. **Also posted at** lists the other places the same job was found,
-  and whether each is still up. **Skip this employer** adds the employer to
-  Search's [Employers to skip](search.md#skip-employers): its posts are
-  dropped, this one with them, and the window closes.
-- **The status buttons** ([what each means](statuses.md#statuses)). The
-  current status is outlined in its colour. Under them, your **Note** on the post
-  (Enter saves), the same one the card has.
+- **More** opens a short menu:
+    - **Check if still open** asks the posting now
+      ([listing tags](statuses.md#is-it-still-open)).
+    - **Replace the advert**: paste the full text yourself ([below](#advert)).
+    - **Skip this employer** adds the employer to Search's
+      [Employers to skip](search.md#skip-employers): its posts are dropped,
+      this one with them, and the window closes.
+- **+ Add note**: your own note on the post ("Phone screen Tuesday 10am").
+  Press Enter to save it; from then on it shows here.
 
 ## Advert
 
 The whole job advert, with:
 
+- **Also posted at**: the other places the same job was found, and whether
+  each is still up. A post from a recruitment firm says so here too.
 - **Tags to know**: what to know before you apply
   ([tags](statuses.md#tags-to-know)).
 - **On the employer's own board?** For a post from Adzuna, Himalayas, We
@@ -45,17 +52,28 @@ The whole job advert, with:
   advert that asks for one, marked *required* or *preferred*, and a tick for
   the ones you have (from your resume, or your list on
   [Search](search.md#your-certifications-and-licenses)).
-- **Paste the full advert** (or **Replace the advert**): some sources send
-  only a summary. Open the posting, copy the whole description, paste it and
+- **Paste the full advert** (or **Replace the advert**, under **More**): some
+  sources send only a summary. Open the posting, copy the whole description, paste it and
   **Save and re-screen**: the rules and scores read it at once.
-- **Check if still open**: asks the posting now
-  ([listing tags](statuses.md#is-it-still-open)).
 
 ## AI tools
 
 Everything the AI does for one post is on the **AI tools** tab. Buttons
 with an amber icon use the AI model from the [AI page](ai.md): free with a local model,
 paid by the word with Anthropic, Gemini, OpenAI or Groq.
+
+The tools are in three groups. A button with a small arrow opens a choice of
+tools that do nearly the same thing, each with a line on how it differs.
+
+| Group | Buttons |
+|---|---|
+| (top) | **Ask AI** |
+| **Write** | **Tailor resume** (Write tailored resume, Tailor my resume, Tailoring report), **Write cover letter (AI)**, **Message someone** (Recruiter message, Outreach message) |
+| **Improve my resume** | **Review my resume** (Review resume for this post, Recruiter feedback), **Skills to highlight**, and two forms to paste your own text into |
+| **Interview and after** | **Interview prep (AI)**, **Interview story (STAR)**, **Thank-you email**, **Offer negotiation** |
+
+The line at the foot of the tab says which model is used and whether it runs
+on your computer; click it for how to use what it writes.
 
 ![The AI tools tab](images/job-window-ai-tools.png)
 
@@ -100,7 +118,12 @@ Below the score, the advert's skills in three groups:
 
 **What to do** lists the changes that would raise the score.
 
-### The main buttons
+**Keyword ideas (AI)**, under it, asks the AI for the ten words it expects an
+applicant tracking system to look for in this advert, each marked found or
+missing in your resume. It can name terms beyond the skills list the score
+uses. (It was on the AI tools tab before.)
+
+### Writing and judging
 
 | Button | What you get |
 |---|---|
@@ -135,7 +158,7 @@ From your resume, your Resume page entries and this advert:
 - **Answers to build (STAR)**: for the three hardest behavioral questions,
   an outline from what your resume shows: situation, task, action (what you
   did) and result, with a number only if your resume has one. For a story
-  of your own, use **Interview story (STAR)** under Prepare.
+  of your own, use **Interview story (STAR)**.
 
 What it says about you (the fit, the answer points, the talking points) gets
 the hallucination check and the figures check, as a letter does. Saved as
@@ -160,7 +183,6 @@ prep and outreach message, rewritten with jobdork's rules.
 | Button | What you get |
 |---|---|
 | **Tailor my resume** | Suggested edits, not a new resume: rewordings of your lines (tick the ones you want), which lines to move up, and a skills line from skills you have that the advert asks for. An edit that adds a number you never wrote is left unticked, in red. **Download tailored resume** gives your resume with the ticked edits |
-| **Keyword ideas (AI)** | The ten words the AI expects an applicant tracking system to look for in this advert, each marked found or missing in your resume. The [ATS match](#ats-match) tab scores the same advert by script, for free; the AI can name terms beyond the skills list it uses. (Called **ATS keywords** before 0.16.1) |
 | **Skills to highlight** | The advert's three most important skills, the three things you did that best show them, and strong verbs for the role |
 | **Recruiter feedback** | The AI reads your resume as this post's recruiter would: strengths and gaps |
 
@@ -196,8 +218,7 @@ same instructions a model gets; nothing is saved under the tab.
 
 ### Prepare {#prepare}
 
-Under **Prepare**, at the foot of the tab, the AI helps with the rest of an
-application. Each button opens a short form (what it needs from you); **Write
+These five help with the rest of an application. Each button opens a short form (what it needs from you); **Write
 it** starts it, and the answer appears under the buttons when it is done,
 with **Copy** for the parts you would paste somewhere.
 
@@ -221,10 +242,11 @@ post's folder.
 
 ### Drafts through Claude Code
 
-**Draft: Screen, CV, Cover letter** use the `claude` command-line tool, a
+**Screen**, **CV** and **Cover letter**, under **Drafts through Claude Code**
+at the foot of the tab, use the `claude` command-line tool, a
 separate program from the AI page (installed with
-[Claude Code](https://claude.com/claude-code)). Without it these buttons are
-greyed out and the rest still works.
+[Claude Code](https://claude.com/claude-code)). Without it this part is
+not shown, and the rest still works.
 
 - **Screen**: is this worth applying to? A short, cheap read of the advert
   that flags travel, title mismatches and pay problems before you spend

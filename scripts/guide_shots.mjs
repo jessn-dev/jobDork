@@ -148,11 +148,16 @@ try {
   await run(view('roles'));
   await sleep(1500);
   await shoot('job-posts');
-  await shoot('job-posts-filters', {clip: '#view-roles'});
+  await run(`document.getElementById('f-open').click(); const m = document.getElementById('f-mode');
+    m.value = 'remote'; m.onchange();`);
+  await shoot('job-posts-filters', {clip: '#view-roles', height: 330});
+  await run(`document.getElementById('f-clear').click(); document.getElementById('f-open').click();`);
   await shoot('job-card', {clip: '#list .role'});
   await shoot('job-posts-google', {clip: '#gjobs'});
   await tip('badge-match', '#list .role .badge.match');
+  await run(`const s = document.getElementById('sort'); s.value = 'fit:desc'; s.onchange();`);
   await tip('badge-fit', '#list .role .badge.fit');
+  await run(`const s = document.getElementById('sort'); s.value = 'score:desc'; s.onchange();`);
   await tip('badge-ai', '#list .role .badge.ai');
 
   // The job post's window: the advert, then the AI tools tab.
@@ -161,7 +166,6 @@ try {
   await run(`await openRole(${lit(uid)});`);
   await sleep(1200);
   await shoot('job-window');
-  await shoot('job-window-statuses', {clip: '#dlg-head .statusbar'});
   // Opened again, not only redrawn: a picture taken beyond the window
   // resizes it for a moment, and a pane narrowed away gives its post back.
   // A tab's picture is the post beside the list, at its full length.
