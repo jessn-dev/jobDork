@@ -9,6 +9,137 @@ it and into an entry when the work is done.
 
 ---
 
+## Changed — 2026-12-28 — version 0.17.2
+
+0.17.2 carries the 8 entries below, everything since 0.17.1. For you:
+
+- **Plainer AI writing**: resumes, cover letters, messages and reviews drafted
+  by local models (Gemma and Qwen in Ollama) follow tighter plain-English rules
+  that cut corporate buzzwords, filler openers and trailing clauses, and the
+  draft checks flag more of them.
+- **Safer resume reading**: a PDF made to cause trouble could use up your
+  computer's memory when jobdork read it. The part that reads PDFs (pypdf) is
+  updated.
+- **Security updates** in the desktop app (dnspython and cryptography) and in
+  the Docker image (OpenSSL, busybox and sqlite).
+- **Fresher employer boards**: 334 of the 413 built-in employer boards have
+  newer job counts and countries, and 7 that no longer answer with jobs are
+  gone (Alorica, JCPenney, McGraw Hill, Okta, Spirit AeroSystems, Spotify and
+  TSMC). The weekly check also no longer proposes dropping employers whose
+  site only told it to slow down.
+
+Updating from 0.17.1: **Update** under Settings, Updates downloads 0.17.2,
+checks it, puts it in place and opens it again. The database and your
+settings do not change.
+
+---
+
+## Changed — 2026-12-28 — Ollama-tuned humanizer rules for AI-written resumes, letters and reviews
+
+Tightened the shared writing rules appended to AI prompts (`humanize.RULES`)
+for local Ollama models (Gemma and Qwen): anchored rules to JSON text values
+only, added positive sentence-structure and rhythm targets, banned
+participle-tail clauses (", resulting in...", ", thereby...", ", ensuring...",
+", demonstrating..."), throat-clearing openers and corporate buzzwords, and
+synced the post-generation tell checker (`humanize.PATTERNS`) to flag them.
+
+---
+
+## Fixed — 2026-12-28 — The weekly board check no longer drops employers that only told it to slow down
+
+The Monday check of the built-in employer boards removes a board that has shown
+no jobs for three weeks. It counted "rate limited" as no jobs. Workday turned
+away more of its requests each week, and by 2026-12-21 it proposed removing 192
+of 420 boards, 162 of them only because they were rate limited: Accenture,
+Adobe, AT&T and other employers that are still hiring.
+
+A board whose host refused the request is now kept and listed as failing. One
+that answers with no jobs, or no longer exists, is still removed after three
+weeks.
+
+The list also takes the newest result for each board from the five weekly
+checks waiting since November (#181, #186, #189, #196, #198), so 332 of the
+420 boards have fresh job counts and countries, and none is removed.
+
+---
+
+## Security — 2026-12-28 — pypdf 7.4.2, OpenSSL and filelock updated for published advisories
+
+- **pypdf 6.21.4 to 7.4.2** (CVE-2026-150312): a crafted PDF could make it use
+  very large amounts of memory. jobdork reads your resume with it, in the app,
+  the CLI and the Docker image. The lowest version accepted is now 7.2.0,
+  where it is fixed.
+- **The Docker image's base** moves to the current `python:3.14-alpine`, for
+  OpenSSL's CVE-2026-124709, and the image now also installs Alpine's fixed
+  busybox (CVE-2026-124747) and sqlite (CVE-2026-119586, CVE-2026-154739 and
+  CVE-2026-154740), which that base does not carry yet.
+- **filelock 4.2.4 to 4.7.0** (30 advisories, fixed by 4.3.0). Only CI's tools
+  use it; it is in no installer and not in the image. CI's Python 3.10 test job
+  keeps 4.1.0, because filelock 4.3.0 and later need Python 3.11.
+- **Pillow 13.0.0** has an advisory with no fixed release yet
+  (CVE-2026-137940, a crash in `ImageMath`). The security check accepts that
+  one advisory, with the reason beside it in `docker.yml`: the build uses
+  Pillow only to resize jobdork's own icon, never calls `ImageMath`, and the
+  app does not import Pillow.
+
+These advisories had stopped the `security` and `image` checks, and so every
+pull request, since December.
+
+---
+
+## Changed — 2026-12-28 — cryptography 51.0.1 and ruff 0.17.7
+
+The desktop installers are built with cryptography 51.0.1 instead of 50.0.2.
+Intel Macs keep 48.0.1, the last version published for them. The code style
+check (ruff) moves from 0.17.3 to 0.17.7; it found nothing new.
+
+---
+
+## Security — 2026-11-13 — The desktop app's Docker image installs jobdork from a built wheel
+
+`docker/desktop/Dockerfile` (the Linux desktop app in Docker, for testing)
+installed jobdork with `pip install .`, which OpenSSF Scorecard counts as an
+unpinned download (code scan #36). It now builds a wheel from the checkout
+and installs that file, as the main image has since #168. Every dependency
+was already installed by hash from `requirements-desktop.lock`.
+
+---
+
+## Fixed — 2026-11-13 — The image check no longer fails with the address in its log
+
+CI's `image` check failed now and then with "no address in the log", the
+address printed right under it. It piped the container's log to `grep -q`
+under `pipefail`: grep stops at the first match, `docker logs` is cut off,
+and the pipeline counts as failed. `scripts/check_image.sh` now reads the log
+first and looks in it. The 90-second wait added on 2026-10-30 for the same
+symptom stays.
+
+---
+
+## Security — 2026-11-13 — dnspython updated to 2.9.2
+
+CVE-2026-128089 in dnspython 2.9.0, which the desktop installer builds and CI
+pull in (through pydantic's email-validator), is fixed in 2.9.2. The desktop
+and CI lock files now pin 2.9.2; nothing else changed in them. The dashboard,
+the CLI and the Docker image never installed it (`requirements.lock` does not
+list it). CI's Python 3.10 test job keeps dnspython 2.8.0, the last release
+for Python 3.10, which has this and an earlier advisory: it only runs the
+tests, and nothing there looks up names through it.
+
+---
+
+## Changed — 2026-11-13 — The documentation catches up with 0.17.1
+
+The README names the Dashboard's application counts, replies, **Review your
+rejections** and editing what the AI wrote; PRIVACY.md says the text you give
+an AI tool (your own words included) goes to the provider you chose, and that
+replies and your edits stay on your computer; docs/ARCHITECTURE.md lists every
+table the database holds, `application_replies` among them; the guide's AI
+page lists **Turn into resume edits (AI)** among what a coding agent is asked
+to do.
+
+---
+
 ## Changed — 2026-11-13 — version 0.17.1
 
 0.17.1 carries the 8 entries below, everything since 0.17.0. For you:
