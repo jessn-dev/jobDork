@@ -71,8 +71,8 @@ checks waiting since November (#181, #186, #189, #196, #198), so 332 of the
   where it is fixed.
 - **The Docker image's base** moves to the current `python:3.14-alpine`, for
   OpenSSL's CVE-2026-124709, and the image now also installs Alpine's fixed
-  busybox (CVE-2026-124747) and sqlite (CVE-2026-119586), which that base does
-  not carry yet.
+  busybox (CVE-2026-124747) and sqlite (CVE-2026-119586, CVE-2026-154739 and
+  CVE-2026-154740), which that base does not carry yet.
 - **filelock 4.2.4 to 4.7.0** (30 advisories, fixed by 4.3.0). Only CI's tools
   use it; it is in no installer and not in the image. CI's Python 3.10 test job
   keeps 4.1.0, because filelock 4.3.0 and later need Python 3.11.
