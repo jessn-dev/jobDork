@@ -2007,7 +2007,7 @@ def page_problem(form: dict) -> dict:
     return {"logged": True}
 
 
-def _problems(conn) -> list[dict]:
+def _problems(conn, limit: int = PROBLEMS_SHOWN) -> list[dict]:
     """The last week's warnings and errors, newest first: every job's, and the app's.
 
     A job's come from its log lines marked warning or error (telemetry); the
@@ -2023,7 +2023,7 @@ def _problems(conn) -> list[dict]:
         "SELECT e.at, e.level, e.text, a.job, a.id, '' FROM activity_events e "
         "JOIN activity a ON a.id = e.activity_id "
         "WHERE e.level IN ('warning', 'error') AND e.at >= ? "
-        "ORDER BY at DESC LIMIT ?", (since, since, PROBLEMS_SHOWN))]
+        "ORDER BY at DESC LIMIT ?", (since, since, limit))]
 
 
 # ── metrics ───────────────────────────────────────────────────────────────────
@@ -2070,6 +2070,35 @@ def _percentile(values: list[float], p: float) -> float | None:
     return ordered[max(0, math.ceil(p / 100 * len(ordered)) - 1)]
 
 
+# An output's writer and checker, named as the Dashboard shows them.
+_PAIR_COLUMNS = (
+    "COALESCE(NULLIF(model, ''), 'unknown model') AS model, claims, unsupported, checked, "
+    "COALESCE(NULLIF(json_extract(guard_json, '$.model'), ''), 'unknown checker') AS checker")
+
+
+def _pairs(outputs) -> tuple[list[dict], list[dict]]:
+    """AI outputs by who wrote and who checked them, most claims first, and
+    by writer those nobody checked. A model standing in for one that failed
+    shows here with its own rate, instead of moving everyone's."""
+    pairs: dict[tuple, dict] = {}
+    unchecked: dict[str, int] = {}
+    for o in outputs:
+        if not o["checked"]:
+            unchecked[o["model"]] = unchecked.get(o["model"], 0) + 1
+            continue
+        p = pairs.setdefault((o["model"], o["checker"]), {
+            "model": o["model"], "checker": o["checker"], "outputs": 0,
+            "claims": 0, "unsupported": 0})
+        p["outputs"] += 1
+        p["claims"] += o["claims"]
+        p["unsupported"] += o["unsupported"]
+    for p in pairs.values():
+        p["rate"] = p["unsupported"] / p["claims"] if p["claims"] else None
+    # lambda: the pair with the most claims says the most, so it comes first.
+    return (sorted(pairs.values(), key=lambda p: -p["claims"]),
+            [{"model": m, "outputs": n} for m, n in unchecked.items()])
+
+
 def metrics(cfg, days: int = 30) -> dict:
     """The Dashboard's numbers for the last `days` days, and a day-by-day split.
 
@@ -2099,11 +2128,9 @@ def metrics(cfg, days: int = 30) -> dict:
             "SELECT seconds, ok, model FROM llm_calls WHERE at >= ?", (since,)).fetchall()
         first_call = conn.execute("SELECT MIN(at) FROM llm_calls").fetchone()[0] or ""
         outputs = conn.execute(
-            "SELECT kind, COALESCE(NULLIF(model, ''), 'unknown model') AS model, "
-            "substr(created_at, 1, 10) AS day, claims, unsupported, "
-            "checked, feedback, "
-            "COALESCE(NULLIF(json_extract(guard_json, '$.model'), ''), 'unknown checker') "
-            "AS checker FROM ai_outputs WHERE created_at >= ?",
+            # Safe: _PAIR_COLUMNS is fixed text; the date is a parameter.
+            "SELECT kind, substr(created_at, 1, 10) AS day, feedback, "  # nosec B608
+            + _PAIR_COLUMNS + " FROM ai_outputs WHERE created_at >= ?",
             (since,)).fetchall()
         # Every model that has had output checked, in the order first used.
         # That order is the colour order, so a model keeps its colour when
@@ -2183,6 +2210,9 @@ def metrics(cfg, days: int = 30) -> dict:
                 k["claims"] += o["claims"]
                 k["unsupported"] += o["unsupported"]
 
+    pairs, unchecked = _pairs(outputs)
+    from ..ai import measured
+
     usage = _usage(usage_rows, callers, dates)
     usage["tokens_since"] = first_tokens[:10]
 
@@ -2214,6 +2244,9 @@ def metrics(cfg, days: int = 30) -> dict:
                           # claims flagged in what was set aside.
                           "rewrites": len(drafts),
                           "set_aside_flags": sum(o["unsupported"] for o in drafts),
+                          "pairs": pairs, "unchecked": unchecked,
+                          # Chosen models that did badly when measured.
+                          "notes": measured.notes(cfg),
                           "by_kind": [kinds[k] for k in OUTPUT_KINDS if k in kinds],
                           "recorded_since": first_output[:10]},
         "feedback": {"up": ups, "down": downs,
@@ -2898,13 +2931,13 @@ def ask_forget(cfg) -> dict:
 
 def llm_state(cfg) -> dict:
     """AI settings for the page. Says which keys are held, never what they are."""
-    from ..ai import limits, llm
+    from ..ai import limits, llm, measured
     from ..core import keystore
     from ..core.config import MAX_READERS, SETUP_MAX_READERS
 
     settings = llm.Settings.from_config(cfg)
 
-    def listed(models) -> list[dict]:
+    def listed(models, role: str) -> list[dict]:
         out = []
         for r in models:
             one = llm.Settings(provider=r.provider, model=r.model,
@@ -2912,13 +2945,15 @@ def llm_state(cfg) -> dict:
                                ollama_key=r.ollama_key)
             out.append({"provider": r.provider, "model": r.model,
                         "ollama_url": r.ollama_url, "ollama_key": r.ollama_key,
-                        "label": one.label, "problem": one.problem()})
+                        "label": one.label, "problem": one.problem(),
+                        # Said when the model did badly when we measured it.
+                        "note": measured.note(role, r.provider, r.model)})
         return out
 
     return {
         "providers": llm.PROVIDERS,
-        "readers": listed(cfg.llm.readers),
-        "checkers": listed(cfg.llm.checkers),
+        "readers": listed(cfg.llm.readers, "reader"),
+        "checkers": listed(cfg.llm.checkers, "checker"),
         # Setup offers a few; the AI page, later, the rest.
         "max_readers": SETUP_MAX_READERS if cfg.setup_step else MAX_READERS,
         "provider": cfg.llm.provider,
@@ -3893,15 +3928,56 @@ def report_send(cfg, form: dict) -> dict:
     return {"sent": True, "issue_url": str(answer.get("issue_url") or "")}
 
 
+def _ai_summary(cfg, conn) -> list[str]:
+    """The last week's AI use for a problem report: which models are chosen,
+    how often each answered or failed and at what, and the hallucination rate
+    of each pair. Counts and model names; no address, prompt or answer."""
+    from ..ai import llm
+
+    def named(lines) -> str:
+        return ", then ".join(llm.Settings(provider=x.provider, model=x.model).label
+                              for x in lines) or "none"
+
+    since = time.strftime("%Y-%m-%dT%H:%M:%S",
+                          time.localtime(time.time() - PROBLEM_DAYS * 86400))
+    out = [f"Readers: {named(cfg.llm.readers)}", f"Checkers: {named(cfg.llm.checkers)}"]
+    models: dict[str, dict] = {}
+    for r in conn.execute(
+            "SELECT COALESCE(NULLIF(model, ''), 'unknown model') AS model, "
+            "COALESCE(NULLIF(purpose, ''), 'unnamed') AS purpose, ok, "
+            "COALESCE(NULLIF(error, ''), 'unrecorded') AS error, COUNT(*) AS n "
+            "FROM llm_calls WHERE at >= ? GROUP BY 1, 2, 3, 4 ORDER BY n DESC", (since,)):
+        m = models.setdefault(r["model"], {"calls": 0, "failed": 0, "why": []})
+        m["calls"] += r["n"]
+        if not r["ok"]:
+            m["failed"] += r["n"]
+            m["why"].append(f"{r['purpose']} {r['error']} {r['n']}")
+    for model, m in models.items():
+        out.append(f"{model}: {m['calls']} calls, {m['failed']} failed"
+                   + (f" ({', '.join(m['why'][:8])})" if m["why"] else ""))
+    from ..ai.judging import DRAFT
+    pairs, unchecked = _pairs(conn.execute(
+        # Safe: _PAIR_COLUMNS is fixed text; the values are parameters.
+        "SELECT " + _PAIR_COLUMNS + " FROM ai_outputs WHERE created_at >= ? AND kind != ?",  # nosec B608
+        (since, DRAFT)).fetchall())
+    for p in pairs:
+        out.append(f"{p['model']} checked by {p['checker']}: {p['unsupported']} of "
+                   f"{p['claims']} claims unsupported, {p['outputs']} outputs")
+    out += [f"{u['model']}: {u['outputs']} outputs not checked" for u in unchecked]
+    return out
+
+
 def _report(cfg, form: dict):
     from ..db.store import Store
 
-    problems = []
+    problems, ai = [], []
     if form.get("logs"):
         with Store(cfg.db_path) as store:
-            problems = _problems(store.conn)
+            # More than fit: the report picks, so AI failures keep a place.
+            problems = _problems(store.conn, 500)
+            ai = _ai_summary(cfg, store.conn)
     try:
-        return feedback_mod.build(form, cfg, problems)
+        return feedback_mod.build(form, cfg, problems, ai)
     except feedback_mod.FeedbackError as exc:
         raise ApiError(str(exc)) from exc
 

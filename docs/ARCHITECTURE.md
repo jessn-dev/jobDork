@@ -236,7 +236,10 @@ rule-based score and never hides a post.
 
 **One entry point for every provider.** `ai/llm.py` asks for one JSON object
 matching a schema, from Ollama, Anthropic, Gemini, OpenAI or Groq, and records the
-call (`llm_calls`, with its purpose). Keys live in memory in the server
+call (`llm_calls`, with its purpose). An answer that is not JSON is asked for
+once more, with the schema spelled out, before the next reader is tried; the
+log says what such an answer looked like, never what it said. Models that
+measured badly are in `ai/measured.py`, from AI-MODELS.md's tables. Keys live in memory in the server
 process and nowhere else.
 
 **The advert is hostile input**, as it is for `claude -p`: fenced, fence

@@ -1275,6 +1275,11 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
           <div class="legend" id="m-fb-legend" style="margin-top:.35rem"></div>
           <div class="chart" id="m-fb"></div>
         </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Who wrote, who checked</h3>
+            <span class="sub">Claims not supported, by pair of models</span></div>
+          <div id="m-pairs"></div>
+        </div>
       </div>
 
       <div id="m-usage">
@@ -1490,7 +1495,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <div class="field"><label for="fbk-shots">Screenshots <span class="hint">(up to 3, PNG, JPEG or WebP, 2 MB each)</span></label>
         <input id="fbk-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple></div>
       <div class="field">
-        <label class="check-inline"><input type="checkbox" id="fbk-logs" checked> Include the last 7 days' warnings and errors</label>
+        <label class="check-inline"><input type="checkbox" id="fbk-logs" checked> Include the last 7 days' warnings, errors and AI call counts</label>
         <label class="check-inline"><input type="checkbox" id="fbk-app" checked> Include the app's version and system</label></div>
       <div class="bar">
         <button type="button" data-icon="eye" class="act" id="fbk-preview">Preview</button>
@@ -5216,6 +5221,18 @@ function drawMetrics() {
        bands: HAL_BANDS});
   }
 
+  // Each writer with each checker, then what nobody checked: a model that
+  // stood in for one that failed has its own line here.
+  const pairs = [...(h.pairs || []), ...(h.unchecked || [])];
+  $('m-pairs').innerHTML = (h.notes || []).map(x => `<p class="hint agentnote">${esc(x)}</p>`).join('') +
+    table([{label: 'Written by', get: x => esc(x.model)},
+      {label: 'Checked by', get: x => x.checker ? esc(x.checker) : '<span class="warnc">Not checked</span>'},
+      {label: 'Outputs', num: 1, get: x => n(x.outputs)},
+      {label: 'Unsupported', num: 1, get: x => x.claims ? `${n(x.unsupported)} of ${n(x.claims)}` : '-'},
+      {label: 'Rate', num: 1, get: x => x.rate == null ? '-'
+        : `<span class="${halBand(x.rate * 100).cls}c">${pct(x.rate)}</span>`}],
+      pairs, 'No AI output in this period.');
+
   // Feedback
   const fb = d.feedback;
   $('m-fb-sub').textContent = fb.approval == null ? '' : `${pct(fb.approval)} approval`;
@@ -5757,8 +5774,9 @@ function syncReaders() {
     if (!r) return;
     // Open now, open when drawn again: only Save folds it.
     if (!card.classList.contains('compact')) r.edit = true;
-    const which = card.querySelector('.r-agent');
+    const which = card.querySelector('.r-agent'), had = r.model;
     r.model = r.provider === 'agent' ? (which ? which.value : '') : card.querySelector('.r-model').value.trim();
+    if (r.model !== had) r.note = '';          // about the model it was; Save asks again
     if (r.provider === 'ollama') {
       r.ollama_url = card.querySelector('.r-url').value.trim();
       r.ollama_key = card.querySelector('.r-okey').checked;
@@ -5827,6 +5845,7 @@ function drawList(list, loadAll) {
       <span class="acts">${readerDone(r) ? '<button data-icon="pen-line" class="act r-edit" type="button">Edit</button>' : ''}${items.length > 1 ? `${i > 0 ? `<button data-icon="chevron-left" class="act r-up" type="button" title="Ask this one earlier">Earlier</button>` : ''}
         ${i < items.length - 1 ? `<button data-icon="chevron-right" class="act r-down" type="button" title="Ask this one later">Later</button>` : ''}
         <button data-icon="trash-2" class="act r-del" type="button">Remove</button>` : ''}</span></div>
+    ${r.note ? `<p class="hint agentnote">${esc(r.note)}</p>` : ''}
     <div class="rbody"${readerDone(r) ? ' hidden' : ''}>
     <div class="field"><label>Provider</label><div class="seg r-prov">${
       // A coding agent: on one line at most, a reader or a checker (agentTaken).
@@ -5934,7 +5953,7 @@ function wireReader(card, load) {
   const list = card.dataset.list, i = Number(card.dataset.i), r = ai[list][i];
   card.querySelectorAll('.r-prov button').forEach(b => b.onclick = () => {
     syncReaders();
-    if (r.provider !== b.dataset.p) r.model = '';
+    if (r.provider !== b.dataset.p) r.model = r.note = '';
     r.provider = b.dataset.p;
     // A new Coding agent line names the first agent it may (any, when it may).
     if (r.provider === 'agent') r.model = agentChoices(list)[0] || '';

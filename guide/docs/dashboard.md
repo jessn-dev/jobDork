@@ -109,6 +109,11 @@ The charts below them:
   The **Hallucination** tile mixes every checker used in the period, so
   after you change checker, **By checker** shows the new one's rate at
   once, while the tile catches up as the old runs leave the period.
+- **Who wrote, who checked**: the same claims for each pair of models: the one
+  that wrote and the one that checked. When a reader fails and the next one
+  answers, the stand-in has its own line. **Not checked** counts what no
+  model checked. A note above the table names a model you chose that did
+  badly when we measured it.
 - **Feedback on AI output, per day**: your thumbs up and down on AI
   writing ([how to rate it](job-window.md#rate-the-ai)).
 
@@ -145,7 +150,9 @@ its own chat.
   (429), key refused, provider error (5xx), timed out, could not reach,
   an answer cut off at its length limit, an answer that was not JSON, and
   so on. A provider busy for a moment (502, 503, 504) is asked twice more,
-  a few seconds apart, and only counts as an error if all three fail.
+  a few seconds apart, and only counts as an error if all three fail. An
+  answer that was not JSON (jobdork could not read it) is asked for once
+  more; both calls are counted.
 - **Usage per model**, one line per model; **Model** shows one:
   - **Input tokens per model**: what was sent: the prompt, the advert,
     your resume.
