@@ -17,9 +17,11 @@ GitHub page, where you can follow it.
    never shown on the public issue.
 5. **Screenshots** (optional): up to 3 pictures, PNG, JPEG or WebP, 2 MB
    each. A picture of the problem often says more than the details.
-6. **Include the last 7 days' warnings and errors** and **Include the
+6. **Include the last 7 days' warnings, errors and AI call counts** and **Include the
    app's version and system**: both ticked by default, and usually what a
-   problem needs to be found.
+   problem needs to be found. The AI call counts say which models you
+   chose, how often each answered or failed, and how many of its claims had
+   no support: names and numbers, nothing the AI read or wrote.
 
 !!! tip "Taking a screenshot"
     **Mac:** Shift-Command-4, then drag over the part to capture; it lands

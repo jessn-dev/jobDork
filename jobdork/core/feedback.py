@@ -14,7 +14,7 @@ browser, or saved as a file.
 
 What leaves the machine is exactly what the preview shows: what you wrote,
 the app's version and system, and, if you tick it, the last week's warnings
-and errors, scrubbed of keys, tokens, email addresses and your home folder.
+and errors and how often each AI model answered or failed, scrubbed of keys, tokens, email addresses and your home folder.
 Never your resume, job posts or config.
 """
 
@@ -42,6 +42,9 @@ KINDS = {"problem": "Problem", "idea": "Idea", "question": "Question"}
 MAX_TITLE = 120
 MAX_DETAILS = 8_000
 MAX_LOG_LINES = 60
+# AI failures keep up to this many of those lines however many others are
+# newer: a noisy scan pushed them out of the reports they were the reason for.
+MAX_AI_LINES = 30
 MAX_LOG_CHARS = 500
 MAX_SHOTS = 3
 MAX_SHOT_BYTES = 2 * 1024 * 1024
@@ -105,6 +108,7 @@ class Report:
     reply_to: str = ""
     app: dict = field(default_factory=dict)
     logs: list[dict] = field(default_factory=list)
+    ai: list[str] = field(default_factory=list)     # counts and model names only
     screenshots: list[dict] = field(default_factory=list)
 
     def text(self) -> str:
@@ -114,6 +118,8 @@ class Report:
         out = [self.details.strip() or "(no details)"]
         if self.app:
             out += ["", "### App", ""] + [f"- {k}: {v}" for k, v in self.app.items()]
+        if self.ai:
+            out += ["", "### AI, last 7 days", ""] + [f"- {line}" for line in self.ai]
         if self.logs:
             out += ["", f"### Warnings and errors, last 7 days ({len(self.logs)})",
                     "", "```"]
@@ -184,7 +190,19 @@ def _screenshots(raw) -> list[dict]:
     return shots
 
 
-def build(form: dict, cfg, problems: list[dict]) -> Report:
+def _chosen(problems: list[dict]) -> list[dict]:
+    """The lines a report has room for, in the order given: up to
+    MAX_AI_LINES about the AI get a place first, then the newest others."""
+    # As ai/llm.py words them; a refused key's has telemetry's words before it.
+    about_ai = [i for i, p in enumerate(problems)
+                if "AI call failed (" in str(p.get("text") or "")
+                or str(p.get("text") or "").startswith("AI: ")]
+    others = [i for i in range(len(problems)) if i not in set(about_ai)]
+    line = about_ai[:MAX_AI_LINES] + others + about_ai[MAX_AI_LINES:]
+    return [problems[i] for i in sorted(line[:MAX_LOG_LINES])]
+
+
+def build(form: dict, cfg, problems: list[dict], ai: list[str] | None = None) -> Report:
     """A report from the Dashboard's form; refuses what cannot be sent."""
     kind = str(form.get("kind") or "")
     if kind not in KINDS:
@@ -205,10 +223,11 @@ def build(form: dict, cfg, problems: list[dict]) -> Report:
         logs = [{"at": str(p.get("at") or ""), "level": str(p.get("level") or ""),
                  "source": p.get("job") or p.get("source") or "app",
                  "text": scrub(p.get("text"))[:MAX_LOG_CHARS]}
-                for p in problems[:MAX_LOG_LINES]]
+                for p in _chosen(problems)]
     return Report(kind=kind, title=scrub(title), details=scrub(details),
                   reply_to=reply_to, app=app_info(cfg) if form.get("app", True) else {},
-                  logs=logs, screenshots=_screenshots(form.get("screenshots")))
+                  logs=logs, ai=[scrub(x) for x in ai or []] if form.get("logs") else [],
+                  screenshots=_screenshots(form.get("screenshots")))
 
 
 def send(report: Report, url: str = "") -> dict:

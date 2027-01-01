@@ -518,6 +518,139 @@ def test_out_of_memory_rate_limits_and_refusals_are_asked_once():
             undo()
         assert (len(posts), slept) == (1, []), status
 
+# ── answers that are not JSON ────────────────────────────────────────────────
+
+def _replies(contents, readers=("gpt-oss:20b",), purpose="guard_extract"):
+    """complete_json over Ollama readers, the network stubbed: `contents` are
+    the replies in order, a dict given whole. (answer or error, prompts
+    asked, calls recorded, warnings)."""
+    import logging
+
+    from jobdork.core import telemetry
+    asked, told, warned = [], [], []
+    left = list(contents)
+
+    def fake(url, body, headers, timeout):
+        asked.append((body["model"], body["messages"][1]["content"]))
+        reply = left.pop(0)
+        return reply if isinstance(reply, dict) else {
+            "message": {"content": reply}, "done_reason": "stop"}
+
+    class Keep(logging.Handler):
+        def emit(self, record):
+            if record.levelno >= logging.WARNING:
+                warned.append(record.getMessage())
+
+    keep = Keep()
+    llm.log.addHandler(keep)
+    saved = llm._post, telemetry.llm
+    llm._post = fake
+    # lambda: stands in for telemetry.llm, keeping what it was given.
+    telemetry.llm = lambda model, seconds, ok, **k: told.append((model, ok, k.get("error", "")))
+    first, *rest = [llm.Settings(provider="ollama", model=m) for m in readers]
+    first.fallbacks = rest
+    try:
+        got = llm.complete_json(first, "sys", "the question", {"type": "object"}, 500, purpose)
+    except llm.LLMError as exc:
+        got = exc
+    finally:
+        llm._post, telemetry.llm = saved
+        llm.log.removeHandler(keep)
+    return got, asked, told, warned
+
+
+def test_an_answer_that_is_not_json_is_asked_for_once_more():
+    got, asked, told, _ = _replies(["Sure! The resume lists Django.", '{"ok": true}'])
+    assert got == {"ok": True}
+    assert asked[0][1] == "the question"
+    assert asked[1][1].startswith("the question") and "one JSON object" in asked[1][1]
+    assert '{"type": "object"}' in asked[1][1], "the schema is spelled out"
+    # Both calls are counted: the first was made, and failed.
+    assert [(ok, error) for _, ok, error in told] == [(False, "not_json"), (True, "")]
+
+
+def test_a_second_bad_answer_goes_to_the_next_reader_and_the_log_names_it():
+    got, asked, _, warned = _replies(["no", "still no", '{"ok": true}'],
+                                     ("gpt-oss:20b", "gemma4:26b"))
+    assert got == {"ok": True}
+    assert [model for model, _ in asked] == ["gpt-oss:20b", "gpt-oss:20b", "gemma4:26b"]
+    assert asked[2][1] == "the question", "the next reader gets the question as it was"
+    assert ("AI: Ollama (local) · gpt-oss:20b could not answer (guard_extract); "
+            "Ollama (local) · gemma4:26b answered instead") in warned
+
+
+def test_an_answer_cut_off_is_said_to_be_and_not_asked_for_again():
+    got, asked, told, _ = _replies([{"message": {"content": '{"claims": ["a'},
+                                     "done_reason": "length", "eval_count": 500}])
+    assert "cut off at its length limit, after 500 tokens" in str(got)
+    assert len(asked) == 1 and told[0][2] == "cut_off"
+
+
+def test_the_log_describes_a_bad_answer_without_a_word_of_it():
+    """Warnings go into problem reports, which become public issues."""
+    secret = "Jordan Reyes worked at Lakeside Hospital"
+    got, _, _, warned = _replies([secret, '{"summary": "' + secret])
+    assert "Jordan" not in " ".join(warned) + str(got) and "Lakeside" not in " ".join(warned)
+    assert "plain text, 40 characters, ended: stop" in warned[0]
+    assert "broken JSON" in warned[1]
+    assert "an empty answer" in _replies(["", ""])[3][0]
+
+
+def test_the_answer_is_found_past_fences_reasoning_and_prose():
+    want = {"a": {"b": 1}}
+    for text in ('```json\n{"a": {"b": 1}}\n```',
+                 '<think>maybe {"a": 2}?</think>{"a": {"b": 1}}',
+                 '<|channel|>analysis<|message|>so {"a": 2}<|end|><|start|>assistant'
+                 '<|channel|>final <|constrain|>json<|message|>{"a": {"b": 1}}',
+                 'Here it is: {"a": {"b": 1}} I hope {that} helps.'):
+        assert llm._parse_object(text) == want, text
+    # Half an answer is not an answer, though a whole object is inside it.
+    for text in ('{"a": {"b": 1}, "c": [', "[1, 2]"):
+        try:
+            llm._parse_object(text)
+        except llm.NotJSON:
+            continue
+        raise AssertionError(f"accepted {text}")
+
+
+# ── models that did badly when measured ──────────────────────────────────────
+
+def test_a_model_that_measured_badly_is_named_and_the_rest_are_not():
+    from jobdork.ai import measured
+    assert "14.9%" in measured.note("reader", "ollama", "gpt-oss:20b")
+    assert measured.note("reader", "ollama", "gpt-oss") and \
+        measured.note("reader", "ollama", "GPT-OSS:20b-q8_0")
+    assert "made up" in measured.note("checker", "ollama", "bespoke-minicheck:latest")
+    for role, provider, model in (
+            ("reader", "ollama", measured.BEST_READER), ("checker", "ollama", measured.BEST_CHECKER),
+            ("reader", "ollama", "gpt-oss:120b"),         # another size: not measured
+            ("reader", "groq", "openai/gpt-oss-20b"),     # nor any hosted model
+            ("checker", "ollama", "mistral-small3.2:24b"),  # second best at checking
+            ("reader", "agent", ""), ("reader", "ollama", "")):
+        assert measured.note(role, provider, model) == "", (role, model)
+
+
+def test_the_measured_rates_are_the_ones_in_the_document():
+    from pathlib import Path
+
+    from jobdork.ai import measured
+    page = (Path(__file__).resolve().parent.parent / "docs/AI-MODELS.md").read_text("utf-8")
+    for model, rate in {**measured.READERS, measured.BEST_READER: measured.BEST_RATE}.items():
+        row = next(x for x in page.splitlines() if x.startswith("|") and f"`{model}`" in x)
+        assert f"{rate}%" in row, (model, rate)
+
+
+def test_the_ai_page_is_told_about_each_line_s_model():
+    from jobdork.core.config import Config, Reader
+    from jobdork.web import api
+    cfg = Config(titles_include=["x"])
+    cfg.llm.readers = [Reader(provider="ollama", model="gemma4:26b")]
+    cfg.llm.checkers = [Reader(provider="ollama", model="gpt-oss:20b")]
+    page = api.llm_state(cfg)
+    assert page["readers"][0]["note"] == ""
+    assert "rejected claims that were true" in page["checkers"][0]["note"]
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]

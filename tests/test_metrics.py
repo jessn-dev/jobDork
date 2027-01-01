@@ -163,6 +163,30 @@ def test_usage_is_counted_per_day_and_model_with_failures_by_kind():
                for d in m["per_day"]) == 2
     assert u["tokens_since"] == _day(40)[:10]
 
+def test_each_writer_and_checker_pair_has_its_own_rate():
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg = _seed(tmp)
+        with Store(cfg.db_path) as store:
+            for model, checker, claims, bad, checked in (
+                    ("gemma", "qwen", 40, 1, 1), ("gemma", "qwen", 60, 1, 1),
+                    ("gpt-oss", "qwen", 20, 5, 1), ("gpt-oss", "", 0, 0, 0)):
+                store.conn.execute(
+                    "INSERT INTO ai_outputs(kind, model, created_at, claims, unsupported, "
+                    "checked, guard_json) VALUES('judge', ?, ?, ?, ?, ?, json_object('model', ?))",
+                    (model, _day(0), claims, bad, checked, checker))
+            store.conn.commit()
+        h = api.metrics(cfg, 7)["hallucination"]
+    first = h["pairs"][0]
+    assert (first["model"], first["checker"], first["outputs"], first["rate"]) == (
+        "gemma", "qwen", 2, 0.02)
+    # lambda: the stand-in's own line, found by its name.
+    other = next(filter(lambda p: p["model"] == "gpt-oss", h["pairs"]))
+    assert (other["claims"], other["rate"]) == (20, 0.25)
+    assert {"model": "gpt-oss", "outputs": 1} in h["unchecked"]
+    assert sum(p["claims"] for p in h["pairs"]) == h["claims"]
+    assert h["notes"] == []
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]

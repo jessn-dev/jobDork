@@ -164,6 +164,14 @@ takes it out, the first one included once there are two (the next then
 becomes reader 1). A single reader is turned off with **Off**. The same
 provider can be listed twice with different models.
 
+An answer jobdork cannot read is asked for once more before the next reader
+is tried. When another reader answers instead, **Warnings and errors** on the
+Dashboard names both.
+
+If you pick a local model that did badly when we measured it, a note on its
+line says how badly and which to use instead. The model still works; the note
+appears once you click **Save**.
+
 A reader that is set up takes one line, with its provider and model: **Edit** opens
 it. One that still needs a model or a key stays open.
 

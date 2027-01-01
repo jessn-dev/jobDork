@@ -194,6 +194,51 @@ def test_the_dashboard_previews_a_report():
     _with_server(check)
 
 
+def test_ai_failures_keep_a_place_in_a_report_full_of_other_warnings():
+    noise = [{"at": f"2026-12-31T10:{i // 60:02}:{i % 60:02}", "level": "warning",
+              "job": "scan", "text": f"blocked {i}"} for i in range(200)]
+    ai = {"at": "2026-12-30T09:00:00", "level": "warning", "job": "judge",
+          "text": "AI call failed (Ollama (local) · gpt-oss:20b, judge): not JSON"}
+    logs = feedback.build(_form(), Config(), [*noise, ai]).logs
+    assert len(logs) == feedback.MAX_LOG_LINES
+    assert logs[-1]["text"].startswith("AI call failed") and logs[0]["text"] == "blocked 0"
+    many = feedback.build(_form(), Config(), [ai] * 200 + noise).logs
+    assert sum(x["text"].startswith("AI") for x in many) == feedback.MAX_AI_LINES
+
+
+def test_the_ai_summary_has_counts_and_names_and_goes_only_with_the_logs():
+    import tempfile
+    import time
+
+    from jobdork.core.config import Reader
+    from jobdork.db.store import Store
+    from jobdork.web import api
+    now = time.strftime("%Y-%m-%dT%H:%M:%S")
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg = Config(titles_include=["x"], db_path=str(Path(tmp) / "t.db"))
+        cfg.llm.readers = [Reader(provider="ollama", model="gpt-oss:20b",
+                                  ollama_url="http://my-secret-box:11434")]
+        with Store(cfg.db_path) as store:
+            for ok, error in ((1, ""), (0, "not_json"), (0, "not_json")):
+                store.conn.execute(
+                    "INSERT INTO llm_calls(at, model, purpose, seconds, ok, error) "
+                    "VALUES(?, 'gpt-oss:20b', 'guard_extract', 1, ?, ?)", (now, ok, error))
+            for checked, claims, bad in ((1, 10, 2), (0, 0, 0)):
+                store.conn.execute(
+                    "INSERT INTO ai_outputs(kind, model, created_at, claims, unsupported, "
+                    "checked, guard_json) VALUES('judge', 'gpt-oss:20b', ?, ?, ?, ?, ?)",
+                    (now, claims, bad, checked, '{"model": "qwen"}'))
+            store.conn.commit()
+        text = api.report_preview(cfg, _form())["text"]
+        assert "### AI, last 7 days" in text
+        assert "Readers: Ollama (local) · gpt-oss:20b" in text and "Checkers: none" in text
+        assert "gpt-oss:20b: 3 calls, 2 failed (guard_extract not_json 2)" in text
+        assert "gpt-oss:20b checked by qwen: 2 of 10 claims unsupported, 1 outputs" in text
+        assert "gpt-oss:20b: 1 outputs not checked" in text
+        assert "my-secret-box" not in text
+        assert "### AI, last" not in api.report_preview(cfg, _form(logs=False))["text"]
+
+
 if __name__ == "__main__":
     failures = 0
     tests = [(name, fn) for name, fn in sorted(globals().items())

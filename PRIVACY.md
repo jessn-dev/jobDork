@@ -127,7 +127,7 @@ Nothing is sent to an AI provider unless you chose one.
 The **Feedback** page sends a report only when you press **Send**, and shows
 you first exactly what will be sent: what you wrote, jobdork's version and
 your operating system, and, only if you tick it, the last week's warnings and
-errors, with keys, tokens, email addresses, IP addresses and your home folder
+errors and how often each AI model answered or failed (model names and counts), with keys, tokens, email addresses, IP addresses and your home folder
 removed. Never your resume, job posts or settings.
 
 It goes to a small service run by jobdork's maintainers on Cloudflare

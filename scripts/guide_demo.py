@@ -90,7 +90,7 @@ llm:
     - {provider: ollama, model: gemma4:26b}
     - {provider: ollama, model: qwen2.5:3b}
   checkers:
-    - {provider: ollama, model: llama3.2:3b}
+    - {provider: ollama, model: qwen3.8:27b}
   guard: true
 """
 
@@ -205,7 +205,7 @@ def build(folder: Path) -> Path:
             unsupported = 1 if i == 3 else 0
             guard = {"checked": True, "error": "", "claims": claims,
                      "unsupported": unsupported, "rate": unsupported / claims,
-                     "model": "Ollama (local) · llama3.2:3b", "second": True, "note": "",
+                     "model": "Ollama (local) · qwen3.8:27b", "second": True, "note": "",
                      "flagged": [{"claim": "Managed a unit budget", "verdict": "unsupported"}]
                      if unsupported else []}
             text = "\n".join([v["summary"], *v["reasons"], *v["concerns"]])
@@ -216,7 +216,7 @@ def build(folder: Path) -> Path:
                 "model": "Ollama (local) · gemma4:26b", "advert_chars": 900,
                 "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "guard": guard,
                 "ai_output_id": output,
-                "second": {"model": "Ollama (local) · llama3.2:3b",
+                "second": {"model": "Ollama (local) · qwen3.8:27b",
                            "score": v["score"] - (26 if i == 3 else 6),
                            "verdict": verdict_for(v["score"] - (26 if i == 3 else 6)),
                            "summary": "Agrees on the main points."},

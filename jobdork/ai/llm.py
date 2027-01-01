@@ -168,6 +168,10 @@ class LLMError(Exception):
 # ── keys ──────────────────────────────────────────────────────────────────────
 
 
+class NotJSON(LLMError):
+    """The model answered, but not with a JSON object: worth asking once more."""
+
+
 def looks_like_key(key: str) -> str:
     """The key, trimmed; LLMError when it cannot be one."""
     key = (key or "").strip()
@@ -435,6 +439,7 @@ def complete_json(settings: Settings, system: str, user: str,
     if why and not any(not r.problem() for r in settings.fallbacks):
         raise LLMError(why)
     failed: list[str] = []
+    gave_up: list[str] = []          # asked and failed, unlike one with no key held
     agent = None
     for reader in settings.chain():
         # The coding agent answers what it was asked in its own chat (an
@@ -454,10 +459,14 @@ def complete_json(settings: Settings, system: str, user: str,
             answer = _call_one(reader, system, user, schema, max_tokens, purpose, on_text)
         except LLMError as exc:
             failed.append(f"{reader.label}: {exc}")
-            if len(failed) < len(settings.chain()):
-                log.warning("AI reader %s could not answer; asking the next one", reader.label)
+            gave_up.append(reader.label)
             continue
         settings.answered = reader
+        if gave_up:
+            # Who answered instead decides how good the answer is: a weaker
+            # model standing in was invisible in a report of a 25% rate.
+            log.warning("AI: %s could not answer (%s); %s answered instead",
+                        ", ".join(gave_up), purpose or "unnamed", reader.label)
         if any(r.provider == AGENT for r in settings.chain()):
             _agent_passed_over(reader.label, purpose)
         return answer
@@ -565,6 +574,12 @@ def _used(prompt, answer) -> None:
     _usage.tokens = (int(prompt or 0), int(answer or 0))
 
 
+def _stopped(reason) -> None:
+    """Why the provider says the answer ended: "stop", or "length" (Ollama,
+    OpenAI, Groq) and "max_tokens" (Anthropic) when it ran out of room."""
+    _usage.finish = str(reason or "")
+
+
 # The call in flight on this thread, (provider, model, label), for _post to
 # tell the free-tier limits what the provider answered (ai/limits.py).
 _gate = threading.local()
@@ -591,9 +606,27 @@ def error_kind(message: str) -> str:
                  if pattern.search(message or "")), "other")
 
 
+# Added to the question when an answer was not JSON. The schema is spelled
+# out because the provider's own schema setting has just not been followed
+# (gpt-oss:20b on Ollama, reported 2026-11-09).
+ONLY_JSON = ("\n\nYour last answer to this was not valid JSON. Answer with one JSON object "
+             "and nothing before or after it, matching this schema:\n")
+
+
 def _call_one(settings: Settings, system: str, user: str, schema: dict,
               max_tokens: int, purpose: str, on_text) -> dict:
-    """One reader, one call. Raises LLMError."""
+    """One reader, asked once more if its answer was not JSON. Raises LLMError."""
+    try:
+        return _ask(settings, system, user, schema, max_tokens, purpose, on_text)
+    except NotJSON:
+        log.info("asking %s once more, for JSON only", settings.label)
+    return _ask(settings, system, user + ONLY_JSON + json.dumps(schema), schema,
+                max_tokens, purpose, on_text)
+
+
+def _ask(settings: Settings, system: str, user: str, schema: dict,
+         max_tokens: int, purpose: str, on_text) -> dict:
+    """One call to one reader. Raises LLMError."""
     # Hidden characters out first: what the model reads is what a person
     # reading the advert could see.
     hidden, tags = textutil.hidden_count(user)
@@ -616,13 +649,20 @@ def _call_one(settings: Settings, system: str, user: str, schema: dict,
                   need_tokens=(len(system) + len(user)) // 4 + max_tokens)
     _gate.who = (settings.provider, settings.model, settings.label)
     started = time.time()
-    _usage.tokens = (0, 0)
+    _usage.tokens, _usage.finish = (0, 0), ""
     try:
         if settings.provider == "ollama" and on_text:
             text = _ollama(settings, system, user, schema, max_tokens, on_text)
         else:
             text = call(settings, system, user, schema, max_tokens)
-        answer = _parse_object(text)
+        try:
+            answer = _parse_object(text)
+        except NotJSON as exc:
+            if _usage.finish in ("length", "max_tokens"):
+                # Asking again would be cut off again, so not a NotJSON.
+                raise LLMError("the answer was cut off at its length limit, after "
+                               f"{_usage.tokens[1]} tokens") from None
+            raise NotJSON(f"{exc} ({_shape(text)})") from None
     except LLMError as exc:
         # An answer that was not JSON still spent its tokens.
         telemetry.llm(settings.label, time.time() - started, ok=False,
@@ -643,21 +683,42 @@ def _call_one(settings: Settings, system: str, user: str, schema: dict,
 
 
 def _parse_object(text: str) -> dict:
-    """The first JSON object in a reply. Small local models wrap it in prose."""
-    text = (text or "").strip()
+    """The first JSON object in a reply. Small local models wrap it in prose,
+    a ``` fence, or their own reasoning (_REASONING)."""
+    text = _REASONING.sub("", text or "").strip()
     try:
         value = json.loads(text)
     except json.JSONDecodeError:
-        start, end = text.find("{"), text.rfind("}")
-        if start < 0 or end <= start:
-            raise LLMError("the model did not answer in JSON") from None
+        # From the first brace only: a later one opens a part of the answer,
+        # and half an answer must not pass for a whole one.
+        start = text.find("{")
+        if start < 0:
+            raise NotJSON("the model did not answer in JSON") from None
         try:
-            value = json.loads(text[start:end + 1])
+            value, _ = json.JSONDecoder().raw_decode(text, start)
         except json.JSONDecodeError:
-            raise LLMError("the model did not answer in JSON") from None
+            raise NotJSON("the model did not answer in JSON") from None
     if not isinstance(value, dict):
-        raise LLMError("the model answered JSON, but not an object")
+        raise NotJSON("the model answered JSON, but not an object")
     return value
+
+
+# Reasoning left in the answer, up to where the answer starts: <think> blocks
+# (qwen, deepseek), and gpt-oss's channel marks when Ollama passes them on.
+_REASONING = re.compile(r"\A.*(?:</think>|<\|channel\|>final\b[^{]*?<\|message\|>)", re.DOTALL)
+
+
+def _shape(text: str) -> str:
+    """What a reply that was not JSON looked like, without a word of it: it
+    may quote the resume, and warnings go into problem reports, which are
+    public."""
+    text = (text or "").strip()
+    if not text:
+        return "an empty answer"
+    kind = ("broken JSON" if text[0] in "{[" else "a code block" if text.startswith("```")
+            else "text with JSON in it" if "{" in text else "plain text")
+    return f"{kind}, {len(text):,} characters" + (
+        f", ended: {_usage.finish}" if getattr(_usage, "finish", "") else "")
 
 
 # A provider busy for a moment: Gemini answered 503 "This model is currently
@@ -776,6 +837,7 @@ def _ollama(s: Settings, system: str, user: str, schema: dict,
         return _ollama_stream(url, body, on_text, _ollama_headers(s))
     data = _post(url, body, _ollama_headers(s), LOCAL_TIMEOUT)
     _used(data.get("prompt_eval_count"), data.get("eval_count"))
+    _stopped(data.get("done_reason"))
     return (data.get("message") or {}).get("content", "")
 
 
@@ -812,6 +874,7 @@ def _ollama_stream(url: str, body: dict, on_text, headers: dict | None = None) -
                 on_text(text)
                 if chunk.get("done"):
                     _used(chunk.get("prompt_eval_count"), chunk.get("eval_count"))
+                    _stopped(chunk.get("done_reason"))
                     break
     except requests.Timeout:
         raise LLMError(f"no answer within {LOCAL_TIMEOUT}s") from None
@@ -841,10 +904,11 @@ def _openai(s: Settings, system: str, user: str, schema: dict,
 
 
 def _openai_usage(data: dict) -> None:
-    """OpenAI's usage block, which Groq answers with too. Reasoning tokens
-    are inside completion_tokens."""
+    """OpenAI's usage block, which Groq answers with too, and why it stopped.
+    Reasoning tokens are inside completion_tokens."""
     usage = data.get("usage") or {}
     _used(usage.get("prompt_tokens"), usage.get("completion_tokens"))
+    _stopped(((data.get("choices") or [{}])[0] or {}).get("finish_reason"))
 
 
 def _gemini(s: Settings, system: str, user: str, schema: dict,
@@ -968,6 +1032,7 @@ def _anthropic(s: Settings, system: str, user: str, schema: dict,
                   "input_tokens", "cache_creation_input_tokens",
                   "cache_read_input_tokens")),
               getattr(usage, "output_tokens", 0))
+    _stopped(response.stop_reason)
     if response.stop_reason == "refusal":
         raise LLMError("Claude declined to answer this one")
     return next((b.text for b in response.content if b.type == "text"), "")
