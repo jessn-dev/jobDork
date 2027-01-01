@@ -2128,7 +2128,8 @@ def metrics(cfg, days: int = 30) -> dict:
             "SELECT seconds, ok, model FROM llm_calls WHERE at >= ?", (since,)).fetchall()
         first_call = conn.execute("SELECT MIN(at) FROM llm_calls").fetchone()[0] or ""
         outputs = conn.execute(
-            "SELECT kind, substr(created_at, 1, 10) AS day, feedback, "
+            # Safe: _PAIR_COLUMNS is fixed text; the date is a parameter.
+            "SELECT kind, substr(created_at, 1, 10) AS day, feedback, "  # nosec B608
             + _PAIR_COLUMNS + " FROM ai_outputs WHERE created_at >= ?",
             (since,)).fetchall()
         # Every model that has had output checked, in the order first used.
@@ -3956,7 +3957,8 @@ def _ai_summary(cfg, conn) -> list[str]:
                    + (f" ({', '.join(m['why'][:8])})" if m["why"] else ""))
     from ..ai.judging import DRAFT
     pairs, unchecked = _pairs(conn.execute(
-        "SELECT " + _PAIR_COLUMNS + " FROM ai_outputs WHERE created_at >= ? AND kind != ?",
+        # Safe: _PAIR_COLUMNS is fixed text; the values are parameters.
+        "SELECT " + _PAIR_COLUMNS + " FROM ai_outputs WHERE created_at >= ? AND kind != ?",  # nosec B608
         (since, DRAFT)).fetchall())
     for p in pairs:
         out.append(f"{p['model']} checked by {p['checker']}: {p['unsupported']} of "
