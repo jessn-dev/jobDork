@@ -5,10 +5,11 @@ passes them; the [scores](scores.md) then put the best first.
 
 ![The Search page](images/search.png)
 
-**Saving.** Lists (titles, countries, dealbreakers…) save as soon as you add
-to them or take something out: click its **×**, then the tick. Location, work arrangement and pay save with **Save
-changes** at the bottom. Every change re-checks your stored job posts at
-once: posts that no longer fit, and that you have not acted on, move to
+**Saving.** Everything here saves by itself. Lists (titles, countries,
+dealbreakers…) save as soon as you add to them or take something out: click
+its **×**, then the tick. [Location, work arrangement and pay](#location-work-arrangement-and-pay)
+save once you have finished a change. Every change re-checks your stored job
+posts: posts that no longer fit, and that you have not acted on, move to
 [Dropped by your filters](job-posts.md#dropped-by-your-filters). Adding a job
 title, a country or an industry also starts a scan, to find the posts it
 brings.
@@ -110,4 +111,16 @@ it.
   year). Pay in another currency is never converted, so it never hides a
   post.
 
-**Save changes** saves all of these at once.
+These save by themselves, and the line under them says when:
+
+- an amount you type, when you leave its box or press Enter;
+- a country, state or city, when you move on from choosing places, or after a
+  few seconds without a change. A city typed in full is added for you; part of
+  one is not, so pick it from the list;
+- a tick or a choice, a moment later.
+
+**All changes saved** means nothing is waiting. The notice that names what was
+saved has **Undo**, for a few seconds: it puts the earlier values back and
+re-checks your job posts again. If something cannot be saved, the line says
+why, and nothing changes until you correct it. **Try again** appears when
+jobdork did not answer.
