@@ -118,7 +118,9 @@ class Runner:
         # Jobs waiting for this one, first in, first out: each {id, name,
         # why, at, make}, `make()` building the work when its turn comes, so
         # it reads the settings as they are then. Every request is kept, with
-        # what started it, and any can be cancelled while it waits.
+        # what started it, and any can be cancelled while it waits. Changes to
+        # the search share one (`join`): the Search page saves by itself, and
+        # five changes would otherwise queue five identical re-checks.
         self._queued: list[dict] = []
         self._next_id = 0
         # Set by Stop; a job that takes `stop` (a scan) checks it, keeps what
@@ -148,15 +150,23 @@ class Runner:
             self._begin([(name, work), *then])
             return True, ""
 
-    def queue(self, name: str, make, why: str = "") -> bool:
+    def queue(self, name: str, make, why: str = "", join: bool = False) -> bool:
         """Run `make()` now, or after what is running. True if it started now.
 
         Used when a change to the search starts a job by itself, where
         refusing would lose the change. `why` says what started it
         ("Search: added Nurse Practitioner"), for the queue on the Dashboard.
+        With `join`, a job of this name already waiting does for this request
+        too, as it reads the settings when it runs; it then says both reasons.
         """
         with self._lock:
             if self.busy:
+                # lambda: the first one waiting under this name, if any.
+                same = next(filter(lambda q: q["name"] == name, self._queued), None) if join else None
+                if same:
+                    if why and why not in same["why"].split("; "):
+                        same["why"] = "; ".join(filter(None, (same["why"], why)))
+                    return False
                 self._next_id += 1
                 self._queued.append({"id": self._next_id, "name": name, "why": why,
                                      "at": time.time(), "make": make})

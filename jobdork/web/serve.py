@@ -452,6 +452,7 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
     # The browser's one-use launch code (Session.launch_code): when it was
     # made, and whether it has been used.
     launch = {"made": time.monotonic(), "used": False}
+    saving = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "jobdork"
@@ -1508,7 +1509,6 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
             if payload is None:
                 return self._reject(400, "bad request body")
 
-            old = cfg_holder["cfg"]
             # The resume is set by uploading it (POST /api/resume, which
             # writes the path itself) or in config.yaml by hand, never by the
             # page naming a path: {"resume_path": "~/.ssh/id_rsa"} made
@@ -1517,14 +1517,18 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
             # own value sent back unchanged is let through.
             if not isinstance(payload, dict):
                 return self._reject(400, "bad request body")
-            if str(payload.get("resume_path", old.resume_path) or "") != (old.resume_path or ""):
-                return self._reject(400, "not saved: the resume is set by uploading it "
-                                         "on the Resume page")
-            payload.pop("resume_path", None)
-            try:
-                fresh = self._write_config(payload)
-            except Exception as exc:
-                return self._reject(400, f"not saved: {exc}")
+            # One at a time: a save reads the file, changes it and writes it
+            # back, so of two at once the later would undo the earlier.
+            with saving:
+                old = cfg_holder["cfg"]
+                if str(payload.get("resume_path", old.resume_path) or "") != (old.resume_path or ""):
+                    return self._reject(400, "not saved: the resume is set by uploading it "
+                                             "on the Resume page")
+                payload.pop("resume_path", None)
+                try:
+                    fresh = self._write_config(payload)
+                except Exception as exc:
+                    return self._reject(400, f"not saved: {exc}")
             keys = (api_mod.remember_keys_changed(fresh.remember_keys)
                     if fresh.remember_keys != old.remember_keys else "")
             self._json(200, {**_config_payload(fresh), "rescan": self._rescan(old, fresh),
@@ -1544,13 +1548,13 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
             if rescreen:
                 # lambda: built when its turn comes, from the newest settings.
                 now = runner.queue("rescreen", lambda: api_mod.rescreen_job(
-                    cfg_holder["cfg"], remove=True), why=change_words(old, fresh))
+                    cfg_holder["cfg"], remove=True), why=change_words(old, fresh), join=True)
                 said.append("Re-applying your search to the job posts"
                             + ("" if now else f" after {runner.current}"))
             if widened:
                 # lambda: as above; a scan reads every title, old and new.
                 now = runner.queue("scan", lambda: api_mod.scan_job(cfg_holder["cfg"]),
-                                   why=change_words(old, fresh))
+                                   why=change_words(old, fresh), join=True)
                 said.append(("Scanning" if now else "Then scanning")
                             + " for what you added")
             return (". ".join(said) + ".") if said else ""

@@ -282,11 +282,8 @@ p#count a{cursor:pointer}
 #view-settings .sgroup:not(.wide) .addform{flex-wrap:nowrap}
 #view-settings .sgroup:not(.wide) .addform input,#view-settings .sgroup:not(.wide) .addform select{flex:1 1 auto;min-width:0;max-width:none;width:auto}
 #cfgform .field:first-child{grid-column:1/-1}
-/* Save is for the fields above it only: centred under them, larger than the
-   list buttons, with its message on the line below so it never shifts. */
-.savebar{display:flex;flex-direction:column;align-items:center;gap:.4rem;margin:.75rem 0 1rem}
-.savebar #save{padding:.55rem 2.4rem;font-size:.9375rem}
-.savebar #save svg.bi{width:16px;height:16px}
+/* What the fields above it have saved, or wait for. */
+.savebar{min-height:1.9rem;display:flex;align-items:center}
 .field label.mode{display:inline-flex;align-items:center;gap:.4rem;margin:0 1.25rem .25rem 0;
   color:var(--fg);font-size:.875rem}
 .field label.mode svg{width:16px;height:16px;flex:none;color:var(--muted)}
@@ -1619,8 +1616,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
 
   <section id="view-settings" hidden>
     <h2>What you are looking for</h2>
-    <p class="hint">Lists save as you change them; location, work arrangement and pay with <b>Save
-      changes</b>. Your job posts are checked against each change at once.</p>
+    <p class="hint">Every change here saves by itself, and your job posts are checked against it.</p>
 
     <div class="sgrid">
       <div class="sgroup">
@@ -1733,8 +1729,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <h3>Location, work arrangement and pay</h3>
       <div id="cfgform"></div>
       <div class="savebar">
-        <button data-icon="save" class="act primary" id="save" disabled>Save changes</button>
-        <span id="savemsg" class="savestate"></span>
+        <span id="savemsg" class="savestate" role="status"></span>
       </div>
       </div>
     </div>
@@ -6254,8 +6249,7 @@ async function freshConfig() {
 
 async function saveList(key, rows, msgId) {
   const before = cfg[key] || [];
-  const r = await api('/api/config', {method: 'POST',
-    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({[key]: rows})});
+  const r = await postConfig({[key]: rows});
   const msg = $(msgId);
   if (!r.ok) {
     const why = cap(await r.text());
@@ -6523,14 +6517,17 @@ wireAdd('f-deal-re', 'msg-deal-re', () => {
 // Every choice comes from the bundled place list, so a saved city always
 // resolves; a free-text one that did not quietly turned the radius off. Only
 // the country is needed: no region and no city keeps the whole country.
-// The chosen ones are kept here until Save, like the rest of the form.
-let placeCountries = null, placeCurrencies = [], pickStart = '';
+// The chosen ones are kept here until they are saved, with the rest of the form.
+let placeCountries = null, placeCurrencies = [];
 let pickRegs = [], pickCits = [];
 const placeGet = async (what, params) =>
   (await api(`/api/places/${what}?` + new URLSearchParams(params))).json();
-const pickKey = () => JSON.stringify([$('c_pcountry').value, pickRegs.map(r => r.code),
-  pickCits.map(c => c.label)]);
-const pickChanged = () => !!$('c_pcountry') && pickKey() !== pickStart;
+function takePlaces() {
+  const at = cfg.places || {regions: [], cities: []};
+  pickRegs = at.regions.map(r => ({code: r.code, name: r.name}));
+  pickCits = at.cities.map(c => ({city: c.located ? c.city : c.text, region: c.region,
+    label: c.text, located: c.located}));
+}
 
 async function drawPicker() {
   const at = cfg.places || {country: '', regions: [], cities: []};
@@ -6538,12 +6535,9 @@ async function drawPicker() {
   $('c_pcountry').innerHTML = '<option value="">Choose a country</option>' + placeCountries.map(c =>
     `<option value="${c.code}"${c.code === at.country ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
   await pickRegions();
-  pickRegs = at.regions.map(r => ({code: r.code, name: r.name}));
-  pickCits = at.cities.map(c => ({city: c.located ? c.city : c.text, region: c.region,
-    label: c.text, located: c.located}));
+  takePlaces();
   $('c_pcity').value = '';
   await pickCities();
-  pickStart = pickKey();
   drawPickChips();
 }
 
@@ -6568,7 +6562,6 @@ function drawPickChips() {
        pickCits.length && `${pickRegs.length ? 'So are job posts' : 'Job posts are kept'} within the radius of ${
          pickCits.length === 1 ? 'this city' : 'any of these cities'}, measured from the centre.`]
       .filter(Boolean).join(' ');
-  if (saveBase) paintSave(formDirty() ? 'dirty' : 'clean');
 }
 
 async function pickRegions() {
@@ -6592,10 +6585,10 @@ function pickAddRegion() {
   const sel = $('c_pregion'), code = sel.value;
   if (!code) return;
   if (!pickRegs.some(r => r.code === code)) pickRegs.push({code, name: sel.selectedOptions[0].textContent});
-  sel.value = ''; pickCities(); drawPickChips();
+  sel.value = ''; pickCities(); drawPickChips(); placeChanged();
 }
-// A city typed but not added is added on Save or Continue too: leaving it
-// in the box and losing it was the easy mistake.
+// A city typed but not added is added on Continue too, and on leaving the
+// places (leftPlaces): leaving it in the box and losing it was the easy mistake.
 function pickAddCity() {
   const city = $('c_pcity').value.trim();
   if (!city) return;
@@ -6604,7 +6597,7 @@ function pickAddCity() {
   const label = named ? `${city}, ${named}` : city;
   if (!pickCits.some(c => c.label.toLowerCase() === label.toLowerCase()))
     pickCits.push({city, region, label, located: true});
-  $('c_pcity').value = ''; pickCities(); drawPickChips();
+  $('c_pcity').value = ''; pickCities(); drawPickChips(); placeChanged();
 }
 
 document.addEventListener('change', async ev => {
@@ -6623,6 +6616,7 @@ document.addEventListener('change', async ev => {
       why.textContent = `${c.name}'s currency cannot be used for a salary floor; kept ${$('c_currency').value}.`;
     }
     if (c.units) $('c_units').value = c.units;      // miles or kilometres, as there
+    placeChanged();
   }
   if (ev.target.id === 'c_pregion') pickCities();
 });
@@ -6640,6 +6634,7 @@ document.addEventListener('click', ev => {
   if (drop.dataset.dropRegion != null) pickRegs.splice(+drop.dataset.dropRegion, 1);
   else pickCits.splice(+drop.dataset.dropCity, 1);
   drawPickChips();
+  placeChanged();
 });
 
 async function loadPlaceCountries() {
@@ -6651,7 +6646,8 @@ async function loadPlaceCountries() {
 async function drawConfig() {
   if (!cfg) cfg = await (await api('/api/config')).json();
   await loadPlaceCountries();
-  if (formDirty()) { drawLists(); return; }    // keep what you have not saved yet
+  // Keep what is not saved yet, and a city half typed.
+  if (formDirty() || saveBusy || (!inSetup() && $('c_pcity') && $('c_pcity').value)) { drawLists(); return; }
   drawLists();
   $('cfgform').innerHTML = `
     <div class="field">
@@ -6700,83 +6696,199 @@ async function drawConfig() {
   settle();
 }
 
-// ── Save for Location, work arrangement and pay ─────────────────────────────
-// The button says whether there is anything to save: greyed out with "All
-// changes saved" until a field changes, then "Unsaved changes", with a dot
-// on Search in the menu. Unsaved edits survive leaving the page and coming
-// back; drawConfig() only redraws the form when there are none.
-let saveBase = '';
-const formState = () => JSON.stringify([
-  pickKey(), $('c_radius').value.trim(), $('c_units').value,
-  [...document.querySelectorAll('.c_mode:checked')].map(c => c.value),
-  $('c_floor').value.trim(), $('c_currency').value]);
-const formDirty = () => !!$('c_radius') && saveBase !== '' && formState() !== saveBase;
+// ── Location, work arrangement and pay save themselves ──────────────────────
+// Each save re-checks every stored job post, so a change waits until it is
+// finished: a typed amount until you leave its box (a "9" on the way to
+// "90000" is never saved), a place until you leave the picker or pause in it
+// (a country is usually followed by a city), a tick or a choice for a moment.
+// The line under the fields says which. In setup Continue saves instead.
+const SOON = 1200, PLACE_PAUSE = 8000;
+const SAVED_AS = {places_pick: 'Where you would work', radius: 'Radius', units: 'Radius',
+  work_modes: 'Arrangements', salary_floor: 'Salary floor', currency: 'Salary floor'};
+let saveBase = null, saveTimer = 0, saveHeld = '', saveBusy = false;
+const inSetup = () => !!$('cfgform').closest('#setup-slot');
+// What the form says now, as the server takes it.
+const formFields = () => ({
+  places_pick: {country: $('c_pcountry').value, regions: pickRegs.map(r => r.code),
+    cities: pickCits.map(c => ({city: c.city, region: c.region}))},
+  radius: $('c_radius').value.trim(), units: $('c_units').value,
+  work_modes: [...document.querySelectorAll('.c_mode:checked')].map(c => c.value),
+  salary_floor: $('c_floor').value.replace(/[,\s$]/g, '') || null, currency: $('c_currency').value});
+const sameField = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const changedFields = (now, base) => Object.fromEntries(
+  Object.entries(now).filter(([k, v]) => !sameField(v, base[k])));
+const formDirty = () => !!saveBase && !!$('c_radius') && Object.keys(changedFields(formFields(), saveBase)).length > 0;
 
-function paintSave(state, detail) {
-  const b = $('save'), m = $('savemsg');
-  if (!b) return;
-  const dirty = state === 'dirty' || state === 'error';
-  b.disabled = !dirty;
-  b.classList.toggle('busy', state === 'saving');
-  b.dataset.icon = state === 'saving' ? 'loader-circle' : 'save';
-  b.textContent = state === 'saving' ? 'Saving…' : 'Save changes';
-  if (state === 'saving') b.disabled = true;
+function paintSave(state, detail = '', retry = false) {
+  const m = $('savemsg');
   m.className = 'savestate' + (state === 'dirty' ? ' dirty' : state === 'error' ? ' err' : '');
   m.innerHTML = state === 'clean' ? `${svgIcon('circle-check')}All changes saved`
-    : state === 'dirty' ? 'Unsaved changes'
-    : state === 'error' ? `${svgIcon('circle-alert')}${esc(detail)}` : '';
-  document.querySelector('nav .item[data-view="settings"]').classList.toggle('dirty', dirty);
+    : state === 'saving' ? 'Saving…'
+    : `${state === 'error' ? svgIcon('circle-alert') : ''}<span>${esc(detail)}</span>`
+      + (retry ? '<button type="button" class="act" id="save-retry">Try again</button>' : '');
+  if (retry) $('save-retry').onclick = () => saveLocation();
+  document.querySelector('nav .item[data-view="settings"]').classList.toggle('dirty',
+    state === 'dirty' || state === 'error');
 }
-function settle() { saveBase = formState(); paintSave('clean'); }
-const recheck = ev => {
-  if (ev.target.closest && ev.target.closest('#cfgform') && saveBase)
-    paintSave(formDirty() ? 'dirty' : 'clean');
+function settle() { saveBase = formFields(); paintSave('clean'); }
+
+// Save after `wait`, or hold (no wait) until something says the change is done.
+function saveLater(wait, why) {
+  clearTimeout(saveTimer);
+  saveTimer = 0;
+  saveHeld = '';
+  if (inSetup() || !saveBase || saveBusy) return;    // a running save looks again when it ends
+  if (!formDirty()) return paintSave('clean');
+  if (!$('c_pcountry').value) return paintSave('dirty', 'Choose a country to save this.');
+  paintSave('dirty', why || 'Saving in a moment…');
+  if (!wait) { saveHeld = 'typing'; return; }
+  if (wait === PLACE_PAUSE) saveHeld = 'place';
+  saveTimer = setTimeout(() => saveLocation(), wait);
+}
+const placeChanged = () => saveLater(PLACE_PAUSE, 'Saves when you finish choosing places.');
+const inForm = ev => ev.target.closest && ev.target.closest('#cfgform');
+document.addEventListener('input', ev => {
+  if (!inForm(ev)) return;
+  if (ev.target.id === 'c_radius' || ev.target.id === 'c_floor')
+    saveLater(0, 'Saves when you leave the box or press Enter.');
+  else if (ev.target.id === 'c_pcity' && saveHeld === 'place') placeChanged();   // still choosing
+});
+document.addEventListener('change', ev => {
+  // The place picker calls placeChanged() itself, once its lists are in.
+  if (inForm(ev) && !ev.target.closest('.picker')) saveLater(SOON);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ['c_radius', 'c_floor'].includes(ev.target.id)) saveLater(SOON);
+});
+// Done with the places: a press or the cursor anywhere outside them. Not
+// "the focus left", as Safari gives a pressed button no focus.
+const leftPlaces = async ev => {
+  const el = ev.target;
+  if (!el.closest || !$('c_pcity') || inSetup()
+      || el.closest('#cfgform .field:first-child, #toasts')) return;
+  const typed = $('c_pcity').value.trim().toLowerCase();
+  if (typed) {
+    // A city typed in full is added for you. A part of one is not guessed at.
+    await pickCities();
+    const full = [...$('c_pcities').options].find(o => o.value.toLowerCase() === typed);
+    if (full && $('c_pcity').value.trim().toLowerCase() === typed) { $('c_pcity').value = full.value; pickAddCity(); }
+  }
+  if (saveHeld === 'place') saveLater(SOON);
 };
-document.addEventListener('input', recheck);
-document.addEventListener('change', recheck);
+document.addEventListener('pointerdown', leftPlaces);
+document.addEventListener('focusin', leftPlaces);
+// The page is closing: what waits is sent now, and outlives the page.
+window.addEventListener('pagehide', () => {
+  if (saveBase && !inSetup() && !saveBusy && $('c_pcountry') && $('c_pcountry').value && formDirty())
+    postConfig(changedFields(formFields(), saveBase), true).catch(() => {});
+});
 
-$('save').onclick = () => saveLocation();
+// One settings save at a time: each answer is the whole of the settings, so
+// an older one arriving last would undo the newer on this page.
+let configTurn = Promise.resolve();
+function postConfig(body, closing = false) {
+  const post = () => api('/api/config', {method: 'POST', keepalive: closing,
+    headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  if (closing) return post();
+  const mine = configTurn.then(post);
+  configTurn = mine.catch(() => {});
+  return mine;
+}
 
-// Also setup's Where step, which shows this form: true once saved.
-async function saveLocation() {
-  pickAddCity();
-  paintSave('saving');
-  // The lists above save themselves; Save sends only the fields in this form.
-  const r = await api('/api/config', {method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      ...(pickChanged() ? {places_pick: {country: $('c_pcountry').value,
-        regions: pickRegs.map(r => r.code),
-        cities: pickCits.map(c => ({city: c.city, region: c.region}))}} : {}),
-      radius: $('c_radius').value.trim(),
-      units: $('c_units').value,
-      work_modes: [...document.querySelectorAll('.c_mode:checked')].map(c => c.value),
-      salary_floor: $('c_floor').value.trim() || null,
-      currency: $('c_currency').value})});
-  if (!r.ok) {
-    const why = cap(await r.text());
+// Also setup's Where and Pay steps, which show this form: true once saved.
+// `undo`, from the notice, is the earlier values to put back.
+async function saveLocation(undo = null) {
+  clearTimeout(saveTimer);
+  saveTimer = 0;
+  saveHeld = '';
+  const setup = inSetup();
+  if (setup) pickAddCity();
+  const sent = formFields(), base = saveBase || {};
+  const body = undo || (setup ? {...sent} : changedFields(sent, base));
+  if (setup && sameField(sent.places_pick, base.places_pick)) delete body.places_pick;
+  if (!Object.keys(body).length) { paintSave('clean'); return true; }
+  if (body.salary_floor && !/^\d+(\.\d+)?$/.test(body.salary_floor)) {
+    const why = 'Not saved: type the salary floor as a plain number, such as 90000.';
     paintSave('error', why);
-    toast(why, 'err');
+    if (setup) toast(why, 'err');
     return false;
   }
-  cfg = await r.json(); loadRoles();
-  let note = 'Location, work arrangement and pay saved', rescan = cfg.rescan || '';
-  // No countries listed means every country; a place just chosen is
-  // almost always the first one meant, so it is listed for you.
-  const picked = cfg.places || {};
-  if (picked.country && !(cfg.countries || []).length) {
-    const r2 = await api('/api/config', {method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({countries: [picked.country]})});
-    if (r2.ok) {
-      cfg = await r2.json();
-      rescan = cfg.rescan || rescan;
-      note += `, and ${rowName('countries', picked.country)} added to Countries to keep job posts from`;
+  saveBusy = true;
+  paintSave('saving');
+  let note = '', countries = null, rescan = '', saved = false;
+  try {
+    const r = await postConfig(body);
+    if (!r.ok) {
+      const why = cap(await r.text());
+      paintSave('error', why);
+      toast(why, 'err');
+      return false;
     }
+    cfg = await r.json();
+    rescan = cfg.rescan || '';
+    // No countries listed means every country; a place just chosen is
+    // almost always the first one meant, so it is listed for you.
+    const picked = cfg.places || {};
+    if (!undo && picked.country && !(cfg.countries || []).length) {
+      const r2 = await postConfig({countries: [picked.country]});
+      if (r2.ok) {
+        cfg = await r2.json();
+        rescan = cfg.rescan || rescan;
+        countries = [];
+        note = `, and ${rowName('countries', picked.country)} added to Countries to keep job posts from`;
+      }
+    }
+    saved = true;
+  } catch {
+    paintSave('error', 'Not saved: jobdork did not answer.', true);
+    return false;
+  } finally {
+    saveBusy = false;
+    if (!saved) goOn(changedFields(formFields(), sent));
   }
-  toast(`${note}.${rescan ? ' ' + rescan : ''}`);
-  drawLists(); await drawPicker(); settle();
+  loadRoles();
+  drawLists();
+  const names = [...new Set(Object.keys(body).filter(k => k !== 'countries').map(k => SAVED_AS[k]))];
+  const back = undo || setup || !base.places_pick || !base.places_pick.country ? null
+    : {...Object.fromEntries(Object.keys(body).map(k => [k, base[k]])), ...(countries ? {countries} : {})};
+  toast(`${setup ? 'Location, work arrangement and pay saved' : undo ? `${names.join(', ')}: put back`
+    : `${names.join(', ')} saved`}${note}.${rescan ? ' ' + rescan : ''}`, 'ok',
+    back && {label: 'Undo', run: () => saveLocation(back)});
+  // The form follows the server's answer, except where you have gone on
+  // editing meanwhile: that is kept, and saved in its turn.
+  const now = formFields(), moved = changedFields(now, sent);
+  if (undo || !('places_pick' in moved)) fromConfig(undo);
+  saveBase = {...formFields(), ...Object.fromEntries(Object.keys(moved)
+    .filter(k => !undo || !(k in undo)).map(k => [k, sent[k]]))};
+  if (undo) Object.keys(base).forEach(k => { if (!(k in undo)) saveBase[k] = base[k]; });
+  paintSave('clean');
+  if (!undo) goOn(moved);
+  else if (formDirty()) saveLater(SOON);
   return true;
+}
+// Changes made while a save was under way wait as they would have.
+function goOn(moved) {
+  const at = document.activeElement;
+  if (!Object.keys(moved).length) return;
+  if (at && ['c_radius', 'c_floor'].includes(at.id)) saveLater(0, 'Saves when you leave the box or press Enter.');
+  else if ('places_pick' in moved) placeChanged();
+  else saveLater(SOON);
+}
+// The places as saved (a city comes back with its state), without touching
+// what is being typed; after Undo, the other fields it put back too.
+function fromConfig(undo) {
+  if (!undo || undo.places_pick) {
+    if (undo) { $('c_pcountry').value = cfg.places.country; pickRegions().then(pickCities); }
+    takePlaces();
+    drawPickChips();
+  }
+  if (!undo) return;
+  if ('radius' in undo) $('c_radius').value = cfg.radius;
+  if ('units' in undo) $('c_units').value = cfg.units;
+  if ('work_modes' in undo) document.querySelectorAll('.c_mode').forEach(c => {
+    c.checked = (cfg.work_modes || []).includes(c.value); });
+  if ('salary_floor' in undo) $('c_floor').value = cfg.salary_floor ?? '';
+  if ('currency' in undo) { $('c_currency').value = cfg.currency; $('c_currency-why').textContent = ''; }
 }
 
 // ── my applications ──────────────────────────────────────────────────────────

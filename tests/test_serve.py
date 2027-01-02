@@ -124,7 +124,7 @@ class _Running:
         except urllib.error.HTTPError as exc:
             return exc.code, exc.read()
 
-    def _record(self, name, make, why="") -> bool:
+    def _record(self, name, make, why="", join=False) -> bool:
         self.queued.append(name)
         self.why.append(why)
         return True
@@ -1087,6 +1087,61 @@ def test_queued_jobs_run_first_in_first_out_and_any_can_be_cancelled():
     # Idle: it starts at once.
     assert runner.queue("rescreen", make("rescreen")) is True
     _idle(runner)
+
+
+def test_search_changes_share_one_waiting_job():
+    """The Search page saves by itself: five changes while a scan runs are
+    one re-check after it, which says what every change was."""
+    runner, ran, gate = Runner(), [], threading.Event()
+    # lambda: holds the runner until the changes below are queued.
+    assert runner.start("scan", lambda progress: gate.wait(5) and None)[0]
+
+    def make():
+        # lambda: the work, recording that it ran.
+        return lambda progress: ran.append("rescreen")
+
+    for why in ("Pay changed", "Search: added midwife", "Pay changed"):
+        assert runner.queue("rescreen", make, why=why, join=True) is False
+    assert [(w["name"], w["why"]) for w in runner.waiting()] == [
+        ("rescreen", "Pay changed; Search: added midwife")]
+    runner.queue("rescreen", make, why="Asked for by hand")
+    assert len(runner.waiting()) == 2, "only a change to the search is joined"
+    gate.set()
+    _idle(runner)
+    assert ran == ["rescreen", "rescreen"]
+
+
+def test_saves_at_the_same_moment_all_count():
+    """A list and the pay saved together: each save rewrites the whole file,
+    so without taking turns the later would undo the earlier."""
+    import time
+
+    from jobdork.core import setup as setup_mod
+    real = setup_mod.rewrite
+
+    def slow(original, payload):
+        time.sleep(0.15)
+        return real(original, payload)
+
+    def check(run):
+        answers = []
+        bodies = ({"salary_floor": "90000"}, {"titles_exclude": ["intern"]}, {"radius": "40"})
+        # lambda: one save per thread, its status kept.
+        threads = [threading.Thread(target=lambda b=b: answers.append(
+            _post_json(run, "/api/config", b)[0])) for b in bodies]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(10)
+        assert answers == [200, 200, 200]
+        now = json.loads(run.get("/api/config")[1])
+        assert (now["salary_floor"], now["titles_exclude"], now["radius"]) == (90000, ["intern"], 40)
+
+    setup_mod.rewrite = slow
+    try:
+        _with_server(check)
+    finally:
+        setup_mod.rewrite = real
 
 
 def test_stop_asks_a_job_that_can_stop_and_the_queue_goes_on():
