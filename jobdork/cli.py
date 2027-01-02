@@ -223,7 +223,13 @@ def cmd_scan(args) -> int:
             print(f"wrote {path}")
 
         if args.scheduled and cfg.daily_report.enabled:
-            _run_daily_report(cfg, store, notify_user=True)
+            # The scan is already saved: a report that fails must not fail it,
+            # or keep the digest below from being sent.
+            try:
+                _run_daily_report(cfg, store, notify_user=True)
+            except Exception as exc:
+                print(f"daily report failed, job posts are still stored: {exc}",
+                      file=sys.stderr)
 
         if args.email:
             # Deliberately after the files are written: a mail that fails
@@ -278,6 +284,9 @@ def cmd_report(args) -> int:
     cfg = _load(args)
     if args.enable and args.disable:
         print("Choose either --enable or --disable, not both.", file=sys.stderr)
+        return 2
+    if args.hours and not 1 <= args.hours <= 168:
+        print("--hours must be from 1 to 168.", file=sys.stderr)
         return 2
 
     changes: dict = {}

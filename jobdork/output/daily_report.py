@@ -183,7 +183,7 @@ def _parse_json_list(raw) -> list:
 
 
 def _extract_qualifications(row: sqlite3.Row, cfg, resume_text: str) -> list[str]:
-    """Key qualifications from credentials, matched/missing skills, and AI notes."""
+    """Key qualifications: the licenses an advert names, skills, and AI notes."""
     items: list[str] = []
     desc = row["description"] or ""
 
@@ -580,7 +580,8 @@ def build(store, cfg, hours: int | None = None,
     titles, loc_summary, min_salary = _criteria_summary(cfg)
     report = Report(
         generated_at=now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        date=now_dt.strftime("%Y-%m-%d"),
+        # The day on your own clock: by UTC, an evening in the US is tomorrow.
+        date=now_dt.astimezone().strftime("%Y-%m-%d"),
         hours=win_hours,
         target_titles=titles,
         location_summary=loc_summary,

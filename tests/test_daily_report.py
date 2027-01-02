@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -449,3 +450,32 @@ def test_scheduled_scan_honors_daily_report_toggle_and_agency_flag(
     with Store(cfg.db_path) as store:
         assert any(n["kind"] == "report" for n in store.notifications())
 
+
+    # A report that cannot be written does not fail the scan that is saved.
+    def _full_disk(*_args, **_kwargs):
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(daily_report, "write", _full_disk)
+    assert cli.cmd_scan(scan_args) == 0
+
+
+def test_cli_refuses_a_window_it_would_not_use(tmp_path: Path, capsys):
+    cfg = _make_cfg(tmp_path)
+    assert cli.main(["--config", cfg.path, "report", "--hours", "500"]) == 2
+    assert "1 to 168" in capsys.readouterr().err
+    assert not Path(cfg.output.dir).exists()
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="Windows cannot change it in a test")
+def test_the_report_is_dated_by_your_own_clock(tmp_path: Path, monkeypatch):
+    cfg = _make_cfg(tmp_path)
+    monkeypatch.setenv("TZ", "America/Chicago")
+    time.tzset()
+    try:
+        with Store(cfg.db_path) as store:
+            built = daily_report.build(
+                store, cfg, now=datetime(2027, 1, 2, 3, 0, tzinfo=timezone.utc))
+        assert built.date == "2027-01-01"
+    finally:
+        monkeypatch.undo()
+        time.tzset()
