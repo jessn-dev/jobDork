@@ -94,6 +94,10 @@ KEYLESS_SOURCES = (
     "remotive",         # Remotive's API: remote jobs, read four times a day at most
     "workingnomads",    # Working Nomads' JSON feed: the newest remote jobs it collects
     "dynamitejobs",     # Dynamite Jobs' job pages, through its sitemap; ops, support, sales
+    "fourdayweek",      # 4 Day Week's API: onsite, hybrid and remote jobs across NA and worldwide
+    "remotefirstjobs",  # Remote First Jobs' API: remote jobs across NA and worldwide
+    "remotejobs",       # RemoteJobs.org's API: remote jobs across fields in NA and worldwide
+    "devitjobs",        # DevITjobs' XML feed: US and Canadian tech roles with transparent pay
     "workday",          # per-employer board; token tenant/dc/site, from discover
     "oracle",           # per-employer board on Oracle Recruiting Cloud; token host/site
     "eightfold",        # per-employer board on Eightfold; token host/domain

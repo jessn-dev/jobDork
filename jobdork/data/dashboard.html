@@ -2167,7 +2167,7 @@ const cap = s => { s = String(s ?? ''); return s ? s[0].toUpperCase() + s.slice(
 const capHtml = h => String(h ?? '').replace(/^((?:\s|<[^>]+>)*)([a-z])/, (_, a, b) => a + b.toUpperCase());
 // Platforms by their own spelling.
 const PLATFORMS = {greenhouse: 'Greenhouse', ashby: 'Ashby', lever: 'Lever', breezy: 'Breezy',
-  smartrecruiters: 'SmartRecruiters', workable: 'Workable', kalibrr: 'Kalibrr', himalayas: 'Himalayas', weworkremotely: 'We Work Remotely', jobicy: 'Jobicy', remoteok: 'Remote OK', remotive: 'Remotive', workingnomads: 'Working Nomads', dynamitejobs: 'Dynamite Jobs', workday: 'Workday', adzuna: 'Adzuna', usajobs: 'USAJOBS',
+  smartrecruiters: 'SmartRecruiters', workable: 'Workable', kalibrr: 'Kalibrr', himalayas: 'Himalayas', weworkremotely: 'We Work Remotely', jobicy: 'Jobicy', remoteok: 'Remote OK', remotive: 'Remotive', workingnomads: 'Working Nomads', dynamitejobs: 'Dynamite Jobs', fourdayweek: '4 Day Week', remotefirstjobs: 'Remote First Jobs', remotejobs: 'RemoteJobs.org', devitjobs: 'DevITjobs', workday: 'Workday', adzuna: 'Adzuna', usajobs: 'USAJOBS',
   arbeitsagentur: 'Bundesagentur für Arbeit', arbeitnow: 'Arbeitnow'};
 const platformName = p => PLATFORMS[p] || cap(p);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,

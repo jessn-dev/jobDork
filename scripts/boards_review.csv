@@ -37,3 +37,9 @@ oracle,ehpv.fa.em2.oraclecloud.com/CX_1,accept,"DP World: its adverts name DP Wo
 oracle,emhm.fa.em2.oraclecloud.com/CX_1001,accept,"Emaar: hotel jobs of Emaar Hospitality (Address, Vida), part of Emaar; linked from emaar.com/en/careers"
 oracle,ehjd.fa.em2.oraclecloud.com/fabCareers,accept,"First Abu Dhabi Bank: site fabCareers, corporate banking jobs in Abu Dhabi; linked from bankfab.com careers"
 oracle,ebuu.fa.ap1.oraclecloud.com/CX,accept,Westpac: Sydney and Barangaroo (its head office) banking jobs; linked from westpac.com.au/careers
+greenhouse,gitlabcrm,reject,GitLab's talent-community Expression of Interest forms rather than real job openings
+greenhouse,buildkite-talent-community,reject,Buildkite's talent-community form rather than its open jobs (real board is greenhouse buildkite)
+greenhouse,aechelontechnology,reject,Aechelon Technology linked from Shield AI's site rather than Shield AI's own board (ashby shield)
+oracle,eewl.fa.us6.oraclecloud.com/CX_1001,reject,Subset of Sundt Construction's main Oracle board eewl.fa.us6.oraclecloud.com/CX (231 + 85 + 22 = 338)
+oracle,eewl.fa.us6.oraclecloud.com/CX_1,reject,Subset of Sundt Construction's main Oracle board eewl.fa.us6.oraclecloud.com/CX (231 + 85 + 22 = 338)
+oracle,eewl.fa.us6.oraclecloud.com/CX_1004,reject,Subset of Sundt Construction's main Oracle board eewl.fa.us6.oraclecloud.com/CX (231 + 85 + 22 = 338)

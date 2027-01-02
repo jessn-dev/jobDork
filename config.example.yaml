@@ -133,6 +133,14 @@ sources:
   #   workingnomads    Working Nomads' JSON feed: the newest remote jobs it collects
   #   dynamitejobs     Dynamite Jobs' job pages, through its sitemap: operations,
   #                    support, sales, marketing, finance
+  #   fourdayweek      4 Day Week's API: onsite, hybrid and remote roles across
+  #                    North America and worldwide, with structured pay
+  #   remotefirstjobs  Remote First Jobs' API: remote roles across fields,
+  #                    heavily US and Canada plus worldwide
+  #   remotejobs       RemoteJobs.org's API: remote roles across fields, filtered
+  #                    to your countries
+  #   devitjobs        DevITjobs' XML feed: US and Canadian tech roles with
+  #                    transparent pay (skipped unless US or CA is a country)
   #   workday          one employer each, like greenhouse; its token is three
   #                    parts (nvidia/wd5/NVIDIAExternalCareerSite), from discover
   #   oracle           one employer each on Oracle Recruiting Cloud; its token is
@@ -153,7 +161,7 @@ sources:
   # Every one of these runs, even when a config lists only some of them
   # here: a board added later is never missed. Switch one off by name:
   #   disabled: [remotive, dynamitejobs]
-  keyless: [workable, greenhouse, ashby, lever, smartrecruiters, breezy, kalibrr, himalayas, weworkremotely, jobicy, remoteok, remotive, workingnomads, dynamitejobs, workday, oracle, eightfold, taleo, site, arbeitsagentur, arbeitnow]
+  keyless: [workable, greenhouse, ashby, lever, smartrecruiters, breezy, kalibrr, himalayas, weworkremotely, jobicy, remoteok, remotive, workingnomads, dynamitejobs, fourdayweek, remotefirstjobs, remotejobs, devitjobs, workday, oracle, eightfold, taleo, site, arbeitsagentur, arbeitnow]
 
   # Employer boards to watch. The token is the board id, not the company name
   # — `mymoose` is Rapid7 — so read it off the employer's own posting URL

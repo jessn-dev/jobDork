@@ -90,6 +90,10 @@ HOST_RATES: dict[str, float] = {
     "remotive.com": 1 / 30,
     "www.workingnomads.com": 1.0,
     "dynamitejobs.com": 1.0,
+    "4dayweek.io": 1.0,
+    "remotefirstjobs.com": 1.0,
+    "remotejobs.org": 1.0,
+    "devitjobs.com": 1.0,
     # The Bundesagentur publishes no limit for its search; two a second.
     "rest.arbeitsagentur.de": 2.0,
     # Arbeitnow asks not to be abused, and answered 429 at a page a second.

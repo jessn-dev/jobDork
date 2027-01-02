@@ -1,9 +1,18 @@
 name,platform,token,countries,industry,site,verified,jobs
 Airbus,workday,ag/wd3/Airbus,FR|AE|BR|CA|CL|CN|CO|DE|DK|ES|FI|GB|HK|HU|ID|IE|IN|IT|JP|MA|MX|MY|NL|PH|PL|PT|RO|SA|SG|SK|TH|TW|US|VN,aerospace,https://www.airbus.com/careers,2026-11-16,2000
+Axiom Space,workday,axiomspace/wd5/External_Career_Site,US,aerospace,https://www.axiomspace.com/careers,2026-12-31,231
 Boeing,workday,boeing/wd1/EXTERNAL_CAREERS,US|AU|BE|BR|CA|DE|FR|GB|IE|IL|IN|JP|KW|NL|PL|QA|SG|UA,aerospace,https://jobs.boeing.com/,2026-12-28,850
 CAE,workday,cae/wd3/career,CA|AE|AT|AU|BR|CL|DE|DK|ES|FR|GB|GR|HU|IE|IN|IT|MX|MY|NL|NO|PH|PL|QA|SA|SE|SG|TH|US,aerospace,https://www.cae.com/careers,2026-11-09,383
+Draper,workday,draper/wd5/Draper_Careers,US,aerospace,https://www.draper.com/careers,2027-01-01,229
+Firefly Aerospace,workday,fireflyspace/wd115/Firefly,US,aerospace,https://fireflyspace.com/careers/,2026-12-31,220
 GE Aerospace,workday,geaerospace/wd5/GE_ExternalSite,US|SG,aerospace,https://careers.geaerospace.com/ca/fr/job/R5040315/Stagiaire-Qualité-stage-débutant-en-janvier-2027,2026-12-15,604
+Rocket Lab,greenhouse,rocketlab,US|CA|DE|NZ,aerospace,https://rocketlabcorp.com/careers/positions/test-operations-engineer-iisenior-test-operations-engineer-stennis-space-center-ms-7250906003/,2026-12-31,570
 RTX,workday,globalhr/wd5/REC_RTX_Ext_Gateway,US,aerospace,https://careers.rtx.com/global/en/c/aftermarket-service-jobs,2026-12-21,3469
+Saronic,ashby,saronic,US|AU|GB,aerospace,https://www.saronic.com/careers,2027-01-01,347
+Shield AI,ashby,shield,US|AE|AU|BE|DE|ES|GB|GR|IL|IN|JP|NL|PL|SA|SG|TW|UA,aerospace,https://shield.ai/careers/,2027-01-01,722
+Sierra Nevada Corporation,workday,snc/wd1/SNC_External_Career_Site,US,aerospace,https://www.sncorp.com/careers/,2026-12-31,346
+Applied Intuition,ashby,applied,US|AU|DE|JP|KR|SA|SE,automotive,https://www.appliedintuition.com/careers,2027-01-01,233
+Aurora Innovation,site,https://aurora.tech,US,automotive,https://aurora.tech/careers/ef55ba37-eaf2-4907-b127-7b1f75a4c973,2026-12-31,76
 Ford Motor Company,site,https://www.careers.ford.com,US,automotive,https://www.careers.ford.com/job/united-states/employer-brand-creative-lead/48560/101413715648,2026-12-28,729
 General Motors,site,https://search-careers.gm.com,US,automotive,https://search-careers.gm.com/en/jobs/jr-202621254/facilities-engineer/,2026-12-28,557
 Goodyear,workday,goodyear/wd1/GoodyearCareers,US|AU|BR|CN|CO|CR|CZ|DE|EE|ES|FR|GB|ID|IN|JP|LU|LV|MX|MY|PH|PL|RO|SE|TH|UA|VN,automotive,https://jobs.goodyear.com/,2026-12-21,109
@@ -14,28 +23,42 @@ Toyota North America,workday,toyota/wd503/TMNA,US,automotive,https://careers.toy
 Ally Financial,workday,ally/wd1/Ally,US,banking,https://www.ally.com/about/careers,2026-12-21,60
 American Express,oracle,egug.fa.us2.oraclecloud.com/CX_1,US|IN,banking,https://careers.americanexpress.com/,2026-12-28,304
 Ameriprise Financial,workday,ameriprise/wd5/Ameriprise,US|DE|GB|IN|JP|NL,banking,https://www.ameriprise.com/careers,2026-11-16,215
+ATB Financial,eightfold,atb.eightfold.ai/atb.com,CA,banking,https://careers.atb.com/careers/job/1125899907745384?domain=atb.com&hl=en,2027-01-01,35
 Bank of America,workday,ghr/wd1/lateral-us,US|JM|LB,banking,https://careers.bankofamerica.com/,2026-12-21,1991
+BDC,workday,bdc/wd10/BDC_Careers,CA,banking,https://careers.bdc.ca/positions,2026-12-31,17
+Belvo,ashby,belvo,MX|BR,banking,https://belvo.com/careers/,2026-12-31,2
+Betterment,greenhouse,betterment,US,banking,https://www.betterment.com/careers/current-openings/job,2027-01-01,14
 BlackRock,site,https://careers.blackrock.com,US|GB,banking,https://careers.blackrock.com/job/new-york/technical-product-manager-aladdin-next-vice-president/45831/101411812512,2026-12-28,251
 BMO Financial Group,workday,bmo/wd3/External,CA,banking,https://jobs.bmo.com/us/en/search-results,2026-12-21,963
 BNY,oracle,eofe.fa.us2.oraclecloud.com/BNY,US|GB|IN,banking,https://www.bny.com/corporate/global/en/careers.html,2026-12-28,1082
 Capital One,workday,capitalone/wd12/Capital_One,US,banking,https://www.capitalonecareers.com/,2026-12-28,1964
+Carta,greenhouse,carta,US|AU|CA|CU|GB|SG,banking,https://carta.com/careers/,2026-12-31,60
 Charles Schwab,site,https://www.schwabjobs.com,US,banking,https://www.schwabjobs.com/job/austin/manager-technology-risk-management/33727/101415822624,2026-12-28,304
 CIBC,workday,cibc/wd3/campus,CA|GB|US,banking,https://www.cibc.com/en/about-cibc/careers.html,2026-11-09,60
 CIBC,workday,cibc/wd3/search,CA|AU|GB|LU|SG|US,banking,https://www.cibc.com/en/about-cibc/careers.html,2026-12-21,612
+Circle,workday,circle/wd1/Circle,US,banking,https://careers.circle.com/us/en/search-results,2026-12-31,45
 Citigroup,eightfold,citi.eightfold.ai/citi.com,US|CA|IN|MY|NL,banking,https://jobs.citi.com/,2026-12-28,2698
 Citizens Financial Group,oracle,hcgn.fa.us2.oraclecloud.com/CX_1,US,banking,https://jobs.citizensbank.com/,2026-12-28,485
+Clara,greenhouse,clara,MX|BR|CL|CO|CR|DO|EC|GT|PA|PE|VE,banking,https://www.clara.com/careers/jobs/5310625007/ai-customer-success-automation-associate-mexico-city-hybrid-mexico-city-cdmx-mexico,2026-12-31,117
 Commonwealth Bank,workday,cba/wd3/CommBank_Careers,AU|GB|IN|NZ|SG|US,banking,https://www.commbank.com.au/about-us/careers/graduate-intern-programs.html,2026-11-09,203
 DBS Bank,workday,dbs/wd3/DBS_Careers,SG|AU|CN|HK|ID|IN|TW|VN,banking,https://www.dbs.com/careers,2026-12-21,1442
 Desjardins,workday,desjardins/wd10/Desjardins,CA,banking,https://www.desjardins.com/en/careers.html,2026-12-28,198
+EQ Bank,lever,eqbank,CA,banking,https://www.equitablebank.ca/about-us/careers,2026-12-31,61
 First Abu Dhabi Bank,oracle,ehjd.fa.em2.oraclecloud.com/fabCareers,AE|IN|SG|US,banking,https://www.bankfab.com/en-ae/about-fab/careers,2026-12-28,99
 FIS,workday,fis/wd5/SearchJobs,US,banking,https://careers.fisglobal.com/,2026-11-09,501
 Fiserv,workday,fiserv/wd5/EXT,US,banking,https://careers.fiserv.com/us/en/search-results,2026-11-16,389
+Float,ashby,Float,CA,banking,https://floatfinancial.com/careers/,2026-12-31,20
 GCash,workday,globe/wd3/Mynt,PH,banking,https://www.gcash.com/careers,2026-11-09,159
 ING,workday,ing/wd3/ICSGBLCOR,NL|CR|HK|SG,banking,https://careers.ing.com/en/job/makati-city/customer-journey-expert/3121/46281037632,2026-11-23,617
+Jeeves,lever,tryjeeves,MX|AR|BR|CA|CO|ES|GB|IN|PA|SV|US,banking,https://www.tryjeeves.com/careers,2027-01-01,95
 JPMorgan Chase,oracle,jpmc.fa.oraclecloud.com/CX_1001,US|AR|GB|HK|IN|PH|SG,banking,https://careers.jpmorgan.com/,2026-12-28,6221
+KOHO,ashby,koho,CA|TR,banking,https://www.koho.ca/careers/,2026-12-31,4
+Kueski,ashby,Kueski,MX,banking,https://www.kueski.com/careers,2026-12-31,4
 Lloyds Banking Group,workday,lbg/wd3/lbg_Careers,GB,banking,https://www.lloydsbankinggroup.com/,2026-11-09,117
 M&T Bank,workday,mtb/wd5/MTB,US|GB|IE,banking,https://www.mtb.com/careers,2026-11-16,722
+Marqeta,ashby,marqeta-inc,US|CA|PL,banking,https://www.marqeta.com/careers/094a4bd6-40bc-4bd0-885d-8a0c6de2e2b3,2026-12-31,23
 Mastercard,workday,mastercard/wd1/CorporateCareers,US|GT|SG,banking,https://careers.mastercard.com/,2026-12-28,459
+Mercury,greenhouse,mercury,US,banking,https://mercury.com/jobs,2026-12-31,54
 Mitsubishi UFJ Financial Group,workday,mufgub/wd3/MUFG-Careers,JP|AE|AU|BR|CA|DE|FR|GB|HK|ID|IN|IT|MM|MX|MY|NL|NZ|PH|SA|SG|TW|US|VN,banking,https://www.mufg.jp/english/careers,2026-11-09,677
 Moody's,site,https://careers.moodys.com,US|GB,banking,https://careers.moodys.com/en/job/new-york/senior-epm-solutions-analyst/49841/101370690464,2026-12-28,277
 Morgan Stanley,eightfold,morganstanley.eightfold.ai/morganstanley.com,US|CA|GB|IN,banking,https://www.morganstanley.com/careers/career-opportunities-search?opportunity=sg,2026-12-28,974
@@ -60,13 +83,18 @@ U.S. Bank,workday,usbank/wd1/US_Bank_Careers,US|GB|IE|IN|PL,banking,https://care
 United Overseas Bank,workday,uobgroup/wd3/UOBExternal,SG|CN|HK|ID|MY|TH|TW|VN,banking,https://www.uobgroup.com/careers,2026-11-23,1071
 Vanguard,workday,vanguard/wd5/vanguard_external,US,banking,https://www.vanguardjobs.com/job/23943954/sr-editorial-manager-markets-and-investing-charlotte-nc/,2026-12-21,327
 Visa,workday,visa/wd5/Visa,US|AE|AR|AT|AU|BD|BG|BR|CA|CL|CN|CO|CZ|DE|DK|DO|EG|ES|ET|FR|GB|GT|HK|HR|ID|IN|IT|JO|JP|LB|LV|MA|MX|MY|NG|NL|NZ|PA|PE|PH|PL|PT|RO|RS|SA|SE|SG|TH|TW|UA|VN|ZA,banking,https://corporate.visa.com/en/jobs,2026-11-16,878
+Wealthfront,lever,wealthfront,US,banking,https://www.wealthfront.com/careers,2027-01-01,13
 Wealthsimple,ashby,wealthsimple,CA|US,banking,https://www.wealthsimple.com/en-ca/careers,2026-12-28,26
 Wells Fargo,site,https://www.wellsfargojobs.com,US,banking,https://www.wellsfargojobs.com/en/jobs/r-560461/home-mortgage-consultant-safe/,2026-12-28,1169
 Westpac,oracle,ebuu.fa.ap1.oraclecloud.com/CX,AU,banking,https://www.westpac.com.au/careers,2026-12-28,26
+Aecon,smartrecruiters,AeconConstructionGroupInc,CA,construction,https://www.aecon.com/careers,2027-01-01,11
 Bechtel,site,https://jobs.bechtel.com,US|IN,construction,https://jobs.bechtel.com/us/en/job/BCFBCKUS297842EXTERNALENUS/Purchasing-Specialist,2026-12-28,1140
 Fluor,site,https://careers.fluor.com,US|CA,construction,https://careers.fluor.com/careers/job/1099556375382-boilermaker-corsicana-us-tx-united-states?domain=fluor.com,2026-12-28,847
+PCL Construction,site,https://careers.pcl.com,CA|US,construction,https://careers.pcl.com/job/Tempe-Field-Engineer-AZ-85280/1450412300/,2027-01-01,392
+Sundt Construction,oracle,eewl.fa.us6.oraclecloud.com/CX,US,construction,https://www.sundt.com/careers/,2027-01-01,338
 Accenture,workday,accenture/wd103/AccentureCareers,PH|AE|AR|AT|AU|BE|BG|BR|CA|CH|CL|CO|CR|CZ|DE|DK|EG|ES|FI|FR|GB|GR|HU|ID|IE|IL|IN|IT|JP|KW|LT|LU|LV|MX|MY|NL|NO|NZ|PL|PT|QA|RO|RS|SA|SE|SG|SK|TH|US|VN|ZA,consulting,https://www.accenture.com/ph-en/careers,2026-11-09,2000
 Boston Consulting Group,site,https://careers.bcg.com,US|DE,consulting,https://careers.bcg.com/ca/fr/job/52647/Consultant-INSEAD-MBA-Internship-Athens-Greece,2026-12-28,958
+Endava,smartrecruiters,Endava,MX|AR|BR|CO|GB|HR|IN|MK|MY|PL|RO|RS|SE|US|UY|VN,consulting,https://www.endava.com/careers/early-careers/internship-programmes/vietnam,2027-01-01,165
 EY,site,https://careers.ey.com,US|AU,consulting,https://careers.ey.com/ey/job/Amsterdam-Manager-%28Service%29-Operations-1083-HP/1264493001/,2026-12-28,9930
 Gartner,workday,gartner/wd5/EXT,US|AE|AT|AU|BE|BR|CA|CH|CN|CZ|DE|DK|ES|FI|FR|GB|HK|IE|IL|IN|IT|JP|LU|MT|MX|MY|NL|NO|PL|PT|QA|SA|SE|SG|TW|ZA,consulting,https://jobs.gartner.com/jobs/job/88221-client-success-manager/,2026-11-09,797
 PwC,workday,pwc/wd3/US_Experienced_Careers,US,consulting,https://jobs-us.pwc.com/us/en/search-results,2026-11-09,581
@@ -86,16 +114,31 @@ Tapestry,workday,tapestry/wd108/Tapestry_Careers,US|AT|AU|BE|CA|DE|ES|FR|GB|ID|I
 The Coca-Cola Company,workday,coke/wd1/coca-cola-careers,US|AE|AR|BE|BG|BR|CA|CL|CN|CO|CR|DE|EC|EG|ES|FR|GB|IE|IN|JP|MX|NL|NO|PE|PH|PK|PR|SG|TH|VN|ZA,consumer goods,https://careers.coca-colacompany.com/,2026-11-09,238
 Under Armour,site,https://careers.underarmour.com,US,consumer goods,https://careers.underarmour.com/job/Le%C3%B3n-Sales-Associate%2C-PT-GUA-37295/1175607000/,2026-12-28,402
 Unilever,workday,unilever/wd3/Unilever_Experienced_Professionals,GB|AR|AU|BE|BR|CA|CH|CL|CO|CR|CZ|DE|DK|EG|ES|FI|FR|HK|HU|ID|IN|IT|KE|KH|LA|LK|MX|MY|NI|NL|NO|PH|PL|SA|SE|SG|TH|TW|US|VN|ZA,consumer goods,https://careers.unilever.com/,2026-12-21,333
+Absorb Software,ashby,absorblms,CA|TR|US,education,https://www.absorblms.com/company/careers/,2027-01-01,7
+ApplyBoard,workday,applyboard/wd3/ApplyBoardNH,CA|EG|GH|IN|JO|LK|MA|MX|NG|NP|UG|VN,education,https://www.applyboard.com/careers,2026-12-31,47
 Bright Horizons,workday,brighthorizons/wd5/External-NorthAmerica,US,education,https://careers.brighthorizons.com/us/en/search-results,2026-11-16,583
+Carnegie Mellon University,workday,cmu/wd115/CMU,US,education,https://www.cmu.edu/jobs/,2026-12-31,246
+Carnegie Mellon University,workday,cmu/wd115/SEI,US,education,https://www.cmu.edu/jobs/,2026-12-31,52
+ClassDojo,ashby,ClassDojo,US,education,https://www.classdojo.com/jobs/,2027-01-01,13
+Clever,greenhouse,clever,US,education,https://www.clever.com/about/careers?gh_jid=8496985,2027-01-01,8
 Duke University,site,https://careers.duke.edu,US,education,https://careers.duke.edu/job/Durham-Golf-Course-Specialist-NC-27710/1441005600/,2026-12-28,951
 Duolingo,greenhouse,duolingo,US|CN|IN|JP|KR|MX,education,https://careers.duolingo.com/,2026-12-28,61
+Instructure,ashby,instructure,US|AE|CA|CO|GB|HU|JP|MX|PH|SE,education,https://www.instructure.com/careers,2027-01-01,40
 McGill University,workday,mcgill/wd3/mcgill_careers,CA,education,https://www.mcgill.ca/hr/careers,2026-11-30,167
 Ohio State University,workday,osu/wd1/OSUCareers,US,education,https://hr.osu.edu/careers,2026-12-28,1050
 Pearson,oracle,hccz.fa.em3.oraclecloud.com/CX_2,GB|IN|PH|US,education,https://pearson.jobs/,2026-12-28,301
 Penn State,workday,psu/wd1/PSU_Academic,US,education,https://hr.psu.edu/careers/browse-positions,2026-11-09,425
 Penn State,workday,psu/wd1/PSU_Staff,US,education,https://hr.psu.edu/careers/browse-positions,2026-11-09,1463
 Purdue University,site,https://careers.purdue.edu,US,education,https://careers.purdue.edu/job/West-Lafayette-Director-All-American-Marching-Band%2C-Clinical-Associate-or-Clinical-Full-Professor-of-Bands-IN-47906/1318732400/,2026-12-28,489
+Simon Fraser University,taleo,tre.tbe.taleo.net/tre01/SIMOFRAS/37,CA,education,https://www.sfu.ca/human-resources/prospective-employees.html,2026-12-31,32
+Tecnológico de Monterrey,site,https://jobs.tec.mx,MX,education,https://jobs.tec.mx/tecnologico-de-monterrey/job/Atizap%C3%A1n-de-Zaragoza-Asesora-de-Admisiones-Tec-de-Monterrey-%28sourcing%29/1214573900/,2026-12-31,378
+University of British Columbia,workday,ubc/wd10/ubcfacultyjobs,CA,education,https://hr.ubc.ca/careers-and-job-postings,2026-12-31,36
+University of British Columbia,workday,ubc/wd10/ubcstaffjobs,CA,education,https://hr.ubc.ca/careers-and-job-postings,2026-12-31,94
+University of British Columbia,workday,ubc/wd10/ubcstudentjob,CA,education,https://hr.ubc.ca/careers-and-job-postings,2026-12-31,14
 University of Chicago,workday,uchicago/wd5/External,US,education,https://uchicago.wd5.myworkdayjobs.com/External,2026-11-09,384
+University of Guelph,site,https://careers.uoguelph.ca,CA,education,https://uoguelph.jobs.hr.cloud.sap/job/Guelph-Assistant-Professor-in-Children&apos;s-Literature-and-Nineteenth-Century-Studies-ON-N1G-2W1/1291862947/,2027-01-01,40
+University of Maryland,workday,umd/wd115/UMCP,US,education,https://ejobs.umd.edu/,2027-01-01,234
+University of Ottawa,workday,uottawa/wd3/uOttawa_External_Career_Site,CA,education,https://www.uottawa.ca/about-us/careers,2026-12-31,161
 University of Texas at Austin,workday,utaustin/wd1/UTstaff,US,education,https://utaustin.wd1.myworkdayjobs.com/UTstaff,2026-11-09,653
 University of Toronto,site,https://jobs.utoronto.ca,CA,education,https://jobs.utoronto.ca/job/Mississauga-Assistant-Professor-Education-Studies-STEM-Education-ON/606084417/,2026-12-28,141
 Yale University,workday,yale/wd1/external_career_site,US,education,https://careers.yale.edu/us/en/job/YUCYUHUS138498WDEXTERNALENUS/Animal-Technician-3,2026-11-30,320
@@ -112,6 +155,7 @@ First Solar,oracle,fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001,US|IN,ener
 First Solar,oracle,fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com/CX_4,US|VN,energy,https://www.firstsolar.com/en/careers,2026-12-28,18
 General Electric Vernova,workday,gevernova/wd5/Vernova_ExternalSite,US|HK|KW|MT|SG,energy,https://careers.gevernova.com/,2026-11-23,2163
 Halliburton,site,https://careers.halliburton.com,US|OM,energy,https://careers.halliburton.com/job/zanesville/service-supervisor-i-service-supervisor-ii-cementing/543/101407018624,2026-12-28,628
+Keyera,workday,keyera/wd10/Keyera_Careers,CA,energy,https://www.keyera.com/careers/,2027-01-01,8
 Occidental Petroleum,workday,oxy/wd5/Corporate,US,energy,https://www.oxy.com/careers,2026-11-23,59
 Occidental Petroleum,workday,oxy/wd5/UniversityRelations,US,energy,https://www.oxy.com/careers,2026-11-23,9
 Phillips 66,site,https://careers.phillips66.com,US,energy,https://careers.phillips66.com/job/Oklahoma-City-2027-Technical-Intern-Mechanical-Technician-OK-73116/1421689900/,2026-12-28,50
@@ -121,7 +165,12 @@ TC Energy,workday,tcenergy/wd3/CAREER_SITE_TC,CA|MX|US,energy,https://www.tcener
 Westinghouse Electric,site,https://careers.westinghousenuclear.com,US,energy,https://careers.westinghousenuclear.com/job/Wadsworth-Nurse-LVNRN-Part-Time-TX-77483/1434593600/,2026-12-28,1117
 Williams Companies,workday,williams/wd5/External,US,energy,https://www.williams.com/careers,2026-11-23,117
 Williams Companies,workday,williams/wd5/PowerExternal,US,energy,https://www.williams.com/careers,2026-11-09,24
+Battelle,site,https://jobs.battelle.org:443,US,engineering,https://jobs.battelle.org/us/en/job/76273/Sr-Network-Engineer,2027-01-01,170
+Bentley Systems,workday,bentleysystems/wd5/bentley,US,engineering,https://www.bentley.com/company/careers/,2026-12-31,87
+Hatch,site,https://jobs.hatch.com,CA|AE|AU|BR|CL|GB|PL|US|ZA,engineering,https://jobs.hatch.com/job/Medellin-Structural-Architectural-Designer-Anti/1459732900/,2026-12-31,732
 Keppel,workday,keppel/wd3/KeppelCareers,SG|CN|IN|JP|MY|PH|TH|VN,engineering,https://www.keppel.com/careers/keppel-associate-programme/,2026-11-16,178
+Michael Baker International,oracle,ebxs.fa.us2.oraclecloud.com/CX_2,US,engineering,https://mbakerintl.com/en/careers,2027-01-01,274
+Terracon,site,https://careers.terracon.com,US,engineering,https://careers.terracon.com/job/chicago/wetland-and-protected-species-scientist/37184/105281138800,2026-12-31,500
 Cargill,site,https://careers.cargill.com,US|CN,food,https://careers.cargill.com/en/job/casca/auxiliar-de-servicos-gerais-ii-casca-rs/23251/101415525760,2026-12-28,1436
 Conagra Brands,workday,conagrabrands/wd1/Careers_CAN,US,food,https://careers.conagrabrands.com/ca/fr/job/Req-039750/Supply-Chain-Planning-Optimization-Manager,2026-12-15,11
 Conagra Brands,workday,conagrabrands/wd1/Careers_US,US,food,https://careers.conagrabrands.com/us/en/job/Req-040377/Maintenance-Supervisor-Utilities,2026-12-15,223
@@ -145,41 +194,69 @@ AdventHealth,workday,adventhealth/wd12/AH_External_Career_Site,US,healthcare,htt
 Advocate Health,workday,aah/wd5/External,US,healthcare,https://careers.advocatehealth.com/,2026-11-02,2000
 Ascension,oracle,ibpcjb.fa.ocs.oraclecloud.com/CX_1004,US,healthcare,https://jobs.ascension.org/,2026-12-28,4336
 Baylor Scott & White Health,site,https://jobs.bswhealth.com,US,healthcare,https://jobs.bswhealth.com/us/en/job/BSWHUS25020029EXTERNALENUS/Patient-Care-Tech-PCT,2026-12-21,2425
+BJC HealthCare,workday,saintlukes/wd1/saintlukeshealthcareers,US,healthcare,https://www.bjc.org/careers,2027-01-01,552
+Calm,greenhouse,calm,US,healthcare,https://www.calm.com/careers,2027-01-01,2
 Cardinal Health,workday,cardinalhealth/wd1/EXT,US|CA|CN|CR|DO|FR|IN|JP|MX|MY|PH|SG|TH,healthcare,https://jobs.cardinalhealth.com/search/jobdetails/warehouse-associate---2nd-shift/8a847afa-ed75-4432-931a-335ffc1f49b0?utm_campaign=featuredjob,2026-12-15,827
 Cedars-Sinai,site,https://careers.cshs.org,US,healthcare,https://careers.cshs.org/job/beverly-hills/lvn-float-pool-beverly-hills-3-000-sign-on-bonus/252/101412517456,2026-12-28,909
 Cencora,workday,myhrabc/wd5/Global,US|AR|AT|AU|BE|BG|BR|CA|CL|CN|CO|CR|CY|CZ|DE|ES|FR|GB|GR|HU|IN|IT|JP|LT|LV|MX|MY|NL|NO|NZ|PE|PH|PL|PR|PT|RO|SG|TN|TW|ZA,healthcare,https://careers.cencora.com/us/en/search-results,2026-11-09,1024
+Charlie Health,greenhouse,charliehealth,US,healthcare,https://www.charliehealth.com/careers?gh_jid=5565253004,2027-01-01,276
 Children's Hospital of Philadelphia,workday,chop/wd108/CHOPExternalCareers,US,healthcare,https://careers.chop.edu/,2026-12-28,292
+Cincinnati Children's,workday,cincinnatichildrens/wd5/careersatcincinnatichildrens,US,healthcare,https://jobs.cincinnatichildrens.org/us/en/job/JR217199/Radiology-Technologist-12-hour-weekends,2026-12-31,536
 Cleveland Clinic,workday,ccf/wd1/ClevelandClinicCareers,US,healthcare,https://jobs.clevelandclinic.org/,2026-12-15,2291
 CommonSpirit Health,site,https://www.commonspirit.careers,US,healthcare,https://www.commonspirit.careers/job/kirkland/dermatology-technician-clinic/35300/101413225296,2026-12-28,6022
 Corewell Health,workday,spectrumhealth/wd5/CorewellHealthCareers,US,healthcare,https://careers.corewellhealth.org/us/en/sign-on-bonus-careers,2026-11-09,2000
 CVS Health,workday,cvshealth/wd1/CVS_Health_Careers,US,healthcare,https://jobs.cvshealth.com/us/en/aetna-jobs,2026-12-15,18503
 DaVita,workday,davita/wd1/DKC_External,US,healthcare,https://careers.davita.com/search-results,2026-12-15,3231
+Devoted Health,workday,devoted/wd1/Devoted,US,healthcare,https://www.devoted.com/careers/,2026-12-31,70
+Emory Healthcare,workday,hhc/wd5/HHC,US,healthcare,https://www.emoryhealthcare.org/careers,2027-01-01,104
+Flatiron Health,greenhouse,flatironhealth,US,healthcare,https://flatiron.com/careers/open-positions/job?gh_jid=8122311,2026-12-31,39
 Fresenius Medical Care,workday,freseniusmedicalcare/wd3/fme,US|AR|AT|AU|BE|BG|BR|CA|CH|CL|CN|CO|CZ|DE|DK|EG|ES|FR|GB|HK|HR|ID|IE|IL|IN|IT|JP|MX|MY|NL|PE|PH|PL|PT|RO|RS|SG|SI|SK|TH|TW|VN,healthcare,https://jobs.fmcna.com/,2026-11-09,2000
 Geisinger,workday,geisinger/wd5/GeisingerExternal,US,healthcare,https://jobs.geisinger.org/,2026-12-15,1349
+Grow Therapy,ashby,grow-therapy,US,healthcare,https://growtherapy.com/careers/,2027-01-01,34
+HealthPartners,oracle,fa-etnv-saasfaprod1.fa.ocs.oraclecloud.com/healthpartners,US,healthcare,https://www.healthpartners.com/careers/,2027-01-01,905
 Hims & Hers,ashby,hims-and-hers,US|CA|GB,healthcare,https://www.hims.com/careers-professionals,2026-12-28,142
+Hinge Health,ashby,hinge-health,US|CA|IN,healthcare,https://www.hingehealth.com/careers/,2027-01-01,72
 Houston Methodist,workday,houstonmethodist/wd12/GTI,US,healthcare,https://careers.houstonmethodist.org/,2026-12-28,1304
+Included Health,lever,includedhealth,US,healthcare,https://includedhealth.com/careers/,2027-01-01,23
+Inova Health System,oracle,elar.fa.us2.oraclecloud.com/CX_1,US,healthcare,https://www.inova.org/careers,2027-01-01,673
 Intermountain Health,workday,imh/wd108/IntermountainCareers,US,healthcare,https://intermountainhealthcare.org/careers,2026-12-28,1376
+Jane App,ashby,jane,CA|US,healthcare,https://jane.app/careers,2026-12-31,21
+Jefferson Health,workday,jeffersonhealth/wd5/ThomasJeffersonExternal,US,healthcare,https://recruit.jefferson.edu/,2027-01-01,2430
 Johns Hopkins Medicine,site,https://jobs.hopkinsmedicine.org,US,healthcare,https://jobs.hopkinsmedicine.org/job/98368/rn-supervisor-home-infusion-nursing-management-leadership-us-md-baltimore-johns-hopkins-care-at-home/,2026-12-28,1107
 Kaiser Permanente,site,https://www.kaiserpermanentejobs.org,US,healthcare,https://www.kaiserpermanentejobs.org/job/santa-clara/occupational-therapist/641/101405528832,2026-12-28,3104
 Labcorp,workday,labcorp/wd1/External,US,healthcare,https://careers.labcorp.com/global/en/job/COVAGLOBAL2630754EXTERNALENGLOBAL/Specimen-Proccessor,2026-12-21,1609
+Lyra Health,site,https://careers.lyrahealth.com,US|MY,healthcare,https://careers.lyrahealth.com/job/malaysia/intake-associate-malaysia/43250/105237452704,2027-01-01,443
+Maple,lever,getmaple,CA,healthcare,https://www.getmaple.ca/careers/,2027-01-01,4
 Mass General Brigham,workday,massgeneralbrigham/wd1/MGBExternal,US,healthcare,https://www.massgeneralbrigham.org/en/about/careers/development-jobs,2026-12-21,2000
+Maven Clinic,greenhouse,mavenclinic,US,healthcare,https://www.mavenclinic.com/jobs,2026-12-31,31
 Mayo Clinic,oracle,fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/Mayo,US,healthcare,https://jobs.mayoclinic.org/,2026-12-28,1454
 McKesson,site,https://careers.mckesson.com,US,healthcare,https://careers.mckesson.com/en/job/conroe/night-shift-operations-supervisor/733/101398066944,2026-12-28,688
+Memorial Sloan Kettering,workday,msk/wd108/MSKCC_Careers_Primary,US,healthcare,https://careers.mskcc.org/,2026-12-31,111
 Mount Sinai Health System,oracle,ejis.fa.us6.oraclecloud.com/CX,US,healthcare,https://careers.mountsinai.org/,2026-12-28,1632
+Nationwide Children's Hospital,workday,nationwidechildrens/wd5/NCHCareers,US,healthcare,https://www.nationwidechildrens.org/careers,2026-12-31,515
 Northwell Health,oracle,eppr.fa.us2.oraclecloud.com/CX_2,US,healthcare,https://jobs.northwell.edu/,2026-12-28,1217
+Northwestern Medicine,smartrecruiters,NorthwesternMedicine,US,healthcare,https://jobs.nm.org/,2026-12-31,1000
 Ochsner Health,workday,ochsner/wd1/Ochsner,US,healthcare,https://careers.ochsner.org/,2026-12-21,1743
+Omada Health,greenhouse,omadahealth,US,healthcare,https://www.omadahealth.com/careers,2027-01-01,24
 Ontario Health,workday,oh/wd3/OH,CA,healthcare,https://www.ontariohealth.ca/about/work/careers.html,2026-11-16,11
+Piedmont Healthcare,site,https://piedmontcareers.org,US,healthcare,https://piedmontcareers.org/job/neurology-outpatient/covington-ga/1115390-s1/,2027-01-01,2033
+PointClickCare,lever,pointclickcare,CA|US,healthcare,https://pointclickcare.com/company/careers/,2026-12-31,73
 Providence,oracle,evac.fa.us2.oraclecloud.com/CX_1,US,healthcare,https://providence.jobs/,2026-12-28,1916
 Quest Diagnostics,oracle,hdox.fa.us6.oraclecloud.com/CX_1,US,healthcare,https://careers.questdiagnostics.com/,2026-12-28,1989
+Ro,lever,ro,US,healthcare,https://ro.co/careers/,2026-12-31,48
 Sanford Health,workday,sanford/wd5/SanfordHealth,US,healthcare,https://careers.sanfordhealth.org/,2026-11-09,2000
+Seattle Children's,workday,seattlechildrens/wd5/External,US,healthcare,https://careers.seattlechildrens.org/us/en/search-results,2026-12-31,258
 St. Jude Children's Research Hospital,workday,stjude/wd1/stjude,US,healthcare,https://www.stjude.org/jobs/hospital.html,2026-12-15,219
 Stanford Health Care,workday,stanfordmedicine/wd115/SHC_External_Career_Site,US,healthcare,https://careers.stanfordhealthcare.org/,2026-12-28,336
 Sutter Health,site,https://jobs.sutterhealth.org,US,healthcare,https://jobs.sutterhealth.org/us/en/job/R-134324/Medical-Assistant-II-Pediatrics,2026-12-28,1340
 Teladoc Health,workday,teladoc/wd503/teladochealth_is_hiring,US|AR|CA|ES|IN,healthcare,https://careers.teladochealth.com/,2026-12-28,68
 Tenet Healthcare,oracle,eodr.fa.us2.oraclecloud.com/CX_1001,US,healthcare,https://jobs.tenethealth.com/,2026-12-28,1791
+Texas Children's Hospital,oracle,eohh.fa.us2.oraclecloud.com/CX,US,healthcare,https://www.texaschildrenspeople.org/,2026-12-31,541
 Trinity Health,site,https://jobs.trinity-health.org,US,healthcare,https://jobs.trinity-health.org/holycrossfl/job/TRHEUS00611713HOLYCROSSFLENUS/Patient-Care-Coordinator,2026-12-21,1625
 UnitedHealth Group,site,https://careers.unitedhealthgroup.com,US,healthcare,https://careers.unitedhealthgroup.com/job/new-york/essential-plan-account-manager-ny/34088/101411200000,2026-12-28,6487
 Universal Health Services,site,https://jobs.uhsinc.com,US,healthcare,https://jobs.uhsinc.com/jobs/353374?lang=en-us,2026-12-15,6246
+Vanderbilt University Medical Center,workday,vumc/wd1/vumccareers,US,healthcare,https://careers.vumc.org/,2027-01-01,999
+Virta Health,ashby,virtahealth,US,healthcare,https://www.virtahealth.com/careers,2027-01-01,9
 Chipotle,site,https://jobs.chipotle.com,US,hospitality,https://jobs.chipotle.com/job/spartanburg/crew-member/282/71244062096,2026-12-28,8197
 Choice Hotels,workday,choicehotels/wd5/External,US,hospitality,https://careers.choicehotels.com/,2026-12-28,55
 Choice Hotels,workday,choicehotels/wd5/HotelExternal,US,hospitality,https://careers.choicehotels.com/,2026-11-16,80
@@ -187,6 +264,7 @@ Compass Group USA,site,https://careers.compass-usa.com,US,hospitality,https://ca
 Domino's,smartrecruiters,Dominos,US,hospitality,https://jobs.dominos.com/us/jobs/,2026-12-28,1000
 Hilton,oracle,efet.fa.us2.oraclecloud.com/CX_1,US|AE|IN|JP|MX|MY|SA|TH,hospitality,https://jobs.hilton.com/,2026-12-28,4398
 Hong Kong Jockey Club,site,https://careers.hkjc.com,HK,hospitality,https://careers.hkjc.com/job/New-Kowloon-Equestrian-Rider-&amp;-Coach-New/1358323766/,2026-12-28,307
+Hopper,ashby,hopper,CA|AE|AR|BG|BR|CL|CO|ES|GB|IE|IN|IT|MX|PT|QA|SA|US,hospitality,https://www.hopper.com/careers,2026-12-31,65
 Inspire Brands,workday,inspirebrands/wd5/InspireCareers,US,hospitality,https://careers.inspirebrands.com/jobs,2026-11-09,77
 Marriott International,oracle,ejwl.fa.us2.oraclecloud.com/CX,US|AE|AU|BR|CA|CN|CR|DE|DO|EG|ES|GB|HK|ID|IN|IT|JO|JP|MX|MY|OM|PH|QA|SG|TH|TW|VN|ZA,hospitality,https://careers.marriott.com/,2026-12-28,11651
 MGM Resorts,workday,mgmresorts/wd5/MGMCareers,US,hospitality,https://careers.mgmresorts.com/jobs/268107/rep-events-promotions-borgata/,2026-11-09,488
@@ -208,6 +286,7 @@ Aon,site,https://jobs.aon.com,US,insurance,https://jobs.aon.com/jobs/102041?lang
 Blue Shield of California,oracle,ecge.fa.us2.oraclecloud.com/CX_1003,US,insurance,https://careers.blueshieldca.com/,2026-12-28,54
 Centene,workday,centene/wd5/centene_external,US,insurance,https://jobs.centene.com/,2026-11-09,380
 Cigna Group,workday,cigna/wd5/cignacareers,US|AE|BE|CA|ES|GB|HK|IN|KE|MY|OM|SA|SG,insurance,https://jobs.thecignagroup.com/,2026-11-09,577
+Definity Financial,oracle,hdks.fa.ca2.oraclecloud.com/Careers,CA,insurance,https://www.definityfinancial.com/English/careers/default.aspx,2027-01-01,47
 Elevance Health,workday,elevancehealth/wd1/ANT,US,insurance,https://careers.elevancehealth.com/,2026-11-09,273
 Highmark Health,workday,highmarkhealth/wd1/highmark,US,insurance,https://careers.highmarkhealth.org/,2026-12-21,1793
 Humana,workday,humana/wd5/CenterWell_External_Career_Site,US,insurance,https://careers.humana.com/us/en/search-results,2026-11-09,1847
@@ -225,6 +304,7 @@ Travelers,workday,travelers/wd5/External,US|CA|GB|IE,insurance,https://careers.t
 USAA,workday,usaa/wd1/USAAJOBSWD,US,insurance,https://www.usaajobs.com/,2026-11-09,208
 WTW,site,https://careers.wtwco.com,US|HN,insurance,https://careers.wtwco.com/jobs/service-centre-agent-redhill-england-united-kingdom-741bad2d-c14d-4b14-becb-e34d03304a19,2026-12-28,131
 C.H. Robinson,workday,chrobinson/wd5/CHRobinson,US|AU|BR|CN|CO|DE|ES|IN|MX|NL|NZ|PL|SG|TW,logistics,https://jobs.chrobinson.com/,2026-11-09,149
+Canada Post,site,https://jobs.canadapost.ca,CA|US,logistics,https://jobs.canadapost.ca/job/Grand-Rapids-Adjoint-dans-un-bureau-de-poste-Dur%C3%A9e-d%C3%A9termin%C3%A9e-MB/608756217/,2027-01-01,727
 DHL Supply Chain,site,https://careers.dhl.com,DE|US,logistics,https://careers.dhl.com/apac/en/job/DPDHGLOBAL11142642ENAPACEXTERNALTALENTREEF/Inventory-Control-Clerk,2026-12-15,3254
 DP World,oracle,ehpv.fa.em2.oraclecloud.com/CX_1,AE|AU|BE|DE|GB|IN|NL|PL|US,logistics,https://www.dpworld.com/en/careers,2026-12-28,538
 FedEx,workday,fedex/wd1/FTN_APAC_External,US|AE|CN|HK|IN|JP|SG,logistics,https://careers.fedex.com/jobs,2026-11-16,17
@@ -237,11 +317,13 @@ GXO Logistics,site,https://jobs.gxo.com,US,logistics,https://jobs.gxo.com/job/Om
 Ninja Van,lever,ninjavan,SG|CN|ID|MY|PH|TH,logistics,https://www.ninjaxpress.co/id-id/company/careers,2026-12-28,121
 Old Dominion Freight Line,workday,odfl/wd1/ODFL_Careers,US,logistics,https://careers.odfl.com/,2026-12-21,170
 Penske,oracle,fa-euyk-saasfaprod1.fa.ocs.oraclecloud.com/PenskeCareers,US,logistics,https://www.gopenske.com/careers,2026-12-28,1541
+Purolator,site,https://careers.purolator.com,CA|US,logistics,https://careers.purolator.com/job/Lethbridge-Courier-Utility-072-AB-T1H-5K5/1458521500/,2026-12-31,68
 Ryder,workday,ryder/wd5/RyderCareers,US,logistics,https://www.ryder.com/en-us/careers,2026-11-09,413
 UPS,site,https://www.jobs-ups.com,US|TW,logistics,https://www.jobs-ups.com/eeu/pl/job/R26030880/CS-Representative,2026-12-28,528
 Werner Enterprises,workday,werner/wd501/Werner,US,logistics,https://www.werner.com/careers,2026-12-28,111
 XPO,site,https://jobs.xpo.com,US,logistics,https://jobs.xpo.com/job/Des-Plaines-Class-B-Local-Truck-Driver-Des-Plaines%2C-IL-IL-60018/1431969100/,2026-12-28,526
 AGCO,site,https://careers.agcocorp.com,US|AU|BR|CH|CN|FI|FR|GB|HU|IT|MX|NO|PL|SE,manufacturing,https://careers.agcocorp.com/job/Pune-Validation-Engineer-MH/1440335800/,2026-12-28,290
+Celestica,site,https://careers.celestica.com,CA|MY,manufacturing,https://careers.celestica.com/job/Kulim-Customer-Program-Management-Associate-1-02/1466557033/,2026-12-31,1084
 Delta Electronics,smartrecruiters,DeltaElectronics,TW|AE|AT|DE|ES|GB|HR|IT|KZ|NL|PL|RO|SE|SK|ZA,manufacturing,https://www.deltaww.com/en-US/careers/global-opportunities,2026-12-28,83
 Dover,workday,dover/wd103/Dover,US,manufacturing,https://careers.dovercorporation.com/,2026-11-09,766
 Dow,workday,dow/wd1/ExternalCareers,US|AE|AR|AU|BE|BR|CA|CN|DE|EG|FR|GB|ID|IN|IT|JP|MX|MY|NL|NZ|PH|SA|SE|SG|TH|TW|VN,manufacturing,https://corporate.dow.com/en-us/careers/hiring-process.html,2026-11-09,173
@@ -259,6 +341,9 @@ Sherwin-Williams,oracle,ejhp.fa.us6.oraclecloud.com/CX_2,US|BR|CA|DE|EC|GB|MX|PL
 Trane Technologies,workday,tranetechnologies/wd12/Trane_Technologies_Careers,US|AE|AU|BE|BG|BR|CA|CH|CL|CN|CR|CZ|DE|DK|EG|ES|FI|FR|GB|GR|HK|HU|IE|IN|IT|JP|KW|MX|MY|NL|PE|PH|PL|PT|QA|RO|SA|SE|SG|TH|TW|VN,manufacturing,https://careers.tranetechnologies.com/global/en/search-results,2026-12-28,1208
 Xylem,workday,xylem/wd5/xylem-careers,US|AT|AU|CA|CH|CL|DE|FR|GB|HU|ID|IE|IN|IT|MX|MY|NL|NO|PH|PL|SE|SG|VN|ZA,manufacturing,https://www.xylem.com/en-us/careers,2026-12-15,508
 Activision Blizzard,workday,xboxgaming/wd1/External,US|CA|CN|ES|GB|SE,media,https://careers.activisionblizzard.com/search-results,2026-12-15,53
+DraftKings,site,https://careers.draftkings.com,US,media,https://careers.draftkings.com/jobs/jr15520/manager-revenue-operations-promotional-profiling/,2027-01-01,47
+FanDuel,greenhouse,fanduel,US|CA|GB,media,https://www.fanduel.careers/jobs/fanduel/product-manager-search-ai/?gh_jid=8139716,2027-01-01,95
+NPR,greenhouse,nationalpublicradioinc,US,media,https://www.npr.org/about-npr/181953728/work-at-npr,2026-12-31,16
 Paramount,site,https://careers.paramount.com,US,media,https://careers.paramount.com/job/Baltimore-Digital-Producer%2C-WJZ-MD-21211/1386247100/,2026-12-28,155
 The New York Times,greenhouse,thenewyorktimes,US|GB|JP|KR,media,https://www.nytco.com/careers/early-career-opportunities/local-investigations-fellowship/,2026-12-28,121
 Thomson Reuters,workday,thomsonreuters/wd5/External_Career_Site,CA|AE|AR|AU|BR|CH|CL|CN|CO|DE|ES|FI|GB|HK|IN|JP|LK|MX|MY|NZ|PH|PL|SE|SG|US,media,https://careers.thomsonreuters.com/,2026-12-15,599
@@ -272,9 +357,13 @@ Dexcom,eightfold,careers.dexcom.com/dexcom.com,US|AU|FR|GB|LT|MY|PH|SG,medical d
 GE HealthCare,workday,gehc/wd5/GEHC_ExternalSite,US|EG|HK|KR|NZ,medical devices,https://careers.gehealthcare.com/global/en/search-results,2026-11-09,1064
 Illumina,workday,illumina/wd1/illumina-careers,US|AU|BE|BR|CN|DE|ES|FR|GB|IL|IN|IT|JP|MX|NL|SG|TH|VN,medical devices,https://www.illumina.com/company/careers.html,2026-12-21,198
 Intuitive Surgical,smartrecruiters,Intuitive,US|AT|BE|BG|BR|CH|CZ|DE|DK|ES|FI|FR|GB|IE|IN|IT|JP|KR|MX|MY|NL|NO|PT|SE|SG|TW,medical devices,https://careers.intuitive.com/en/jobs/744000145375754/JOB218207/sr-product-manager-customer-asset-mgmt/,2026-12-28,836
+Oura,greenhouse,oura,US|FI|GB,medical devices,https://ouraring.com/careers,2027-01-01,97
 Philips,workday,philips/wd3/jobs-and-careers,NL|AE|AT|AU|BE|BR|CA|CH|CN|CO|CR|CZ|DE|EG|ES|FR|GB|HK|ID|IL|IN|IT|JP|MX|MY|NZ|PA|PH|PL|RO|SA|SE|SG|TH|TW|US|VN|ZA,medical devices,https://www.careers.philips.com/global/en/search-results,2026-11-09,802
 Stryker,workday,stryker/wd1/StrykerCareers,US|AE|AT|AU|BE|BR|CA|CH|CL|CN|CR|DE|DK|ES|FR|GB|HK|IE|IL|IN|IT|JP|MX|MY|NL|NO|NZ|PL|RO|SA|SE|SG|TH|TW|ZA,medical devices,https://careers.stryker.com/,2026-11-09,1463
 Zimmer Biomet,site,https://careers.zimmerbiomet.com,US,medical devices,https://careers.zimmerbiomet.com/it/it/job/12339/Sales-Representative-Surgical,2026-12-28,380
+First Quantum Minerals,workday,firstquantum/wd3/First_Quantum_Careers,CA|AR|AU|PA|PE|ZA,mining,https://www.first-quantum.com/English/careers/,2026-12-31,102
+Teck Resources,site,https://jobs.teck.com,CA,mining,https://jobs.teck.com/job/Red-Dog-LMS-Administrator-%28Temporary%29-AK/1461171900/,2026-12-31,119
+Chan Zuckerberg Initiative,greenhouse,chanzuckerberginitiative,US,nonprofit,https://chanzuckerberg.com/careers/career-opportunities/,2026-12-31,5
 AbbVie,site,https://careers.abbvie.com,US|CN,pharma,https://careers.abbvie.com/en/job/medical-director-early-development-oncology-in-florham-park-nj-jid-30941,2026-12-28,1781
 Amgen,site,https://careers.amgen.com,US,pharma,https://careers.amgen.com/en/job/tokyo/care-ecosystem-activation-manager/87/101384856112,2026-12-28,1327
 AstraZeneca,eightfold,astrazeneca.eightfold.ai/astrazeneca.com,GB|IL|IN|JP|PL|SA|TW|VN,pharma,https://careers.astrazeneca.com/,2026-12-28,785
@@ -339,43 +428,103 @@ Republic Services,workday,republic/wd5/Republic,US,services,https://jobs.republi
 Securitas,oracle,ekaw.fa.us2.oraclecloud.com/CX,US,services,https://www.securitasinc.com/careers,2026-12-28,1179
 Sutherland,smartrecruiters,Sutherland,US|BG|CA|CO|EG|ES|GB|IN|JM|JP|MX|MY|PH|RO|SA|XK|ZA,services,https://www.jobs.sutherlandglobal.com/zh-tw/job-details/bogot-especialista-en-atencin-al-cliente-en-espaol-i-mt-in-telecom-jobs-1743405,2026-12-28,481
 Robert Half,site,https://www.roberthalf.com,US,staffing,https://www.roberthalf.com/us/en/job/lake-buena-vista-fl/product-manager/04838-0013498213-usen,2026-12-28,5974
+1Password,ashby,1password,CA|AU|DE|GB|IL|US,tech,https://1password.com/careers,2026-12-31,65
 Adobe,workday,adobe/wd5/external_experienced,US|AM|AU|CA|CH|DE|DK|FR|GB|HK|IN|IT|JP|MX|NL|RO|SA|SE|SG,tech,https://careers.adobe.com/us/en/c/engineering-and-product-jobs,2026-11-09,275
 Agoda,greenhouse,agoda,TH|CN|EG|ID|IN|JP|KR|MY|PH|SG|TW|US|VN,tech,https://careersatagoda.com/job/7807745-senior-marketing-analyst-rocket-travel-by-agoda/,2026-12-28,295
 Airbnb,greenhouse,airbnb,US|AU|BR|CA|CN|CO|DE|ES|FR|GB|GR|ID|IE|IN|IT|JP|KR|LU|MX|NL|PT|SG|TH,tech,https://careers.airbnb.com/positions/8184174/,2026-12-28,198
 AMD,site,https://careers.amd.com,US,tech,https://careers.amd.com/jobs/92169?lang=en-us,2026-12-15,1213
+Amplitude,ashby,amplitude,US|BR|CA|KR,tech,https://amplitude.com/careers,2026-12-31,50
+Anthropic,greenhouse,anthropic,US|AU|CA|CH|DE|ES|FR|GB|IE|IN|IT|JP|KR|SG,tech,https://www.anthropic.com/careers/jobs,2026-12-31,736
 Applied Materials,eightfold,careers.appliedmaterials.com/appliedmaterials.com,US|IL|IT|SG|TW,tech,https://careers.appliedmaterials.com/,2026-12-28,2126
+Arctic Wolf,workday,arcticwolf/wd1/External,CA,tech,https://arcticwolf.com/careers/,2026-12-31,81
 ASML,workday,asml/wd3/ASMLEXT1,NL,tech,https://www.asml.com/en/careers/find-your-job/customer-support-engineer-scanner---j00276930,2026-11-30,845
+Benchling,ashby,benchling,US|CH|GB,tech,https://www.benchling.com/careers,2026-12-31,54
+Benevity,ashby,benevity,CA|US,tech,https://benevity.com/careers,2026-12-31,25
+Buildkite,greenhouse,buildkite,US|AU|GB,tech,https://buildkite.com/careers/,2026-12-31,13
 Cisco,workday,cisco/wd5/Cisco_Careers,US,tech,https://careers.cisco.com/global/en/splunk/search-page,2026-11-09,1461
+Clerk,ashby,Clerk,US,tech,https://clerk.com/careers,2027-01-01,2
+Cohere,ashby,cohere,CA|AE|CZ|DE|ES|FR|GB|JP|KR|NL|SA|SE|SG|US,tech,https://cohere.com/careers,2026-12-31,139
+Coveo,site,https://www.coveo.com,CA,tech,https://www.coveo.com/en/company/careers/open-positions/8976446002,2026-12-31,81
 CrowdStrike,workday,crowdstrike/wd5/crowdstrikecareers,US|AE|AT|AU|BE|BR|CA|CH|CZ|DE|DK|ES|FR|GB|GR|HR|IE|IL|IN|IT|JP|MX|NL|NZ|PH|PL|RO|SA|SE|SG,tech,https://www.crowdstrike.com/careers,2026-11-16,380
 Delivery Hero,site,https://careers.deliveryhero.com,DE|GR,tech,https://careers.deliveryhero.com/job/account-executive-in-santo-domingo-dominican-republic-jid-11561,2026-12-28,634
+Descript,greenhouse,descript,US,tech,https://www.descript.com/careers,2027-01-01,14
 DocuSign,site,https://careers.docusign.com,US,tech,https://careers.docusign.com/jobs/29800?lang=en-us,2026-12-15,279
+Dragos,greenhouse,dragos,US|AU|DE|ES|FR|GB|IN|JP|SG,tech,https://www.dragos.com/careers/,2027-01-01,69
+ElevenLabs,site,https://elevenlabs.io,US,tech,https://elevenlabs.io/careers/0a4415c0-d16e-4ae2-9e65-1c77f9dbdedf/global-healthcare-industry-lead,2026-12-31,84
 Expedia Group,site,https://careers.expediagroup.com,US|CN,tech,http://careers.expediagroup.com/job/software-development-engineer-ii/rome-roma/R-110132/,2026-12-28,128
+Expel,greenhouse,expel,US,tech,https://expel.com/careers/,2027-01-01,3
+Figma,greenhouse,figma,US|BR|DE|FR|GB|IE|IL|IN|JP|KR|SG,tech,https://www.figma.com/careers/,2026-12-31,152
+Flock Safety,ashby,Flock,US,tech,https://www.flocksafety.com/careers/positions,2027-01-01,11
+Fly.io,lever,fly,US,tech,https://fly.io/jobs/platform-security-engineer/,2026-12-31,1
+Geotab,greenhouse,geotab,CA|AE|AU|DE|ES|GB|IE|MX|PH|PL|PT|SG|TH|US,tech,https://careers.geotab.com/jobs/,2026-12-31,65
 Grab,smartrecruiters,Grab,SG|CN|ID|IN|KH|MY|PH|RO|TH|VN,tech,https://www.grab.careers/en/jobs/744000152909100/marketing-associate-marketing-solutions-vn/,2026-12-28,410
+Grafana Labs,greenhouse,grafanalabs,US|CA|DE|ES|FR|GB|IE|IT|JP|NL|SE|SG,tech,https://grafana.com/about/careers/,2026-12-31,93
 Hewlett Packard Enterprise,workday,hpe/wd5/Jobsathpe,US,tech,https://careers.hpe.com/us/en/search-results,2026-12-28,1684
+Hex,ashby,hex,US,tech,https://hex.tech/careers/ai-research-engineer/,2027-01-01,40
+Hightouch,ashby,hightouch-inc,US|DE|PH,tech,https://hightouch.com/careers/bd80a5a7-e0e8-44a6-a472-8ffbe89cfa9b,2027-01-01,81
+Honeycomb,greenhouse,honeycomb,US|CA|GB|IE,tech,https://www.honeycomb.io/careers/open-roles,2026-12-31,13
+Huntress,greenhouse,huntress,US|AU|GB|IE,tech,https://www.huntress.com/company/careers,2027-01-01,41
 Intel,workday,intel/wd1/External,US,tech,https://jobs.intel.com/,2026-11-16,864
 Intuit,site,https://jobs.intuit.com,US,tech,https://jobs.intuit.com/job/mountain-view/manager-3-mid-market-intelligence/27595/101410847424,2026-12-28,592
+Jobber,ashby,jobber,CA|IN,tech,https://www.getjobber.com/careers/account-manager-future-opportunities-hybrid-canada-26625dc0/,2026-12-31,45
 KLA,workday,kla/wd1/UR,US,tech,https://www.kla.com/careers/emerging-talent,2026-12-28,153
+Kong,ashby,kong,US|AE|AU|CA|CH|CN|DE|ES|FR|GB|HU|ID|IN|IT|NL|SE|SG|TH,tech,https://careers.konghq.com/jobs,2027-01-01,139
 Lam Research,eightfold,careers.lamresearch.com/lamresearch.com,US|JP|MY|TW,tech,https://careers.lamresearch.com/,2026-12-28,1389
+LaunchDarkly,greenhouse,launchdarkly,US|GB|IE|IN|SG,tech,https://launchdarkly.com/careers/,2026-12-31,28
+Lightspeed,ashby,lightspeedhq,CA|AM|DE|FR|GE|NL|NZ|PH|US,tech,https://www.lightspeedhq.com/careers/job/account-executive-retail/38d97351-4a10-426a-a199-1a483ee57aa9/?office=London,2026-12-31,153
 LINE MAN Wongnai,breezy,wongnai-media-co-ltd,TH|CN|KR,tech,https://careers.lmwn.com/development/1104-staff-software-engineer-search,2026-12-28,66
+Linear,ashby,linear,US|DE|SG,tech,https://linear.app/careers,2026-12-31,31
+Magnet Forensics,lever,magnetforensics,CA|GB|JP|US,tech,https://www.magnetforensics.com/careers/,2027-01-01,24
 Mercado Libre,eightfold,mercadolibre.eightfold.ai/mercadolibre.com,MX|AR|BR|CL|CO,tech,https://careers-meli.mercadolibre.com/,2026-12-28,633
 Micron Technology,eightfold,micron.eightfold.ai/micron.com,US|SG,tech,https://careers.micron.com/,2026-12-28,3021
 Micron Technology,workday,micron/wd1/External,US,tech,https://careers.micron.com/,2026-11-09,2886
+Miro,greenhouse,realtimeboardglobal,US|BR|JP,tech,https://miro.com/careers/,2026-12-31,10
+Mixpanel,greenhouse,mixpanel,US|AU|GB|IN|JP|SG,tech,https://mixpanel.com/careers/,2026-12-31,42
+Monte Carlo,ashby,montecarlodata,US,tech,https://www.montecarlodata.com/careers/,2027-01-01,10
+Netlify,greenhouse,netlify,US,tech,https://www.netlify.com/careers/,2027-01-01,3
+Notion,ashby,notion,US|AU|DE|FR|GB|IE|IN|JP|KR|SG,tech,https://www.notion.com/careers,2026-12-31,174
 NVIDIA,workday,nvidia/wd5/NVIDIAExternalCareerSite,US|AE|AM|AU|BR|CA|CH|CN|CZ|DE|DK|ES|FI|FR|GB|HK|HU|IL|IN|IT|JP|KR|MX|NL|PL|RO|SE|SG|TH|TW|UA|VN,tech,https://jobs.nvidia.com/careers,2026-11-23,2000
+OpenAI,ashby,openai,US|AE|AU|BR|CA|CH|DE|ES|FR|GB|IE|IL|IN|IT|JP|KR|NL|PL|SE|SG,tech,https://openai.com/careers/search/,2026-12-31,875
 Oracle,oracle,eeho.fa.us2.oraclecloud.com/CX_45001,US|GB|IN,tech,https://careers.oracle.com/,2026-12-28,3260
 Palantir,lever,palantir,US|AU|DE|ES|FR|GB|JP|KR|LT|PL|SG,tech,https://www.palantir.com/careers,2026-12-28,315
-Palo Alto Networks,workday,paloaltonetworks/wd5/panwexternalcareers,US,tech,https://jobs.paloaltonetworks.com/,2026-12-21,1313
+Palo Alto Networks,workday,paloaltonetworks/wd5/panwexternalcareers,US,tech,https://chronosphere.io/careers/,2026-12-31,1259
 Paychex,site,https://careers.paychex.com,US,tech,https://careers.paychex.com/jobs/46380?lang=en-us,2026-12-15,458
+Pendo,greenhouse,pendo,US|AU|DE|GB|IL,tech,https://www.pendo.io/careers/,2027-01-01,19
+Pinecone,ashby,pinecone,US|IL,tech,https://www.pinecone.io/careers/,2026-12-31,10
+PlanetScale,greenhouse,planetscale,US|GB,tech,https://planetscale.com/careers,2026-12-31,6
+Postman,workday,postman/wd108/careers,US,tech,https://www.postman.com/company/careers/,2027-01-01,49
 PropertyGuru,workday,propertyguru/wd105/PropertyGuru,SG,tech,https://www.propertygurugroup.com/careers,2026-12-28,31
+Pulumi,greenhouse,pulumicorporation,US,tech,https://www.pulumi.com/careers/,2026-12-31,4
 Qualcomm,eightfold,qualcomm.eightfold.ai/qualcomm.com,US|IN|TW,tech,https://careers.qualcomm.com/,2026-12-28,2236
 Razer,workday,razer/wd3/Careers,SG|CN|DE|FR|GB|HK|JP|MY|NL|PH|TH|TW|US|VN,tech,https://razer.wd3.myworkdayjobs.com/Careers,2026-11-09,149
 Reddit,greenhouse,reddit,US|AU|CA|DE|GB|IE|NL|SG,tech,https://www.redditinc.com/careers,2026-12-28,171
+Render,ashby,render,US|CA|UG,tech,https://render.com/careers,2026-12-31,48
+Replit,ashby,replit,US|GB|JP,tech,https://replit.com/site/careers,2026-12-31,31
+Runway,ashby,runway-ml,US,tech,https://runwayml.com/careers,2026-12-31,22
 Samsung Electronics,workday,sec/wd3/Samsung_Careers,KR|BR|CA|CH|CL|CO|DE|EG|FR|GB|HU|ID|IL|IN|KH|MK|MM|MY|NL|PE|PH|PL|RO|SG|SI|TH|UA|US|VN,tech,https://www.samsung.com/us/careers,2026-12-21,606
+Scale AI,greenhouse,scaleai,US|AE|GB|KW|MX|QA|SA,tech,https://labs.scale.com/jobs,2026-12-31,152
+Sentry,ashby,sentry,US|AT|CA,tech,https://sentry.io/careers/960b966a-849f-421f-8c75-72924f28293e/,2026-12-31,32
 ServiceNow,smartrecruiters,ServiceNow,US|IT,tech,https://careers.servicenow.com/jobs/744000145693831/staff-technical-product-manager-aillm-expertise-plus-ai-evaluation-science/,2026-12-28,1
+Sigma Computing,greenhouse,sigmacomputing,US|AU|FR|GB,tech,https://www.sigmacomputing.com/careers,2027-01-01,80
 Snowflake,ashby,snowflake,US|AE|AR|AU|BE|BR|CA|CH|CL|CN|CO|DE|DK|ES|FI|FR|GB|JP|KR|MX|MY|NL|NZ|PH|PL|SE|SG|TH|ZA,tech,https://careers.snowflake.com/us/en/search-results,2026-12-28,393
+Snyk,ashby,Snyk,US|BR|CA|CH|DE|GB|JP|PT|RO|SG,tech,https://snyk.io/careers/all-jobs/,2026-12-31,32
+Softtek,eightfold,softtek.eightfold.ai/softtek.com,MX|CL|CO|IN,tech,https://www.softtek.com/jobs?hsLang=en-in,2026-12-31,184
+Sourcegraph,greenhouse,sourcegraph91,US,tech,https://sourcegraph.com/jobs,2026-12-31,8
 Stripe,site,https://stripe.com,US,tech,https://stripe.com/careers/listing/aeo-and-geo-marketing-manager/7844214,2026-12-28,661
+Supabase,ashby,supabase,US|GB|JP|SG,tech,https://supabase.com/careers,2026-12-31,76
+Tailscale,greenhouse,tailscale,US|CA|GB|SG,tech,https://tailscale.com/job-scam-awareness,2026-12-31,103
+Temporal,ashby,temporal,US|AU|DE|ES|FR|GB|IN|SG,tech,https://temporal.io/careers/d8ce9e41-bd0f-498f-b81b-20d6dcc2d9e1,2026-12-31,97
 Texas Instruments,oracle,edbz.fa.us2.oraclecloud.com/CX,US|CN|IN,tech,https://careers.ti.com/,2026-12-28,760
+Vanta,ashby,vanta,US|AU|CA|GB|IE|JP,tech,https://www.vanta.com/company/careers,2026-12-31,37
+Vercel,greenhouse,vercel,US|AU|DE|JP,tech,https://vercel.com/careers,2026-12-31,80
+Verkada,greenhouse,verkada,US|AT|AU|BR|CA|CO|DK|FI|FR|IE|IT|JP|KR|MX|NZ|PL|SE|TW,tech,https://www.verkada.com/fr-ca/careers/sales-development-programs/,2026-12-31,366
+Visier,ashby,visier,CA|TR,tech,https://www.visier.com/company/careers/,2026-12-31,1
+Webflow,ashby,webflow,US|AR|CA,tech,https://webflow.com/company/careers/roles,2026-12-31,17
 Western Digital,smartrecruiters,WesternDigital,US|CN|DE|GB|IN|JP|MY|PH|SG|TH|TW,tech,https://jobs.westerndigital.com/,2026-12-28,354
+Wizeline,greenhouse,wizeline,MX|CO|ES|RO,tech,https://www.wizeline.com/careers/,2026-12-31,33
 Workday,workday,workday/wd5/Workday,US|AU|CA|CH|CR|CZ|DE|DK|ES|FR|GB|HK|IE|IL|IN|IT|JP|MY|NL|NZ|PL|SE|SG|VN,tech,https://www.workday.com/en-us/company/careers/overview.html,2026-11-23,332
+WorkOS,ashby,workos,US,tech,https://workos.com/careers,2027-01-01,29
+Zapier,ashby,zapier,US|IN,tech,https://zapier.com/jobs,2026-12-31,1
 AIS,workday,ais/wd102/Careers,TH,telecom,https://www.ais.th/business/news-and-activity/webinar/cyber-secure/personal-data-privacy-act--pdpa-from-obstacle-to-opportunit,2026-12-28,170
 AT&T,workday,att/wd1/ATTcollege,US,telecom,https://www.att.jobs/,2026-11-09,8
 AT&T,workday,att/wd1/ATTGeneral,US|CA|IN|JP|SK,telecom,https://www.att.jobs/,2026-11-09,1111
@@ -404,6 +553,7 @@ JetBlue,site,https://careers.jetblue.com,US,transportation,https://careers.jetbl
 Southwest Airlines,workday,swa/wd1/external,US,transportation,https://careers.southwestair.com/us/en/search-results,2026-11-09,27
 United Airlines,site,https://careers.united.com,US|IN,transportation,https://careers.united.com/us/en/job/GGN00002620/Analyst-Data-Scientist-Machine-Learning,2026-12-28,92
 American Electric Power,workday,aep/wd1/AEPCareerSite,US,utilities,https://www.aep.com/careers,2026-11-09,221
+Capital Power,workday,capitalpower/wd10/External,CA,utilities,https://www.capitalpower.com/careers/,2027-01-01,32
 Consolidated Edison,oracle,ejcu.fa.us6.oraclecloud.com/CX_1033,US,utilities,https://www.coned.com/en/about-us/careers,2026-12-28,52
 Dominion Energy,site,https://careers.dominionenergy.com,US,utilities,https://careers.dominionenergy.com/job/GLEN-ALLEN-Nuclear-Licensing-Engineer%2C-Senior-Engineer-or-Staff-Engineer-Advanced-Reactors-VA-23060/1438806300/,2026-12-28,72
 DTE Energy,site,https://careers.dteenergy.com,US,utilities,https://careers.dteenergy.com/job/Detroit-Portfolio-Manager-MI-48201/1394014800/,2026-12-28,97
