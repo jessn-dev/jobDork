@@ -669,6 +669,26 @@ jobdork is open and after each scheduled scan, each told once for its date.
 
 ---
 
+## daily_report
+
+| Key | Type | Default |
+|---|---|---|
+| `daily_report.enabled` | bool | `false` |
+| `daily_report.hours` | int | `24` |
+| `daily_report.email` | string | `""` |
+
+Automated daily job report (`jobdork/output/daily_report.py`), off until
+enabled. When `enabled` is `true`, each scheduled scan writes
+`out/daily-report-YYYY-MM-DD.md` and `out/daily-report-YYYY-MM-DD.html`
+covering active job posts published within the last `hours` hours (1 to 168),
+deduplicated with direct employer career pages prioritized over third-party
+job boards and unverified details explicitly flagged, and sends a notification.
+If `email` is set and Resend credentials (`RESEND_API_KEY`, `RESEND_FROM`) are
+configured, the report is emailed too. **Settings → General → Daily job
+report** and `jobdork report --enable` / `--disable` update these settings.
+
+---
+
 ## update_check
 
 | Key | Type | Default |

@@ -4243,6 +4243,42 @@ def notify_test(cfg) -> dict:
             "why": "" if shown else "the system did not take it; see Warnings and errors"}
 
 
+def daily_report_get(cfg) -> dict:
+    """Daily report settings and the newest saved report, if any."""
+    from ..core import schedule
+    from ..output import daily_report as report_mod
+
+    return {
+        "enabled": cfg.daily_report.enabled,
+        "hours": cfg.daily_report.hours,
+        "email": cfg.daily_report.email,
+        "schedule": schedule.status(cfg.path),
+        "latest": report_mod.latest(cfg),
+    }
+
+
+def daily_report_run(cfg, hours: int = 0, notify_user: bool = False) -> dict:
+    """Build and save today's daily job report on demand."""
+    from ..core import notify
+    from ..db.store import Store
+    from ..output import daily_report as report_mod
+
+    if hours and not 1 <= int(hours) <= 168:
+        raise ApiError("hours must be between 1 and 168")
+    if not Path(cfg.db_path).is_file():
+        raise ApiError("no database yet; run a scan first", 409)
+    with Store(cfg.db_path) as store:
+        built = report_mod.build(store, cfg, hours=int(hours) if hours else None)
+    md_path, html_path = report_mod.write(built, cfg)
+    if notify_user:
+        notify.daily_report_ready(cfg, built.total, len(built.direct), built.hours)
+    return {
+        **built.to_dict(),
+        "path": str(md_path),
+        "html_path": str(html_path),
+    }
+
+
 def _finish_removing() -> str:
     """What is left to do once jobdork's traces are gone: the program itself."""
     if sys.platform == "darwin":

@@ -259,6 +259,16 @@ db: data/jobdork.db
 # Settings page (Updates), or JOBDORK_UPDATE_CHECK=off.
 update_check: true
 
+# Automated daily job report (off by default). When enabled, each scheduled
+# scan writes out/daily-report-YYYY-MM-DD.md and .html covering active job
+# posts from the last `hours` hours (prioritizing employer career pages and
+# flagging unverified details) and sends a notification. Toggle in Settings
+# or with `jobdork report --enable` / `--disable`.
+daily_report:
+  enabled: false
+  hours: 24
+  email: ""
+
 # Your computer's notifications, with a bell, when a scan finds new job posts
 # or fails, when a newer jobdork is out, and on the day a follow-up on My
 # applications is due (reminders). The Settings page switches them.

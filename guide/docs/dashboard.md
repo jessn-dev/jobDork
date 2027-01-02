@@ -43,6 +43,7 @@ posts** and **Start over**) are in
 | Button | What it does |
 |---|---|
 | **Run a scan** | Reads every source for new job posts and checks them against your rules. Posts you have seen before are updated, not repeated. Once a day is plenty: boards are read slowly on purpose, and scanning more often gets you blocked for a while |
+| **More actions → Daily job report** | Opens the latest daily report of active job posts from the last 24 hours (employer career pages first, duplicates excluded, unverified details flagged), or generates one now. **Refresh report** rebuilds it from the current database |
 | **More actions → Fetch missing adverts** | Some sources send only a short summary. This fetches the full advert from the posting page, so the rules and the scores can read it. A post you already acted on (applied, say) keeps its status even when the fuller advert misses a rule |
 | **More actions → Re-apply filters** | Checks every stored post against your current [Search](search.md) settings again. Changing a setting does this by itself; this is for when you want to be sure |
 | **More actions → Check still open** | Asks each posting whether the job is still up, and closes the ones that are gone (see [listing tags](statuses.md#is-it-still-open)). A job found on several sites is checked at each, so it counts more postings than Job posts shows jobs; one checked in the last 12 hours is left as it is, and the run's first line says how many of each |

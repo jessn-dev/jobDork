@@ -54,6 +54,29 @@ container: use the host's, as the
 [Docker guide](https://github.com/jessn-dev/jobDork/blob/main/docs/run/docker.md#scans-that-run-by-themselves)
 shows.
 
+## Daily job report
+
+Off by default. Turn it on (**Turn on daily report** / **Turn off daily
+report**) to generate a Markdown and HTML report (`out/daily-report-YYYY-MM-DD.md`
+and `.html`) after every scheduled scan and receive a notification when it is
+ready.
+
+- Includes only active job posts published within the chosen window (default
+  *Last 24 hours*, or *Last 48 hours* / *Last 7 days*) matching your target
+  titles, location or remote preference, and minimum salary.
+- Excludes duplicate listings and lists direct employer career pages before
+  third-party job boards.
+- Shows company name, job title, salary range when available, posting date,
+  direct application link, key qualifications, and flags any information that
+  could not be verified (unstated pay, unstated work arrangement, missing
+  posting date, short advert, agency post, or aggregator posts missing from the
+  employer's own board).
+- **Generate report now** builds and opens today's report on demand.
+- **View latest report** opens the most recent saved report, with **Refresh
+  report** and **Download**.
+- **Schedule weekdays at 8:00 AM** sets the recurring scan schedule to every
+  weekday at 08:00 in one click.
+
 ## Notifications
 
 Your computer's own notifications, with a bell, when a scan finds new job

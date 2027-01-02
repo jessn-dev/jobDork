@@ -468,6 +468,19 @@ class Notifications:
     reminders: bool = True
 
 
+@dataclass
+class DailyReport:
+    """Automated daily job report (output/daily_report.py): off until enabled.
+
+    When enabled, each scheduled scan writes a report of active job posts from
+    the last `hours` hours (default 24), prioritizing direct employer career
+    pages and flagging unverified details, and sends a notification.
+    """
+    enabled: bool = False
+    hours: int = 24
+    email: str = ""
+
+
 # At most this many AI readers; setup offers the first SETUP_MAX_READERS of
 # them, and the AI page the rest.
 MAX_READERS = 6
@@ -573,6 +586,7 @@ class Config:
     # plain file): read for this run, until you say where its keys go.
     legacy_keys_file: str = ""
     notifications: Notifications = field(default_factory=Notifications)
+    daily_report: DailyReport = field(default_factory=DailyReport)
     # The scan schedule as it was when it was turned off ({every, at, day}),
     # so Settings can turn it back on; the system's scheduler holds the one
     # that is on (core/schedule.py).
@@ -989,6 +1003,31 @@ def _build(raw: dict[str, Any]) -> Config:
     cfg.notifications = Notifications(enabled=note.get("enabled", True),
                                       sound=note.get("sound", True),
                                       reminders=note.get("reminders", True))
+    rep = raw.get("daily_report")
+    if rep is None:
+        rep = {}
+    elif isinstance(rep, bool):
+        rep = {"enabled": rep}
+    if not isinstance(rep, dict):
+        raise ConfigError("daily_report must be true, false, or a mapping "
+                          "{enabled, hours, email}")
+    rep_enabled = rep.get("enabled", False)
+    if not isinstance(rep_enabled, bool):
+        raise ConfigError("daily_report.enabled must be true or false")
+    rep_hours = rep.get("hours", 24)
+    if isinstance(rep_hours, bool):
+        raise ConfigError("daily_report.hours must be a whole number from 1 to 168")
+    try:
+        rep_hours_int = int(rep_hours)
+    except (TypeError, ValueError):
+        raise ConfigError("daily_report.hours must be a whole number from 1 to 168") from None
+    if not 1 <= rep_hours_int <= 168:
+        raise ConfigError("daily_report.hours must be between 1 and 168")
+    cfg.daily_report = DailyReport(
+        enabled=rep_enabled,
+        hours=rep_hours_int,
+        email=str(rep.get("email") or "").strip(),
+    )
     cfg.credentials = _str_list(raw.get("credentials"), "credentials")
     setup = raw.get("setup") or {}
     if not isinstance(setup, dict):

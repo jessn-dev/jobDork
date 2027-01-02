@@ -145,6 +145,19 @@ def scan_failed(cfg, why: str, origin: str = "", run=subprocess.run) -> bool:
     return notify(cfg, "Scan failed", f"{where} stopped: {why}", run=run, kind="activity")
 
 
+def daily_report_ready(cfg, total: int, direct: int, hours: int = 24,
+                       run=subprocess.run) -> bool:
+    """When the automated daily job report finishes."""
+    if total > 0:
+        what = "job post" if total == 1 else "job posts"
+        body = (f"{total} active {what} in the last {hours} hours "
+                f"({direct} direct from employer pages). Open jobdork to read it.")
+    else:
+        body = (f"No new active job posts matched in the last {hours} hours. "
+                "Open jobdork to view the report.")
+    return notify(cfg, "Daily job report ready", body, run=run, kind="report")
+
+
 def send(title: str, body: str, sound: bool = True, run=subprocess.run) -> bool:
     title, body = _clean(title, 80), _clean(body, 240)
     if sys.platform == "darwin":

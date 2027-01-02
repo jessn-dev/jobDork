@@ -1186,6 +1186,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <details class="menu">
           <summary>More actions<svg class="car" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="items">
+            <button data-icon="file-text" class="act" id="btn-daily-report" title="Active job posts from the last 24 hours, employer career pages first">Daily job report</button>
             <button data-icon="download" class="act" id="btn-enrich" title="For posts whose source sent only a summary">Fetch missing adverts</button>
             <button data-icon="filter" class="act" id="btn-rescreen" title="Checks every stored post against your Search settings again">Re-apply filters</button>
             <button data-icon="circle-check" class="act" id="btn-check" title="Ask each posting whether the job is still up; close the ones that are gone">Check still open</button>
@@ -1372,6 +1373,28 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
         <button data-icon="save" class="act primary" id="sched-save">Save</button>
       </div>
       <div class="row said" id="sched-state" role="status"></div>
+    </div>
+
+    <h3 class="psec">Daily job report</h3>
+    <p class="hint" style="margin-top:0">After each scheduled scan, jobdork writes a report of active
+      job posts published in the last 24 hours matching your titles, location, and pay. Employer
+      career pages come first, duplicates are excluded, and unverified details are flagged.</p>
+    <div class="cleanup" id="daily-report-box">
+      <div class="row">
+        <span id="rep-state" class="said-line"></span>
+        <button class="act" id="rep-toggle" type="button"></button>
+        <select id="rep-hours" aria-label="Report window">
+          <option value="24">Last 24 hours</option>
+          <option value="48">Last 48 hours</option>
+          <option value="168">Last 7 days</option>
+        </select>
+      </div>
+      <div class="row">
+        <button data-icon="play" class="act" id="rep-run" type="button">Generate report now</button>
+        <button data-icon="eye" class="act" id="rep-view" type="button" hidden>View latest report</button>
+        <button data-icon="check" class="act primary" id="rep-sched-8am" type="button" hidden>Schedule weekdays at 8:00 AM</button>
+      </div>
+      <p class="hint" id="rep-said" style="margin:.3rem 0 0"></p>
     </div>
 
     <h3 class="psec">Notifications</h3>
@@ -1978,6 +2001,15 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
     <button data-icon="download" class="act" id="letter-dl">Download</button>
     <button data-icon="trash-2" class="act" id="letter-del">Delete</button>
     <button data-icon="x" class="act primary" id="letter-close">Close</button>
+  </div>
+</dialog>
+<dialog id="reportdlg" aria-labelledby="report-title">
+  <div class="dlg-head"><strong id="report-title">Daily job report</strong><span class="hint" id="report-sub"></span></div>
+  <div class="dlg-body"><div class="advert md-doc" id="report-body"></div></div>
+  <div class="dlg-foot">
+    <button data-icon="refresh-cw" class="act" id="report-run" type="button">Refresh report</button>
+    <button data-icon="download" class="act" id="report-dl" type="button">Download</button>
+    <button data-icon="x" class="act primary" id="report-close" type="button">Close</button>
   </div>
 </dialog>
 
@@ -7330,6 +7362,7 @@ async function drawNotes() {
     : '<div class="notes-none">You have no notifications from jobdork</div>';
   box.querySelectorAll('li[data-kind]').forEach(li => {
     const go = () => {
+      if (li.dataset.kind === 'report') { openDailyReport(false); return; }
       const view = NOTE_VIEW[li.dataset.kind];
       if (view) document.querySelector(`nav .item[data-view="${view}"]`).click();
     };
@@ -8206,6 +8239,7 @@ async function saveSchedule(plan) {
     if (!r.ok) { toast(`Not saved: ${await r.text()}`, 'err'); return null; }
     const d = await r.json();
     paintSchedule(d);
+    if (typeof drawDailyReport === 'function') drawDailyReport();
     toast(d.on ? `Scans run by themselves ${d.describe}`
       : d.saved ? `Scans no longer run by themselves. Kept in Settings: ${d.saved.describe}.`
       : 'Scans no longer run by themselves');
@@ -8280,8 +8314,95 @@ const showPrefs = pageParts('prefs-tabs');
 
 async function drawPrefs() {
   cfg = await (await api('/api/config')).json();
-  drawSchedule(); drawFolders(); drawNotify(); drawUpdates(); drawKeys(); drawRemove();
+  drawSchedule(); drawDailyReport(); drawFolders(); drawNotify(); drawUpdates(); drawKeys(); drawRemove();
 }
+
+let reportOpen = null;
+async function drawDailyReport() {
+  const rep = (cfg && cfg.daily_report) || {enabled: false, hours: 24, email: ''};
+  $('rep-state').textContent = rep.enabled
+    ? `On: generated after every scheduled scan (last ${rep.hours} hours).`
+    : 'Off: daily reports run only when you ask for one.';
+  $('rep-toggle').textContent = rep.enabled ? 'Turn off daily report' : 'Turn on daily report';
+  $('rep-toggle').dataset.icon = rep.enabled ? 'power' : 'check';
+  decorate($('daily-report-box'));
+  const hoursEl = $('rep-hours');
+  if ([...hoursEl.options].some(o => +o.value === +rep.hours)) hoursEl.value = String(rep.hours);
+  try {
+    const r = await api('/api/daily-report');
+    if (!r.ok) return;
+    const d = await r.json();
+    const hasLatest = Boolean(d.latest && d.latest.markdown);
+    $('rep-view').hidden = !hasLatest;
+    const st = d.schedule || {};
+    const isWeekdays8 = st.on && st.every === 'weekdays' && st.at === '08:00';
+    $('rep-sched-8am').hidden = !st.supported || isWeekdays8;
+    const parts = [];
+    if (hasLatest) parts.push(`Latest report saved: ${d.latest.date} (${d.latest.path}).`);
+    if (rep.enabled && st.supported && !st.on) {
+      parts.push('No recurring scan is scheduled yet. Turn on Schedule a run above or click Schedule weekdays at 8:00 AM.');
+    } else if (st.on) {
+      parts.push(`Recurring schedule is active: ${st.describe}.`);
+    }
+    $('rep-said').textContent = parts.join(' ');
+  } catch (e) { /* server offline */ }
+}
+
+$('rep-toggle').onclick = async () => {
+  const on = !((cfg && cfg.daily_report) || {}).enabled;
+  if (await saveSetting({daily_report: {enabled: on}},
+      on ? 'Daily job report is on.' : 'Daily job report is off.')) drawDailyReport();
+};
+
+$('rep-hours').onchange = async () => {
+  const hours = +$('rep-hours').value || 24;
+  if (await saveSetting({daily_report: {hours}},
+      `Daily job report window set to last ${hours} hours.`)) drawDailyReport();
+};
+
+$('rep-sched-8am').onclick = async () => {
+  const saved = await saveSchedule({every: 'weekdays', at: '08:00'});
+  if (saved && saved.on) drawDailyReport();
+};
+
+async function openDailyReport(generateNow) {
+  let d = null;
+  if (!generateNow) {
+    const r = await api('/api/daily-report');
+    if (r.ok) {
+      const got = await r.json();
+      if (got.latest && got.latest.markdown) {
+        d = {date: got.latest.date, path: got.latest.path, markdown: got.latest.markdown};
+      }
+    }
+  }
+  if (!d) {
+    const r = await api('/api/daily-report/run', {method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify({})});
+    if (!r.ok) { toast(cap(await r.text()), 'err'); return; }
+    d = await r.json();
+    drawDailyReport();
+  }
+  reportOpen = {
+    text: d.markdown || '',
+    name: `daily-report-${d.date || 'today'}.md`,
+  };
+  $('report-title').textContent = `Daily job report (${d.date || 'today'})`;
+  $('report-sub').textContent = d.path || '';
+  $('report-body').innerHTML = mdLite(reportOpen.text);
+  decorate($('reportdlg'));
+  if (!$('reportdlg').open) $('reportdlg').showModal();
+}
+
+$('rep-run').onclick = () => openDailyReport(true);
+$('rep-view').onclick = () => openDailyReport(false);
+$('btn-daily-report').onclick = () => openDailyReport(false);
+$('report-run').onclick = () => openDailyReport(true);
+$('report-close').onclick = () => $('reportdlg').close();
+$('report-dl').onclick = () => {
+  if (!reportOpen) return;
+  saveFile(new Blob([reportOpen.text], {type: 'text/markdown'}), reportOpen.name);
+};
 
 function drawNotify() {
   const n = cfg.notifications || noteCfg;
