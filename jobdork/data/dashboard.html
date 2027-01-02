@@ -1181,6 +1181,7 @@ main > #view-setup.welcome{max-width:46rem;margin-top:3.5rem}
       <div class="cleanup" id="apps-due" role="status" hidden></div>
       <div class="bar" id="dash-buttons">
         <button data-icon="play" class="act main" id="run" title="Once a day is plenty: boards are read slowly on purpose, and more scans earn a rate limit">Run a scan</button>
+        <button data-icon="circle-x" class="act danger" id="stop-scan" title="Stops reading more boards; the job posts found so far are kept" hidden>Stop scan</button>
         <button data-icon="cpu" class="act spend" id="btn-judge" title="The model on the AI page reads the best job posts against your resume">AI: judge top job posts</button>
         <details class="menu">
           <summary>More actions<svg class="car" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -4025,6 +4026,11 @@ async function refreshState() {
   $('run').textContent = busy && s.job === 'scan' ? 'Scanning…' : 'Run a scan';
   $('btn-fresh').textContent = busy && s.job === 'fresh scan' ? 'Fresh scan running…' : 'Run fresh scan';
   $('scanstate').textContent = busy ? `${s.job} running` : '';
+  // Beside Run a scan, where the eye is once one is started; the same as
+  // Stop in Running and waiting, which Activity & Logs shows too.
+  $('stop-scan').hidden = !(busy && /scan$/.test(s.job));
+  $('stop-scan').disabled = !!s.stopping;
+  $('stop-scan').textContent = s.stopping ? 'Stopping…' : 'Stop scan';
   drawFirstScan(s);
   drawQueue(s);
 }
@@ -4067,19 +4073,24 @@ function drawQueue(s) {
   $('q-sub').textContent = waiting.length ? `${waiting.length} waiting` : '';
   const now = s.busy ? `<div class="q-row q-now"><span><b>${esc(cap(s.job))}</b> running</span>${
       /scan$/.test(s.job) ? `<button data-icon="circle-x" class="act danger" id="q-stop" type="button"
-        title="Stops reading more boards; the job posts found so far are kept">Stop</button>` : ''}</div>`
+        title="Stops reading more boards; the job posts found so far are kept"${
+        s.stopping ? ' disabled' : ''}>${s.stopping ? 'Stopping…' : 'Stop'}</button>` : ''}</div>`
     : '<p class="hint">Nothing running.</p>';
   $('q-box').innerHTML = now + (waiting.length ? `<ol class="q-list">${waiting.map(w =>
       `<li class="q-row"><span><b>${esc(cap(w.name))}</b>${w.why ? ` · ${esc(w.why)}` : ''}
         <span class="hint">queued ${ago(w.at)}</span></span>
         <button class="linkbtn" data-q-cancel="${w.id}" type="button">Cancel</button></li>`).join('')}</ol>`
     : '');
-  if ($('q-stop')) $('q-stop').onclick = async () => {
-    $('q-stop').disabled = true; $('q-stop').textContent = 'Stopping…';
-    const r = await api('/api/stop', {method: 'POST'});
-    if (!r.ok) toast(cap(await r.text()), 'err');
-  };
+  if ($('q-stop')) $('q-stop').onclick = stopScan;
 }
+async function stopScan(ev) {
+  const b = ev.currentTarget;
+  b.disabled = true; b.textContent = 'Stopping…';
+  const r = await api('/api/stop', {method: 'POST'});
+  if (!r.ok) toast(cap(await r.text()), 'err');
+  refreshState();
+}
+$('stop-scan').onclick = stopScan;
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-q-cancel]');
   if (!b) return;
