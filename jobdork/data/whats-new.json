@@ -1,9 +1,9 @@
 {
- "version": "0.17.3",
+ "version": "0.17.4",
  "items": [
-  "**Job posts show more of the job**: the filters used now and then are behind **Filters**, cards are shorter, and an open post starts with its advert. Its status is a list beside **Apply**, and the AI tools are in three groups.",
-  "**The Dashboard has three parts**: **Overview**, **Activity & Logs** and **AI & Metrics**. **Run fresh scan**, **Delete all scanned posts** and **Start over** moved to **Settings**, under **Data & Reset**.",
-  "**Simpler setup pages**: Resume and Settings are split into parts, Search shows short lists as chips, and Sources and AI open with what needs you.",
-  "**Search**: a second **Add** right after the first works again."
+  "**More job posts in North America**: four new job boards (4 Day Week, Remote First Jobs, RemoteJobs.org and DevITjobs) and 150 more built-in employer boards, 563 in all. None needs a key.",
+  "**AI answers that fail are asked for again**: once more, before the next model is tried. The AI page and the Dashboard say when a local model you chose did badly in our tests, and what to use instead.",
+  "**Search saves by itself**: location, work arrangement and pay no longer need **Save changes**, and each save can be undone.",
+  "**Stop scan** is beside **Run a scan** while a scan runs."
  ]
 }
