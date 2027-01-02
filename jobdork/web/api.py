@@ -2037,7 +2037,7 @@ OUTPUT_KINDS = {"judge": "verdicts", "page_read": "page reads",
                 "cover_letter": "cover letters", "resume_review": "resume reviews",
                 "tailored_resume": "tailored resumes",
                 "draft": "Claude drafts", "resume_edits": "tailored resume edits",
-                "highlight": "skills to highlight", "feedback": "recruiter feedback",
+                "highlight": "skills to highlight", "feedback": "hiring manager's views",
                 "revise": "revisions", "keywords": "keyword ideas"}
 
 

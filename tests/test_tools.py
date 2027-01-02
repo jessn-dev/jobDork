@@ -171,6 +171,62 @@ def test_feedback_on_a_letter_quotes_the_letter_and_the_ad():
     assert result.dropped == 2
 
 
+def _view(**over):
+    line = "Ran the Kubernetes platform for 40 services at Acme."
+    return {"needs": [
+                {"need": "Kubernetes", "ad_quote": "run Kubernetes for our product teams",
+                 "weight": "must", "shown": "clear", "quote": line, "note": "Ran it at scale."}],
+            "stands_out": [], "red_flags": [], "good_vs_hire": [], "lead_with": [],
+            "interview": "yes", "summary": "A solid case. Show incident work.", **over}
+
+
+def test_the_hiring_managers_view_is_held_to_the_advert_and_the_resume():
+    line = "Ran the Kubernetes platform for 40 services at Acme."
+    with _Script(_view(
+            needs=[*_view()["needs"],
+                   {"need": "Incident response", "ad_quote": "Experience with incident response",
+                    "weight": "must", "shown": "clear", "quote": "Led incident response at Acme.",
+                    "note": "Led many incidents."},
+                   {"need": "A PhD", "ad_quote": "PhD required", "weight": "must",
+                    "shown": "missing", "quote": "", "note": ""}],
+            stands_out=[{"point": "Scale", "quote": line},
+                        {"point": "Loves Rust", "quote": "I love Rust"}],
+            red_flags=[{"flag": "No result given", "quote": "Built CI pipelines in GitHub Actions.",
+                        "fix": "Say what the pipelines changed."}],
+            good_vs_hire=[{"area": "On-call", "good": "Has been on call.",
+                           "hire": "Made the rotation quieter."}],
+            lead_with=[{"quote": line, "why": "It is the job."}]), *GUARD_OK):
+        result = tools.feedback(SETTINGS, _row(), RESUME)
+    d = result.data
+    # What the advert never asked for is dropped; a claim no line shows is missing.
+    assert [(n["need"], n["shown"]) for n in d["needs"]] == [
+        ("Kubernetes", "clear"), ("Incident response", "missing")]
+    assert "many incidents" not in json.dumps(d), "praise for what is not there is not kept"
+    assert [s["point"] for s in d["stands_out"]] == ["Scale"]
+    assert result.dropped == 2
+    # A missing requirement holds a "yes" at "maybe", and the page is told why.
+    assert d["interview"] == "maybe" and d["held_back"] == ["Incident response"]
+    assert d["red_flags"][0]["fix"] and d["good_vs_hire"][0]["hire"] and d["lead_with"]
+    assert "quieter" not in result.text, "the job's side is no claim about the person"
+
+
+def test_the_hiring_manager_may_not_weigh_who_the_person_is():
+    line = "Platform engineer. Seven years of Python and Go."
+    with _Script(_view(red_flags=[
+            {"flag": "May be too old for the team", "quote": line, "fix": "Leave out dates."},
+            {"flag": "Not a culture fit", "quote": line, "fix": "Say more."},
+            {"flag": "No dates on any job", "quote": line, "fix": "Add the years."},
+            {"flag": "Managing storage is only named", "quote": line, "fix": "Say what you ran."}]),
+            *GUARD_OK):
+        d = tools.feedback(SETTINGS, _row(), RESUME).data
+    assert [f["flag"] for f in d["red_flags"]] == [
+        "No dates on any job", "Managing storage is only named"]
+    assert d["interview"] == "yes" and d["held_back"] == []
+    # The same words are fair where they are the work itself.
+    assert not tools._unfair("Nurse on a maternity ward", "Maternity work has no result")
+    assert not tools._unfair("", "No word on race conditions or storage management")
+
+
 def test_revisions_mark_a_figure_the_text_did_not_have():
     with _Script({"versions": ["Ran Kubernetes for 40 services.",
                                "Ran Kubernetes for 400 services."]}, *GUARD_OK):
