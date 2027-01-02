@@ -222,6 +222,15 @@ def cmd_scan(args) -> int:
         for path in render.write_all(store.list_roles(), cfg, report):
             print(f"wrote {path}")
 
+        if args.scheduled and cfg.daily_report.enabled:
+            # The scan is already saved: a report that fails must not fail it,
+            # or keep the digest below from being sent.
+            try:
+                _run_daily_report(cfg, store, notify_user=True)
+            except Exception as exc:
+                print(f"daily report failed, job posts are still stored: {exc}",
+                      file=sys.stderr)
+
         if args.email:
             # Deliberately after the files are written: a mail that fails
             # must not cost you the scan that produced it.
@@ -240,6 +249,86 @@ def cmd_scan(args) -> int:
                 except digest_mod.DigestError as exc:
                     print(f"digest failed, job posts are still stored: {exc}",
                           file=sys.stderr)
+    return 0
+
+
+def _run_daily_report(cfg, store, hours: int | None = None,
+                      notify_user: bool = False, email: str = ""):
+    """Build, save, and optionally notify/email the daily job report."""
+    from .core import notify
+    from .output import daily_report as report_mod
+    from .output import digest as digest_mod
+
+    built = report_mod.build(store, cfg, hours=hours)
+    md_path, html_path = report_mod.write(built, cfg)
+    print(f"wrote {md_path}")
+    print(f"wrote {html_path}")
+    if notify_user:
+        notify.daily_report_ready(cfg, built.total, len(built.direct), built.hours)
+    recipient = (email or cfg.daily_report.email or "").strip()
+    if recipient and not built.empty and digest_mod.resend_api_key() and digest_mod.resend_from_address():
+        try:
+            message_id = report_mod.send_email(built, recipient)
+            print(f"emailed daily report ({built.total} job posts) to {recipient} "
+                  f"(id {message_id})")
+        except digest_mod.DigestError as exc:
+            print(f"daily report email failed, files are still saved: {exc}",
+                  file=sys.stderr)
+    return built, md_path, html_path
+
+
+def cmd_report(args) -> int:
+    """Generate the daily job report, or turn automatic daily reports on/off."""
+    from .core import schedule, setup
+
+    cfg = _load(args)
+    if args.enable and args.disable:
+        print("Choose either --enable or --disable, not both.", file=sys.stderr)
+        return 2
+    if args.hours and not 1 <= args.hours <= 168:
+        print("--hours must be from 1 to 168.", file=sys.stderr)
+        return 2
+
+    changes: dict = {}
+    if args.enable:
+        changes["enabled"] = True
+    elif args.disable:
+        changes["enabled"] = False
+    if args.hours:
+        changes["hours"] = args.hours
+    if args.email:
+        changes["email"] = args.email
+
+    if changes and (args.enable or args.disable):
+        setup.write(cfg.path, {"daily_report": changes})
+        cfg = _load(args)
+        state = "enabled" if cfg.daily_report.enabled else "disabled"
+        print(f"Daily job report {state} (window: last {cfg.daily_report.hours} hours).")
+
+    if args.weekdays_8am:
+        plan = schedule.Plan(every="weekdays", at="08:00")
+        schedule.install(plan, cfg.path)
+        print(f"Scheduled recurring scan: {plan.describe()}.")
+
+    if args.disable and not (args.print_md or args.notify):
+        return 0
+
+    with Store(cfg.db_path) as store:
+        built, md_path, _ = _run_daily_report(
+            cfg, store,
+            hours=args.hours or None,
+            notify_user=args.notify,
+            email=args.email,
+        )
+    if args.print_md:
+        print()
+        print(built.markdown)
+    else:
+        print(f"Daily report ({built.date}): {built.total} active job posts "
+              f"({len(built.direct)} direct from employers, "
+              f"{len(built.boards)} from job boards, "
+              f"{built.duplicates_excluded} duplicates excluded).")
+        print(f"Saved to {md_path}")
     return 0
 
 
@@ -1514,6 +1603,24 @@ def build_parser() -> argparse.ArgumentParser:
                    help="print the message instead of sending it")
     p.add_argument("--limit", type=int, default=0)
     p.set_defaults(func=cmd_digest)
+
+    p = subs.add_parser("report", parents=[over],
+                        help="generate a daily job report, or enable/disable automatic reports")
+    p.add_argument("--hours", type=int, default=0,
+                   help="include active job posts from the last N hours (1 to 168)")
+    p.add_argument("--enable", action="store_true",
+                   help="turn on automatic daily reports after each scheduled scan")
+    p.add_argument("--disable", action="store_true",
+                   help="turn off automatic daily reports")
+    p.add_argument("--weekdays-8am", action="store_true",
+                   help="also schedule the recurring scan for every weekday at 8:00 AM")
+    p.add_argument("--notify", action="store_true",
+                   help="send a notification when this report finishes")
+    p.add_argument("--email", default="",
+                   help="also email the report if Resend credentials are set")
+    p.add_argument("--print", dest="print_md", action="store_true",
+                   help="print the full Markdown report to stdout")
+    p.set_defaults(func=cmd_report)
 
     p = subs.add_parser("list", parents=[over], help="print stored job posts")
     p.add_argument("--new", action="store_true", help="only what was first seen today")

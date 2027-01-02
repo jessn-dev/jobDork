@@ -403,6 +403,9 @@ def _config_payload(cfg) -> dict:
                           "reminders": cfg.notifications.reminders,
                           # Whether this system can show one (not Docker).
                           "native": notify_mod.native()},
+        "daily_report": {"enabled": cfg.daily_report.enabled,
+                         "hours": cfg.daily_report.hours,
+                         "email": cfg.daily_report.email},
         # The environment wins over the setting; the page says so.
         "update_check_env_off": updates_mod.off(),
         "path": cfg.path,
@@ -613,6 +616,8 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
                 return self._wrap(api_mod.dropped_list, cfg_holder["cfg"])
             if path == "/api/config":
                 return self._json(200, _config_payload(cfg_holder["cfg"]))
+            if path == "/api/daily-report":
+                return self._wrap(api_mod.daily_report_get, cfg_holder["cfg"])
             if path.startswith("/api/places/"):
                 return self._places(path.rsplit("/", 1)[1])
             if path == "/api/state":
@@ -917,6 +922,13 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
                 return self._json(202, {"started": True, "job": "update"})
             if path == "/api/notify/test":
                 return self._wrap(api_mod.notify_test, cfg_holder["cfg"])
+            if path == "/api/daily-report/run":
+                form = self._body() or {}
+                raw_hours = form.get("hours") if isinstance(form, dict) else 0
+                hours = int(raw_hours) if str(raw_hours or "").isdigit() else 0
+                notify_user = bool(form.get("notify")) if isinstance(form, dict) else False
+                return self._wrap(api_mod.daily_report_run, cfg_holder["cfg"],
+                                  hours, notify_user)
             if path == "/api/schedule":
                 form = self._body()
                 if form is None:

@@ -282,6 +282,26 @@ def rewrite(original: str, payload: dict) -> str:
             if key in given:
                 section[key] = str(given[key]).lower() in ("1", "true", "yes", "on")
 
+    if "daily_report" in payload:
+        given = payload["daily_report"]
+        if isinstance(given, bool):
+            given = {"enabled": given}
+        given = given or {}
+        section = data.get("daily_report")
+        if not isinstance(section, dict):
+            section = {"enabled": section is True}
+            data["daily_report"] = section
+        if "enabled" in given:
+            section["enabled"] = str(given["enabled"]).lower() in ("1", "true", "yes", "on")
+        if "hours" in given and given["hours"] not in (None, ""):
+            section["hours"] = int(given["hours"])
+        if "email" in given:
+            email = str(given["email"] or "").strip()
+            if email:
+                section["email"] = email
+            else:
+                section.pop("email", None)
+
     if "key_sources" in payload:
         data["key_sources"] = sorted({str(s) for s in payload["key_sources"] or []})
 
