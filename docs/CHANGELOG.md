@@ -9,6 +9,122 @@ it and into an entry when the work is done.
 
 ---
 
+## Changed — 2027-01-01 — version 0.17.4
+
+0.17.4 carries the 4 entries below, everything since 0.17.3. For you:
+
+- **More job posts in North America**: four new job boards (4 Day Week, Remote
+  First Jobs, RemoteJobs.org and DevITjobs) and 150 more built-in employer
+  boards, 563 in all. None needs a key.
+- **AI answers that fail are asked for again**: once more, before the next model
+  is tried. The AI page and the Dashboard say when a local model you chose did
+  badly in our tests, and what to use instead.
+- **Search saves by itself**: location, work arrangement and pay no longer need
+  **Save changes**, and each save can be undone.
+- **Stop scan** is beside **Run a scan** while a scan runs.
+
+Updating from 0.17.3: **Update** under Settings, Updates downloads 0.17.4,
+checks it, puts it in place and opens it again. The database and your
+settings do not change. The first scan takes longer, as it reads the new
+boards too.
+
+---
+
+## Changed — 2027-01-01 — Stop scan is beside Run a scan
+
+A running scan could only be stopped from a box further down the Dashboard,
+under your applications and the last runs, where it was easy to miss.
+
+- **Stop scan** shows beside **Run a scan** while a scan runs. **Stop** stays in
+  **Running and waiting** too.
+- Both say **Stopping…** until the scan has ended, also after the page is
+  opened again. The job posts found so far are kept, as before.
+
+---
+
+## Changed — 2027-01-01 — Search: location, work arrangement and pay save by themselves
+
+On the Search page the lists saved as you changed them, but location, work
+arrangement and pay waited for **Save changes** at the bottom, and a change
+was easy to leave behind.
+
+- **No Save button.** Each change saves once it is finished: an amount when you
+  leave its box or press Enter, a place when you move on from choosing places,
+  a tick or a choice a moment later. A half-typed amount is never saved.
+- **The line under the fields** says what is waiting, saved or refused, and why.
+- **Undo** is on the notice after each save, and puts the earlier values back.
+- **Fewer re-checks.** Changes made while a scan or a re-check runs now share
+  one re-check after it, instead of one each.
+- Two changes saved at the same moment are both kept.
+- A salary floor can be typed with commas, as 90,000.
+
+Setup is unchanged: **Continue** saves its steps.
+
+---
+
+## Added — 2026-12-31 — Four North America job boards and 150 built-in employer boards
+
+Expanded North America coverage across both keyword job boards and built-in
+employer boards:
+
+- **4 Day Week** (`fourdayweek`): reads `4dayweek.io/api/v2/jobs` for onsite,
+  hybrid and remote roles across industries (23,000+ listings across the United
+  States, Canada and Mexico), with full descriptions, work arrangements, expiry
+  dates and structured salaries.
+- **Remote First Jobs** (`remotefirstjobs`): reads
+  `remotefirstjobs.com/api/search-jobs` for remote roles across fields (heavily
+  United States and Canada plus worldwide), with full descriptions and annual
+  USD pay where stated.
+- **RemoteJobs.org** (`remotejobs`): reads `remotejobs.org/api/v1/jobs` for
+  remote roles across software, healthcare, finance, legal, design, operations
+  and support (11,000+ US, 2,100+ Canada and 1,400+ Mexico listings), with full
+  descriptions and structured pay where stated.
+- **DevITjobs** (`devitjobs`): reads `devitjobs.com/job_feed.xml` for US and
+  Canadian IT and software roles (onsite, hybrid and remote) with full
+  descriptions and transparent salaries.
+- **150 built-in North America employer boards** verified from their own
+  careers sites and added to `jobdork/data/boards.csv` (413 to 563 boards):
+  104 in the United States (including Jefferson Health, Piedmont Healthcare,
+  Northwestern Medicine, Vanderbilt University Medical Center, HealthPartners,
+  Inova, BJC HealthCare, Texas Children's, Cincinnati Children's, Nationwide
+  Children's, Seattle Children's, Memorial Sloan Kettering, Lyra Health,
+  Charlie Health, Terracon, Sundt Construction, Michael Baker, Battelle,
+  Draper, Shield AI, Saronic, Rocket Lab, Sierra Nevada Corp, Axiom Space,
+  Firefly Aerospace, Carnegie Mellon, University of Maryland, OpenAI,
+  Anthropic, Applied Intuition, Figma, Notion, Verkada, Kong, Scale AI),
+  38 in Canada (nearly tripling CA from 22 to 60: Celestica, Hatch, Canada
+  Post, PCL Construction, UBC, University of Ottawa, University of Guelph,
+  Simon Fraser University, Teck Resources, First Quantum Minerals, Lightspeed,
+  Cohere, Arctic Wolf, Purolator, EQ Bank, Definity Financial, ATB Financial,
+  Capital Power, Coveo, PointClickCare, 1Password, Geotab, Hopper, Jobber,
+  Aecon, BDC), and 8 in Mexico (growing MX from 1 to 9: Tecnológico de
+  Monterrey, Softtek, Endava, Clara, Jeeves, Wizeline, Kueski, Belvo).
+
+---
+
+## Fixed — 2026-12-31 — AI answers that cannot be read are asked for again, and weak models are named
+
+A user's hallucination rate stood near 25%. Their log said a model "did not
+answer in JSON" and that the next one was asked, but not which model answered
+instead, nor that the models chosen were ones we had measured as poor.
+
+- **Asked once more.** An answer that is not JSON is asked for a second time,
+  with the wanted form spelled out, before the next reader is tried. Answers
+  wrapped in a code block or in the model's own reasoning are now read. One cut
+  off at its length limit says so and is not repeated.
+- **Weak models are named.** The AI page and the Dashboard say so when a chosen
+  local model did badly in [AI-MODELS.md](AI-MODELS.md) (`gpt-oss:20b`, for one),
+  with the rate and the model to use instead. Nothing is switched off.
+- **Who wrote, who checked**, new on the Dashboard: the rate for each pair of
+  models, and how much was never checked.
+- **Problem reports say more about the AI**: the models chosen, how often each
+  answered or failed and at what, and the rate of each pair. AI failures keep a
+  place among the warnings however many others there are. The log says how long
+  a bad answer was and why it ended, never what it said, because it can quote
+  your resume and reports are public.
+
+---
+
 ## Changed — 2026-12-31 — version 0.17.3
 
 0.17.3 carries the 4 entries below, everything since 0.17.2. For you:
