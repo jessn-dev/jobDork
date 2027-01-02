@@ -13,3 +13,8 @@ b3f5f87170b43b98f9b8cb8c9c505ec266e846f8:tests/test_serve.py:generic-api-key:415
 # OLLAMA and marked gitleaks:allow. Still in that branch's history.
 ec17a985784362e2aad810ba0fa296ea4c413f31:tests/test_keystore.py:generic-api-key:101
 ec17a985784362e2aad810ba0fa296ea4c413f31:tests/test_keystore.py:generic-api-key:115
+
+# Plain words in a docstring, no value at all (PR #219), and the first wording
+# of this note, which quoted them. The scan reads every branch.
+de5215a93542fa485c2f54b7d0f790a395b859f9:jobdork/output/daily_report.py:generic-api-key:186
+42057876a4f3edbac6ad5779676f60d3ccc25797:.gitleaksignore:generic-api-key:17

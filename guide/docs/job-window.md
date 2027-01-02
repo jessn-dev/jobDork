@@ -70,7 +70,7 @@ tools that do nearly the same thing, each with a line on how it differs.
 |---|---|
 | (top) | **Ask AI** |
 | **Write** | **Tailor resume** (Write tailored resume, Tailor my resume, Tailoring report), **Write cover letter (AI)**, **Message someone** (Recruiter message, Outreach message) |
-| **Improve my resume** | **Review my resume** (Review resume for this post, Recruiter feedback), **Skills to highlight**, and two forms to paste your own text into |
+| **Improve my resume** | **Review my resume** (Review resume for this post, Hiring manager’s view), **Skills to highlight**, and two forms to paste your own text into |
 | **Interview and after** | **Interview prep (AI)**, **Interview story (STAR)**, **Thank-you email**, **Offer negotiation** |
 
 The line at the foot of the tab says which model is used and whether it runs
@@ -185,7 +185,28 @@ prep and outreach message, rewritten with jobdork's rules.
 |---|---|
 | **Tailor my resume** | Suggested edits, not a new resume: rewordings of your lines (tick the ones you want), which lines to move up, and a skills line from skills you have that the advert asks for. An edit that adds a number you never wrote is left unticked, in red. **Download tailored resume** gives your resume with the ticked edits |
 | **Skills to highlight** | The advert's three most important skills, the three things you did that best show them, and strong verbs for the role |
-| **Recruiter feedback** | The AI reads your resume as this post's recruiter would: strengths and gaps |
+| **Hiring manager’s view** | The AI reads your resume as the person hiring for this post would: [what it tells you](#hiring-manager) |
+
+#### Hiring manager’s view {#hiring-manager}
+
+- **Would they interview you**: yes, maybe or no, on this resume, with why and
+  the one change that would help most. When your resume does not show something
+  the advert requires, the answer is never yes, whatever the AI said.
+- **What they need, and what you show**: the four to eight things this advert
+  asks for that matter most, each with the advert's words, and the line of your
+  resume that answers it: **Shown**, **Partly shown** or **Not shown**.
+- **What sets you apart** from others who also meet the needs, when something
+  does.
+- **Red flags, and what to do**: what in your resume would make them hesitate
+  (a duty with no result, dates that do not add up), with an honest fix.
+- **Put these first**: the lines of yours that matter most for this job.
+- **A good candidate, and the one they hire**: what separates the two for this
+  job.
+
+Every line it quotes is looked up in the advert or your resume, and a point
+whose quote is not there is left out. It is told to judge the work only: a
+point about age, family, health, origin, religion or "culture fit" is thrown
+out. It is one AI's reading, not the employer's.
 
 Under **Your own words into resume edits**, write what you did the way you
 would say it, with your figures, and press **Turn into resume edits (AI)**.

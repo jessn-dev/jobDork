@@ -19,8 +19,10 @@ returns is a suggestion for you to accept, change or ignore.
   **Skills to highlight** — the ad's three most relevant skills, the three
   experiences of yours that best show them, and action verbs for the role.
 
-  **Recruiter feedback** — the model reads as the recruiter for this post:
-  strengths and gaps, for your resume or for a cover letter.
+  **Hiring manager's view** — the model reads your resume as the manager for
+  this post: what they need and whether you show it, what sets you apart, red
+  flags with a fix, and what separates a good candidate from the one hired.
+  Given a cover letter instead, a recruiter's strengths and gaps.
 
   **Revise** — five wordings of one bullet or paragraph you paste, tailored
   to the post, with no new facts.
@@ -54,7 +56,7 @@ TOOLS = {
     "resume_edits": "Tailored resume edits",
     "keywords": "keyword ideas",
     "highlight": "Skills to highlight",
-    "feedback": "Recruiter feedback",
+    "feedback": "Hiring manager's view",
     "revise": "Revisions",
     "own_words": "Your words into resume edits",
 }
@@ -373,35 +375,32 @@ def highlight(settings: Settings, row, resume_text: str,
     return _finish(settings, result, resume_text, row, check)
 
 
-# ── recruiter feedback ────────────────────────────────────────────────────────
+# ── the hiring manager's view, and recruiter feedback on a letter ─────────────
 
-FEEDBACK_SCHEMA = {
+def _items(**props) -> dict:
+    return {"type": "array", "items": {
+        "type": "object", "properties": props, "required": list(props),
+        "additionalProperties": False}}
+
+
+_S = {"type": "string"}
+
+LETTER_SCHEMA = {
     "type": "object",
-    "properties": {
-        "summary": {"type": "string"},
-        "strengths": {"type": "array", "items": {
-            "type": "object",
-            "properties": {"point": {"type": "string"}, "quote": {"type": "string"}},
-            "required": ["point", "quote"], "additionalProperties": False}},
-        "gaps": {"type": "array", "items": {
-            "type": "object",
-            "properties": {"point": {"type": "string"}, "ad_quote": {"type": "string"}},
-            "required": ["point", "ad_quote"], "additionalProperties": False}},
-    },
+    "properties": {"summary": _S, "strengths": _items(point=_S, quote=_S),
+                   "gaps": _items(point=_S, ad_quote=_S)},
     "required": ["summary", "strengths", "gaps"],
     "additionalProperties": False,
 }
 
-
-def _feedback_system(target: str) -> str:
-    return f"""You are the recruiter for this job, reading the applicant's \
-{target}. Give honest, constructive feedback.
+LETTER_SYSTEM = f"""You are the recruiter for this job, reading the applicant's \
+cover letter. Give honest, constructive feedback.
 
 {_DATA}
 
 `strengths`: up to 5 things that make a good case for this job, each with \
-`quote`, the words of the {target} it rests on, copied exactly.
-`gaps`: up to 5 things the job asks for that the {target} does not show, \
+`quote`, the words of the cover letter it rests on, copied exactly.
+`gaps`: up to 5 things the job asks for that the cover letter does not show, \
 each with `ad_quote`, the ad's own words that ask for it, copied exactly.
 `summary`: two sentences: how strong a case this is, and the one change \
 that would help most.
@@ -410,39 +409,191 @@ that would help most.
 
 """ + humanize.RULES
 
+MANAGER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "needs": _items(need=_S, ad_quote=_S,
+                        weight={"type": "string", "enum": ["must", "helps"]},
+                        shown={"type": "string", "enum": ["clear", "partly", "missing"]},
+                        quote=_S, note=_S),
+        "stands_out": _items(point=_S, quote=_S),
+        "red_flags": _items(flag=_S, quote=_S, fix=_S),
+        "good_vs_hire": _items(area=_S, good=_S, hire=_S),
+        "lead_with": _items(quote=_S, why=_S),
+        "interview": {"type": "string", "enum": ["yes", "maybe", "no"]},
+        "summary": _S,
+    },
+    "required": ["needs", "stands_out", "red_flags", "good_vs_hire", "lead_with",
+                 "interview", "summary"],
+    "additionalProperties": False,
+}
+
+MANAGER_SYSTEM = f"""You are the manager hiring for this job. You will work with \
+the person you pick, and you have one resume in front of you. Judge it on \
+this job alone, and be honest: a kind answer that hides a problem costs the \
+applicant the interview.
+
+{_DATA}
+
+1. `needs`: the 4 to 8 things you most need, most important first: skills, \
+experience, certifications, knowledge of the field, and leadership, \
+teamwork or communication only where the ad asks for them. `ad_quote` is the \
+ad's own words that ask for it, copied exactly. `weight` is "must" when the ad \
+requires it, else "helps". `shown` says how the resume shows it: "clear" when \
+a line proves it by what was done, "partly" when it is only named or comes \
+close, "missing" when nothing does. `quote` is that line of the resume, \
+copied exactly, empty when missing. `note` is one sentence: what convinces \
+you, or what you would still want to see.
+2. `stands_out`: up to 3 things that would put this person ahead of others \
+who also meet the needs, each with `quote`, the resume's words, copied exactly. \
+None is a fair answer.
+3. `red_flags`: up to 5 things in the resume that would make you hesitate: a \
+duty with no result, a claim nothing backs, dates that are missing or do not \
+add up, several short jobs in a row, a level that does not fit. `quote` is \
+the resume's words that raise it, copied exactly. `fix` is what the \
+applicant can truthfully change or be ready to explain. A time away from work \
+is not a fault: say only how to word it.
+4. `good_vs_hire`: 2 or 3 areas of this job, each with what a good candidate's \
+resume shows (`good`) and what the one you hire shows (`hire`). About the job, \
+not about this person.
+5. `lead_with`: the 1 to 3 lines of the resume that should come first for this \
+job, each copied exactly as `quote`, with `why` in one short sentence.
+6. `interview`: would you interview this person on this resume: "yes", \
+"maybe" or "no". `summary`: two sentences: why, and the one change that would \
+help most.
+
+Never tell them to add what the resume does not show as if they had it: say \
+"if you have it", or how to get it.
+
+Write to the applicant as "you" and "your", never "the candidate", except in \
+`good_vs_hire`.
+
+Never judge or mention age, sex, race, nationality, religion, health, \
+disability, family, looks, or a name, address or school's prestige. Never \
+guess at personality or "culture fit".
+
+{_FACTS}
+
+""" + humanize.RULES
+
+# What no reader of a resume may weigh: a point that does is thrown out.
+_NOT_A_REASON = re.compile(
+    r"\b(age|aged|too (?:old|young)|elderly|gender|sex|race(?! condition)|racial|ethnic\w*|nationality|"
+    r"religio\w*|disabilit\w+|disabled|pregnan\w*|maternity|paternity|marital|married|"
+    r"culture fit|cultural fit)\b", re.IGNORECASE)
+
+
+def _unfair(work: str, *texts) -> bool:
+    """Whether a point weighs who the person is. A word the resume or the ad
+    uses is the work itself: elderly patients, a maternity ward."""
+    return any(not _found(m.group(0), work) for x in texts
+               for m in _NOT_A_REASON.finditer(str(x or "")))
+
+
+def _rows(raw: dict, key: str, most: int) -> list[dict]:
+    return [x for x in (raw.get(key) or [])[:most] if isinstance(x, dict)]
+
+
+def hiring_manager(settings: Settings, row, resume_text: str,
+                   check: bool = True) -> ToolResult:
+    """One resume as the manager for this post would read it.
+
+    The model judges; a script holds it to the two texts. A need the ad does
+    not state is dropped. One marked as shown with no line of the resume behind
+    it is turned to missing, and "yes, I would interview" cannot stand over a
+    missing must.
+    """
+    _start(resume_text)
+    raw = complete_json(settings, MANAGER_SYSTEM, _user(row, resume_text),
+                        MANAGER_SCHEMA, max_tokens=4000, purpose="feedback")
+    telemetry.tick(done=1)
+    result = ToolResult("feedback")
+    advert = _advert(row)
+
+    work = f"{resume_text}\n{advert}"
+
+    def mine(item) -> str:
+        quote = _one_line(item.get("quote"), 400)
+        return quote if quote and _in(quote, resume_text) else ""
+
+    needs = []
+    for item in _rows(raw, "needs", 8):
+        ad_quote = _one_line(item.get("ad_quote"), 300)
+        if not ad_quote or not _in(ad_quote, advert):
+            result.dropped += 1
+            continue
+        shown, quote = item.get("shown"), mine(item)
+        note = _clean(item.get("note"), 240)
+        if shown not in ("clear", "partly") or not quote:
+            # A note praising what no line shows would say the opposite.
+            note = note if shown == "missing" else "No line of your resume shows it."
+            shown, quote = "missing", ""
+        needs.append({"need": _clean(item.get("need"), 120), "ad_quote": ad_quote,
+                      "weight": "must" if item.get("weight") == "must" else "helps",
+                      "shown": shown, "quote": quote, "note": note})
+
+    def quoted(key: str, most: int, *fields: str) -> list[dict]:
+        kept = []
+        for item in _rows(raw, key, most):
+            quote = mine(item)
+            if not quote or _unfair(work, *(item.get(f) for f in fields)):
+                result.dropped += 1
+                continue
+            kept.append({"quote": quote, **{f: _clean(item.get(f), 300) for f in fields}})
+        return kept
+
+    stands_out = quoted("stands_out", 3, "point")
+    red_flags = quoted("red_flags", 5, "flag", "fix")
+    lead_with = quoted("lead_with", 3, "why")
+    bar = [{f: _clean(x.get(f), 300) for f in ("area", "good", "hire")}
+           for x in _rows(raw, "good_vs_hire", 3)
+           if x.get("good") and x.get("hire") and not _unfair(work, x.get("good"), x.get("hire"))]
+
+    said = raw.get("interview") if raw.get("interview") in ("yes", "maybe", "no") else "maybe"
+    lacks = [x["need"] for x in needs if x["weight"] == "must" and x["shown"] == "missing"]
+    interview = "maybe" if said == "yes" and (lacks or not needs) else said
+    result.data = {"target": "resume", "summary": _clean(raw.get("summary"), 600),
+                   "interview": interview, "held_back": lacks if interview != said else [],
+                   "needs": needs, "stands_out": stands_out, "red_flags": red_flags,
+                   "good_vs_hire": bar, "lead_with": lead_with}
+    # What is said about the person; the job's own side is not a claim about them.
+    result.text = "\n".join([result.data["summary"]]
+                            + [f"- {x['note']}" for x in needs if x["shown"] != "missing"]
+                            + [f"- {x['point']}" for x in stands_out]
+                            + [f"- {x['why']}" for x in lead_with])
+    return _finish(settings, result, resume_text, row, check)
+
 
 def feedback(settings: Settings, row, resume_text: str, letter: str = "",
              check: bool = True) -> ToolResult:
-    """On the resume, or on a cover letter when one is given."""
+    """The hiring manager's view of the resume, or, given a cover letter, a
+    recruiter's feedback on that."""
+    if not letter.strip():
+        return hiring_manager(settings, row, resume_text, check)
     _start(resume_text)
-    target = "cover letter" if letter.strip() else "resume"
-    reviewed = letter.strip() or resume_text
-    extra = ("\n\n" + _fenced("COVER LETTER", letter, MAX_RESUME)) if letter.strip() else ""
-    raw = complete_json(settings, _feedback_system(target),
-                        _user(row, resume_text, extra), FEEDBACK_SCHEMA,
-                        max_tokens=2000, purpose="feedback")
+    raw = complete_json(settings, LETTER_SYSTEM,
+                        _user(row, resume_text, "\n\n" + _fenced("COVER LETTER", letter, MAX_RESUME)),
+                        LETTER_SCHEMA, max_tokens=2000, purpose="feedback")
     telemetry.tick(done=1)
     result = ToolResult("feedback")
     advert = _advert(row)
     strengths, gaps = [], []
-    for item in (raw.get("strengths") or [])[:5]:
-        quote = _one_line(item.get("quote"), 400) if isinstance(item, dict) else ""
-        if quote and _in(quote, reviewed):
+    for item in _rows(raw, "strengths", 5):
+        quote = _one_line(item.get("quote"), 400)
+        if quote and _in(quote, letter):
             strengths.append({"point": _clean(item.get("point"), 300), "quote": quote})
         else:
             result.dropped += 1
-    for item in (raw.get("gaps") or [])[:5]:
-        ad_quote = _one_line(item.get("ad_quote"), 300) if isinstance(item, dict) else ""
+    for item in _rows(raw, "gaps", 5):
+        ad_quote = _one_line(item.get("ad_quote"), 300)
         if ad_quote and _in(ad_quote, advert):
             gaps.append({"point": _clean(item.get("point"), 300), "ad_quote": ad_quote})
         else:
             result.dropped += 1
-    result.data = {"target": target, "summary": _clean(raw.get("summary"), 600),
+    result.data = {"target": "cover letter", "summary": _clean(raw.get("summary"), 600),
                    "strengths": strengths, "gaps": gaps}
-    result.text = "\n".join([result.data["summary"]]
-                            + [f"- {s['point']}" for s in strengths])
-    return _finish(settings, result, resume_text, row, check,
-                   {"cover letter": letter} if letter.strip() else None)
+    result.text = "\n".join([result.data["summary"]] + [f"- {s['point']}" for s in strengths])
+    return _finish(settings, result, resume_text, row, check, {"cover letter": letter})
 
 
 # ── revise a bullet or paragraph ──────────────────────────────────────────────

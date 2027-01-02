@@ -55,7 +55,7 @@ EDITING = {
     "resume_edits": "suggested edits to my resume for",
     "keywords": "keyword ideas for",
     "highlight": "the skills to highlight for",
-    "feedback": "recruiter feedback on my resume for",
+    "feedback": "the hiring manager's view of my resume for",
     "revise": "five versions of this text for",
     "own_words": "resume edits from these words of mine, for",
 }

@@ -3515,7 +3515,7 @@ function toolButtons(d, gen) {
   <div class="toolgroup"><h4>Improve my resume</h4><div class="bar">
     ${menu('Review my resume',
       job('review', 'resume_review', 'file-search', 'Review resume for this post', 'What to change, line by line', 'reviews your resume against this advert')
-      + tool('feedback', 'messages-square', 'Recruiter feedback', 'Strengths and gaps, as this recruiter would see them'),
+      + tool('feedback', 'messages-square', 'Hiring manager’s view', 'What they need, your red flags, and what sets you apart'),
       {icon: 'file-search', cls: 'spend'})}
     ${tool('highlight', 'lightbulb', 'Skills to highlight')}
   </div>
@@ -3560,7 +3560,7 @@ function toolButtons(d, gen) {
 // What to ask a coding agent for each AI tool, when it is the only reader
 // (web/agent.py EDITING): it answers in its own chat; nothing is saved here.
 const TOOL_ASKS = {resume_edits: 'suggested edits to my resume for', keywords: 'keyword ideas for',
-  highlight: 'the skills to highlight for', feedback: 'recruiter feedback on my resume for',
+  highlight: 'the skills to highlight for', feedback: 'the hiring manager’s view of my resume for',
   revise: 'five versions of this text for', own_words: 'resume edits from these words of mine, for'};
 
 function toolAsk(uid, kind, text) {
@@ -3680,6 +3680,23 @@ async function drawTools(uid, order = ['own_words', 'resume_edits', 'highlight',
         <h4>Your experience that shows it</h4><ul>${(x.experiences || []).map(e => `<li><b>${esc(e.skill)}</b>: ${q(e.quote)}<br><span class="hint">${esc(e.why)}</span></li>`).join('')}</ul>
         ${(x.verbs || []).length ? `<h4>Action verbs</h4><div class="flags">${x.verbs.map(v => `<span class="flag">${esc(v)}</span>`).join('')}</div>` : ''}
         <p class="hint">You may have better examples that are not on your resume; use yours where they fit.</p>`;
+    } else if (k === 'feedback' && x.needs) {
+      const ask = {yes: ['ok', 'Would interview you'], maybe: ['warn', 'Might interview you'],
+        no: ['bad', 'Would not interview you on this resume']}[x.interview] || ['warn', 'Might interview you'];
+      const shown = {clear: ['ok', 'Shown'], partly: ['warn', 'Partly shown'], missing: ['bad', 'Not shown']};
+      const list = (title, rows) => rows.length ? `<h4>${title}</h4><ul>${rows.join('')}</ul>` : '';
+      inner = `<p><span class="chk ${ask[0]}">${ask[1]}</span></p><p>${esc(x.summary || '')}</p>
+        ${(x.held_back || []).length ? `<p class="hint">The AI said yes. Held at maybe, because your resume does not show what the advert requires: ${esc(x.held_back.join('; '))}.</p>` : ''}
+        ${list('What they need, and what you show', x.needs.map(n => `<li><b>${esc(n.need)}</b>
+          <span class="chk ${shown[n.shown][0]}">${shown[n.shown][1]}</span>${n.weight === 'must' ? ' <span class="hint">required</span>' : ''}
+          <br><span class="hint">Advert:</span> ${q(n.ad_quote)}${n.quote ? `<br><span class="hint">You:</span> ${q(n.quote)}` : ''}
+          ${n.note ? `<br><span class="hint">${esc(n.note)}</span>` : ''}</li>`))}
+        ${list('What sets you apart', (x.stands_out || []).map(s => `<li>${esc(s.point)}<br>${q(s.quote)}</li>`))}
+        ${list('Red flags, and what to do', (x.red_flags || []).map(f => `<li>${esc(f.flag)}<br>${q(f.quote)}<br><b>Fix:</b> ${esc(f.fix)}</li>`))}
+        ${list('Put these first', (x.lead_with || []).map(l => `<li>${q(l.quote)}<br><span class="hint">${esc(l.why)}</span></li>`))}
+        ${list('A good candidate, and the one they hire', (x.good_vs_hire || []).map(g => `<li><b>${esc(g.area)}</b><br>
+          <span class="hint">Good:</span> ${esc(g.good)}<br><span class="hint">Hired:</span> ${esc(g.hire)}</li>`))}
+        <p class="hint">One AI's reading, not the employer's. Change only what is true.</p>`;
     } else if (k === 'feedback') {
       inner = `<p class="hint">On your ${esc(x.target || 'resume')}.</p><p>${esc(x.summary || '')}</p>
         <h4>Strengths</h4><ul>${(x.strengths || []).map(s => `<li>${esc(s.point)}<br>${q(s.quote)}</li>`).join('') || '<li class="hint">None found.</li>'}</ul>
@@ -3690,7 +3707,7 @@ async function drawTools(uid, order = ['own_words', 'resume_edits', 'highlight',
           <button data-icon="file-text" class="act" onclick="copyVersion(${i})">Copy</button>${figs(v.new_figures)}${
           (v.problems || []).map(pb => `<div class="chk bad">${esc(pb)}</div>`).join('')}</div>`).join('')}`;
     }
-    return `<section class="toolcard"><div class="toolhead"><strong>${esc(d.labels[k])}</strong>
+    return `<section class="toolcard"><div class="toolhead"><strong>${esc(k === 'feedback' && !x.needs ? 'Recruiter feedback' : d.labels[k])}</strong>
       <span class="hint">${esc(t.model || '')} · ${esc((t.created_at || '').slice(0, 16).replace('T', ' '))}</span></div>
       ${checks(t)}${inner}</section>`;
   });
