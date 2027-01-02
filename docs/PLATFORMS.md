@@ -29,6 +29,10 @@ the documentation is not.
 | [Remotive](#remotive) | `remotive.com/api/remote-jobs` | none | full, inline | free text, read when plain | **always remote** | verified (2026-11-13) |
 | [Working Nomads](#working-nomads) | `www.workingnomads.com/api/exposed_jobs/` | none | full, inline | **none — no field** | **always remote** | verified (2026-11-13) |
 | [Dynamite Jobs](#dynamite-jobs) | its sitemap, then each job page | none | full, on the page | when stated | **always remote** | verified (2026-11-13) |
+| [4 Day Week](#4-day-week) | `4dayweek.io/api/v2/jobs` | none | full, inline | with currency & period (in cents) | **always stated** | verified (2026-12-31) |
+| [Remote First Jobs](#remote-first-jobs) | `remotefirstjobs.com/api/search-jobs` | none | full, inline | US dollars a year, when stated | **always remote** | verified (2026-12-31) |
+| [RemoteJobs.org](#remotejobsorg) | `remotejobs.org/api/v1/jobs` | none | full, inline | with currency & period, when stated | **always remote** | verified (2026-12-31) |
+| [DevITjobs](#devitjobs) | `devitjobs.com/job_feed.xml` | none | full, inline | **100%** (USD/CAD) | remote flagged | verified (2026-12-31) |
 | [Oracle Recruiting Cloud](#oracle-recruiting-cloud) | `{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions` | none | detail endpoint | — | rarely | verified |
 | [Eightfold](#eightfold) | `{host}/api/pcsx/search` | none | detail endpoint | — | stated | verified |
 | [Taleo Business Edition](#taleo-business-edition) | `{host}/{path}/ats/careers/v2/searchResults` | none | on the job's page | when stated | when stated | verified |
@@ -509,6 +513,94 @@ shows as We Work Remotely.
 
 ---
 
+## 4 Day Week
+
+    GET https://4dayweek.io/api/v2/jobs?q=nurse&country=United+States&limit=100
+
+Onsite, hybrid and remote jobs across industries, with over 23,000 listings in
+North America (United States, Canada and Mexico) as well as Europe and
+worldwide. No key. Checked 2026-12-31 against its robots.txt (`Allow: /api/v2`)
+and terms (`4dayweek.io/terms`, "Licence to Use API and MCP Results"): any
+product or AI assistant may use and display API results, crediting 4dayweek.io
+and linking to each job's 4dayweek.io page without bulk-copying the database.
+The stored link is the 4dayweek.io listing and the source shows as 4 Day Week.
+
+- `country` takes the **spelled-out country name** (`United States`, `Canada`,
+  `Mexico`). Passing two-letter codes other than `US` (`CA`, `MX`) silently
+  returns only worldwide rows.
+- `work_arrangement` filters by `remote`, `hybrid` or `onsite` (jobdork's
+  `office`).
+- **Salaries are in minor currency units (cents)**: `9000000` USD/year is
+  `$90,000/yr` and `3200` USD/hour is `$32/hr`. Divided by 100 in the adapter.
+- Full description inline; `expires_at` is checked and stored for "still open",
+  and posting pages return 200 when open and 404 when gone.
+
+---
+
+## Remote First Jobs
+
+    GET https://remotefirstjobs.com/api/search-jobs?query=nurse&page=0
+
+Remote roles across engineering, product, operations, healthcare, design, sales
+and support, heavily North America (United States and Canada) plus worldwide.
+No key. Checked 2026-12-31 against its robots.txt (allows `/api/search-jobs`),
+the API's own `_README_` notice and `remotefirstjobs.com/jobs-api`: the free
+plan allows apps to display full descriptions when crediting Remote First Jobs
+and linking to each job's page on `remotefirstjobs.com`. The stored link is
+that listing and the source shows as Remote First Jobs.
+
+- `query` searches server-side, 100 jobs per page, 0-based `page` up to 5 pages
+  (reads up to 3 pages per title). Results are filtered against your titles and
+  countries (`locations`) here.
+- `salary_min` / `salary_max` are annual US dollars (converted to USD even for
+  non-US jobs; 0 means unstated).
+- Full HTML description inline.
+
+---
+
+## RemoteJobs.org
+
+    GET https://remotejobs.org/api/v1/jobs?q=nurse&country=US&limit=50
+
+Remote roles across software, healthcare, dental, finance, legal, design,
+education, operations, sales and support, with over 11,000 US, 2,100 Canada
+and 1,400 Mexico listings. No key. Checked 2026-12-31 against its robots.txt
+(`Allow: /`) and developer docs (`remotejobs.org/developers/api`): free with
+no signup or key, crediting RemoteJobs.org and keeping each job's link intact.
+The stored link is the RemoteJobs.org listing and the source shows as
+RemoteJobs.org.
+
+- `q` searches server-side and `country` takes a two-letter ISO code (`US`,
+  `CA`, `MX`); results are still verified against your titles and ISO
+  `location_normalization.allowed_countries` here.
+- Up to 50 jobs a page, paged by `offset` (up to 3 pages per query).
+- Full HTML description inline; structured `salary_min` / `salary_max` with
+  currency and period when stated.
+
+---
+
+## DevITjobs
+
+    GET https://devitjobs.com/job_feed.xml
+
+US and Canadian IT and software jobs with transparent salaries and full
+descriptions, read in one request per scan. No key. Checked 2026-12-31
+against its robots.txt (allows `/job_feed.xml`) and terms
+(`devitjobs.com/terms`). Runs when your countries include `US` or `CA` (or
+none are set).
+
+- Every entry in the XML sets `<country>` to `United States`, even for
+  Canadian roles (Toronto, Montréal, Vancouver, Mississauga), which instead
+  carry `Canada` in `<region>`. Country detection checks `<region>` first so
+  Canadian roles keep country `CA`.
+- `<location>` is `Full Remote` for remote roles, or a street address
+  otherwise (left blank as work_mode so screening reads hybrid from the
+  advert).
+- `<salary>` is plain text (`$70,000 - 100,000 per year`), parsed into USD
+  (or CAD for Canadian roles).
+
+---
+
 ## Jobicy
 
     GET https://jobicy.com/api/jobs?count=100&geo=usa&cursor=...
@@ -775,7 +867,7 @@ pool on a single host.
 | `boards-api.greenhouse.io`, `api.ashbyhq.com` | 5.0 |
 | `api.lever.co`, `data.usajobs.gov`, default | 3.0 |
 | `api.adzuna.com` | 1.0 (quota, not politeness) |
-| `www.kalibrr.com`, `himalayas.app`, `weworkremotely.com`, `jobicy.com`, `remoteok.com`, `www.workingnomads.com`, `dynamitejobs.com`, `*.myworkdayjobs.com` | 1.0 (no published limit) |
+| `www.kalibrr.com`, `himalayas.app`, `weworkremotely.com`, `jobicy.com`, `remoteok.com`, `www.workingnomads.com`, `dynamitejobs.com`, `4dayweek.io`, `remotefirstjobs.com`, `remotejobs.org`, `devitjobs.com`, `*.myworkdayjobs.com` | 1.0 (no published limit) |
 | `remotive.com` | one every 30 seconds (its documentation: never more than twice a minute) |
 | `apply.workable.com` | 0.7 |
 | `jobs.workable.com` | 0.4 |

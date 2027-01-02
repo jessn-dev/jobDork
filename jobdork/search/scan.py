@@ -128,6 +128,7 @@ def _jobs_for(cfg: Config, part: str = "all") -> list[tuple[str, dict]]:
     jobs: list[tuple[str, dict]] = []
     keyword_sources = ("workable", "kalibrr", "himalayas", "weworkremotely", "jobicy",
                        "remoteok", "remotive", "workingnomads", "dynamitejobs",
+                       "fourdayweek", "remotefirstjobs", "remotejobs", "devitjobs",
                        "arbeitsagentur", "arbeitnow", "usajobs", "adzuna")
 
     if part != "rest":

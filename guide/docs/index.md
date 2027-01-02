@@ -3,7 +3,7 @@ template: home.html
 title: jobdork · find jobs on employers' own sites, privately
 description: >-
   jobdork is a free, open-source job search app for your own computer. It
-  reads 420 employers' hiring systems and job boards, screens posts with your
+  reads 563 employers' hiring systems and job boards, screens posts with your
   rules, and ranks them against your resume. No account.
 hide:
   - navigation
@@ -18,7 +18,7 @@ hide:
 
     ---
 
-    420 boards ship built in, on Workday, Oracle, Greenhouse, Lever, Ashby
+    563 boards ship built in, on Workday, Oracle, Greenhouse, Lever, Ashby
     and more, beside keyword sources that need no account. Add any other
     employer from its careers page.
 

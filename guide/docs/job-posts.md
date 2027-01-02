@@ -40,7 +40,7 @@ saw it.
 
 **Tags to know**, each with an amber dot in the post's **Advert** tab, are things worth knowing before you apply: *Arrangement not
 stated*, *Unconfirmed salary* (no pay given), a dealbreaker that cost points,
-an older post, a post from Adzuna, Himalayas, We Work Remotely, Jobicy, Remote OK, Remotive, Working Nomads, Dynamite Jobs, Arbeitnow or Kalibrr missing from the employer's own board, and the **Fit** line (which of the advert's skills you have,
+an older post, a post from Adzuna, Himalayas, We Work Remotely, Jobicy, Remote OK, Remotive, Working Nomads, Dynamite Jobs, 4 Day Week, Remote First Jobs, RemoteJobs.org, DevITjobs, Arbeitnow or Kalibrr missing from the employer's own board, and the **Fit** line (which of the advert's skills you have,
 and which you do not). See [tags](statuses.md#tags-to-know).
 
 **May be a job you have already applied to** appears when a post looks like

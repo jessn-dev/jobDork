@@ -59,13 +59,14 @@ still outstanding, is in the [changelog](docs/CHANGELOG.md).
 
 ## What it does
 
-- **Reads where jobs are posted.** 420 employer boards ship built in (338 of
-  them US employers, across 27 industries) on Workday, Oracle Recruiting
-  Cloud, Eightfold, Taleo Business Edition, Greenhouse, Lever, Ashby,
-  SmartRecruiters, Breezy and employers' own careers sites. Keyword sources
-  need no account: Workable's search; Himalayas, We Work Remotely, Jobicy,
-  Remote OK, Remotive, Working Nomads and Dynamite Jobs (remote work); Kalibrr
-  (Philippines, Indonesia), Germany's employment agency and Arbeitnow.
+- **Reads where jobs are posted.** 563 employer boards ship built in (437 of
+  them US employers across 28 industries, 60 in Canada and 9 in Mexico) on
+  Workday, Oracle Recruiting Cloud, Eightfold, Taleo Business Edition,
+  Greenhouse, Lever, Ashby, SmartRecruiters, Breezy and employers' own careers
+  sites. Keyword sources need no account: Workable's search, 4 Day Week and
+  DevITjobs; Himalayas, We Work Remotely, Jobicy, Remote OK, Remotive, Working
+  Nomads, Dynamite Jobs, Remote First Jobs and RemoteJobs.org (remote work);
+  Kalibrr (Philippines, Indonesia), Germany's employment agency and Arbeitnow.
   Adzuna and USAJOBS work with a free key of your own, and
   `jobdork discover` adds any other employer by reading the board off their
   careers page. [Where the jobs come from](docs/SOURCES.md)
