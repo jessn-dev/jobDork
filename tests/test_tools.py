@@ -175,7 +175,8 @@ def _view(**over):
     line = "Ran the Kubernetes platform for 40 services at Acme."
     return {"needs": [
                 {"need": "Kubernetes", "ad_quote": "run Kubernetes for our product teams",
-                 "weight": "must", "shown": "clear", "quote": line, "note": "Ran it at scale."}],
+                 "weight": "must", "shown": "clear", "quote": line, "note": "Ran it at scale.",
+                 "emphasis": 3, "related": line}],
             "stands_out": [], "red_flags": [], "good_vs_hire": [], "lead_with": [],
             "interview": "yes", "summary": "A solid case. Show incident work.", **over}
 
@@ -186,7 +187,7 @@ def test_the_hiring_managers_view_is_held_to_the_advert_and_the_resume():
             needs=[*_view()["needs"],
                    {"need": "Incident response", "ad_quote": "Experience with incident response",
                     "weight": "must", "shown": "clear", "quote": "Led incident response at Acme.",
-                    "note": "Led many incidents."},
+                    "note": "Led many incidents.", "emphasis": 5, "related": line},
                    {"need": "A PhD", "ad_quote": "PhD required", "weight": "must",
                     "shown": "missing", "quote": "", "note": ""}],
             stands_out=[{"point": "Scale", "quote": line},
@@ -201,6 +202,9 @@ def test_the_hiring_managers_view_is_held_to_the_advert_and_the_resume():
     # What the advert never asked for is dropped; a claim no line shows is missing.
     assert [(n["need"], n["shown"]) for n in d["needs"]] == [
         ("Kubernetes", "clear"), ("Incident response", "missing")]
+    # What you lack points to the closest line you have, never to a made-up one.
+    assert d["needs"][0]["related"] == "" and d["needs"][1]["related"] == line
+    assert d["stressed"] == ["Incident response", "Kubernetes"], "by the ad's emphasis"
     assert "many incidents" not in json.dumps(d), "praise for what is not there is not kept"
     assert [s["point"] for s in d["stands_out"]] == ["Scale"]
     assert result.dropped == 2
@@ -222,6 +226,12 @@ def test_the_hiring_manager_may_not_weigh_who_the_person_is():
     assert [f["flag"] for f in d["red_flags"]] == [
         "No dates on any job", "Managing storage is only named"]
     assert d["interview"] == "yes" and d["held_back"] == []
+    gap = {"need": "Incident response", "ad_quote": "Experience with incident response",
+           "weight": "helps", "shown": "missing", "quote": "", "note": "",
+           "emphasis": 2, "related": "Was on call for the whole company."}
+    with _Script(_view(needs=[gap]), *GUARD_OK):
+        made_up = tools.feedback(SETTINGS, _row(), RESUME).data["needs"][0]
+    assert made_up["shown"] == "missing" and made_up["related"] == ""
     # The same words are fair where they are the work itself.
     assert not tools._unfair("Nurse on a maternity ward", "Maternity work has no result")
     assert not tools._unfair("", "No word on race conditions or storage management")

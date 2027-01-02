@@ -97,8 +97,8 @@ still outstanding, is in the [changelog](docs/CHANGELOG.md).
   and filters by its score), write a cover letter, review your resume, and write a
   tailored resume as a PDF and a Word file (in a sans or serif face), held to
   Indeed's length advice (one page up to ten years), interview prep (fifteen
-  likely questions, with STAR outlines) and a recruiter message. Eight more
-  tools help you prepare: a tailoring report, an interview story, a thank-you
+  likely questions, with STAR outlines) and a recruiter message. Seven more
+  tools help you prepare: an interview story, a thank-you
   email, offer negotiation, an outreach message, a LinkedIn headline and
   About, changing field, and a 30-day search plan. Whatever it writes you
   can edit in your own words, and **Your own words into resume edits** turns

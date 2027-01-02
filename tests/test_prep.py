@@ -25,13 +25,6 @@ RESUME = ("# Jane Doe\nICU nurse. Seven years on a 30-bed unit. RN licence. Epic
 ADVERT = "Charge nurse for a 30-bed ICU. Required: RN licence, ACLS, leadership. " * 6
 
 ANSWERS = {
-    "prep_tailoring": {
-        "requirements": [
-            {"requirement": "RN licence", "emphasis": 5, "have": "yes", "evidence": "RN licence"},
-            {"requirement": "Leadership", "emphasis": 4, "have": "yes",
-             "evidence": "Led the hospital's board"}],
-        "top_five": ["RN licence", "ACLS"], "missing": [], "red_flags": [],
-        "angle": "Lead with seven years on a 30-bed unit."},
     "prep_star": {"situation": "A new graduate struggled.", "task": "I precepted her.",
                   "action": "We met daily and I set goals.", "result": "She passed.",
                   "tailored": "Short.", "follow_ups": [], "red_flags": []},
@@ -93,6 +86,21 @@ def _setup(tmp):
     return cfg, role.uid
 
 
+def test_a_tailoring_report_written_before_it_was_retired_still_shows():
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg, uid = _setup(tmp)
+        saved = Path(tmp) / "tailoring.json"
+        saved.write_text(json.dumps({"kind": "prep_tailoring", "label": "Tailoring report",
+                                     "text": "## Lead with\nSeven years."}), encoding="utf-8")
+        with Store(cfg.db_path) as store:
+            store.add_artifact(uid, "prep_tailoring", str(saved))
+            store.conn.commit()
+        listed = api.latest_writing(cfg, uid)
+    assert "Seven years" in listed["results"]["prep_tailoring"]["text"]
+    entry = next(t for t in listed["catalog"] if t["kind"] == "prep_tailoring")
+    assert entry["retired"] and entry["label"] == "Tailoring report"
+
+
 def test_every_tool_is_written_checked_saved_and_recorded():
     with tempfile.TemporaryDirectory() as tmp:
         cfg, uid = _setup(tmp)
@@ -118,10 +126,6 @@ def test_every_tool_is_written_checked_saved_and_recorded():
     assert len(seen) == len(prep.SPECS) - 1, "the plan is advice: not guarded"
     assert ["advert", "resume", "your notes"] in seen and ["resume", "your notes"] in seen
 
-    tailoring = results["prep_tailoring"]
-    lead = next(r for r in tailoring.data["requirements"] if r["requirement"] == "Leadership")
-    assert lead["have"] == "no" and lead["evidence"] == "", "a quote not in the resume"
-    assert "✓ **RN licence**" in tailoring.text and "✗ **Leadership**" in tailoring.text
     assert any("we" in p for p in results["prep_star"].problems)
     assert any("aloud" in p for p in results["prep_star"].problems)
     assert any("stock phrases" in p for p in results["prep_thank_you"].problems)
@@ -151,6 +155,7 @@ def test_the_api_refuses_what_it_cannot_run_before_any_model_is_asked():
         cfg, uid = _setup(tmp)
         for kind, post, fields, said in (
                 ("prep_nope", uid, "{}", "unknown tool"),
+                ("prep_tailoring", uid, "{}", "unknown tool"),
                 ("prep_star", "../x", "{}", "not a job post"),
                 ("prep_star", uid, "not json", "not JSON"),
                 ("prep_star", uid, json.dumps({"question": "Q"}), "what happened"),
@@ -164,7 +169,7 @@ def test_the_api_refuses_what_it_cannot_run_before_any_model_is_asked():
         work = api.writing_job(cfg, "prep_linkedin", "", json.dumps({"target": "ICU nurse"}))
         assert callable(work)
         listed = api.latest_writing(cfg, uid)
-        assert listed["results"] == {} and len(listed["catalog"]) == len(prep.SPECS)
+        assert listed["results"] == {} and len(listed["catalog"]) == len(prep.SPECS) + len(prep.RETIRED)
 
 
 def test_what_you_type_is_fenced_so_it_cannot_talk_to_the_model():

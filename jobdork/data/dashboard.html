@@ -3518,7 +3518,7 @@ async function roleJob(which, uid, tab, direct) {
 // items the script could not find where the model said were dropped, the
 // humanizer's tells that remain, and the hallucination check.
 // Grouped by what you are doing, and tools that do nearly the same thing
-// share a button that says how they differ (17 buttons in 4 rows, 2026-12).
+// share a button that says how they differ (16 tools in 4 rows, 2027-01).
 function toolButtons(d, gen) {
   const uid = d.uid, local = /^Ollama/.test(aiLabel || '');
   const by = what => esc(aiLabel ? `${aiLabel} ${what}` : 'set up a model on the AI page');
@@ -3535,8 +3535,7 @@ function toolButtons(d, gen) {
   <div class="toolgroup"><h4>Write</h4><div class="bar">
     ${menu('Tailor resume',
       job('tailor', 'tailored_resume', 'file-user', 'Write tailored resume (AI)', 'A new resume for this post, as PDF and Word', 'rewrites your resume for this advert in the ATS template, then checks its claims')
-      + tool('resume_edits', 'pen-line', 'Tailor my resume', 'Suggested edits to your own resume; you tick the ones to keep')
-      + prep('prep_tailoring', 'clipboard-check', 'Tailoring report', 'What the advert asks for, and where your resume shows it'),
+      + tool('resume_edits', 'pen-line', 'Tailor my resume', 'Suggested edits to your own resume; you tick the ones to keep'),
       {icon: 'file-user', cls: 'spend'})}
     ${job('letter', 'cover_letter', 'mail', 'Write cover letter (AI)', '', 'writes it from your resume and this advert, then checks its claims')}
     ${menu('Message someone',
@@ -3547,7 +3546,7 @@ function toolButtons(d, gen) {
   <div class="toolgroup"><h4>Improve my resume</h4><div class="bar">
     ${menu('Review my resume',
       job('review', 'resume_review', 'file-search', 'Review resume for this post', 'What to change, line by line', 'reviews your resume against this advert')
-      + tool('feedback', 'messages-square', 'Hiring manager’s view', 'What they need, your red flags, and what sets you apart'),
+      + tool('feedback', 'messages-square', 'Hiring manager’s view', 'What they need, what you show or lack, and your red flags'),
       {icon: 'file-search', cls: 'spend'})}
     ${tool('highlight', 'lightbulb', 'Skills to highlight')}
   </div>
@@ -3719,10 +3718,11 @@ async function drawTools(uid, order = ['own_words', 'resume_edits', 'highlight',
       const list = (title, rows) => rows.length ? `<h4>${title}</h4><ul>${rows.join('')}</ul>` : '';
       inner = `<p><span class="chk ${ask[0]}">${ask[1]}</span></p><p>${esc(x.summary || '')}</p>
         ${(x.held_back || []).length ? `<p class="hint">The AI said yes. Held at maybe, because your resume does not show what the advert requires: ${esc(x.held_back.join('; '))}.</p>` : ''}
+        ${(x.stressed || []).length ? `<p><b>The advert stresses most:</b> ${esc(x.stressed.join('; '))}</p>` : ''}
         ${list('What they need, and what you show', x.needs.map(n => `<li><b>${esc(n.need)}</b>
           <span class="chk ${shown[n.shown][0]}">${shown[n.shown][1]}</span>${n.weight === 'must' ? ' <span class="hint">required</span>' : ''}
           <br><span class="hint">Advert:</span> ${q(n.ad_quote)}${n.quote ? `<br><span class="hint">You:</span> ${q(n.quote)}` : ''}
-          ${n.note ? `<br><span class="hint">${esc(n.note)}</span>` : ''}</li>`))}
+          ${n.note ? `<br><span class="hint">${esc(n.note)}</span>` : ''}${n.shown === 'missing' ? `<br><b>What to say:</b> ${n.related ? `start from the closest thing you have, ${q(n.related)}, then say` : 'if you have done it, add the line that shows it. If not, say'} plainly that this is new to you and how you would learn it.` : ''}</li>`))}
         ${list('What sets you apart', (x.stands_out || []).map(s => `<li>${esc(s.point)}<br>${q(s.quote)}</li>`))}
         ${list('Red flags, and what to do', (x.red_flags || []).map(f => `<li>${esc(f.flag)}<br>${q(f.quote)}<br><b>Fix:</b> ${esc(f.fix)}</li>`))}
         ${list('Put these first', (x.lead_with || []).map(l => `<li>${q(l.quote)}<br><span class="hint">${esc(l.why)}</span></li>`))}
@@ -3779,6 +3779,7 @@ function writingCard(box, t, res) {
   const problems = (res.problems || []).map(pb => `<div class="chk bad">Read this: ${esc(pb)}</div>`).join('');
   return `<section class="toolcard"><div class="toolhead"><strong>${esc(t.label)}</strong>
     <span class="hint">${esc((res.at || '').slice(0, 16).replace('T', ' '))}</span></div>
+    ${t.retired ? '<p class="hint">This tool is now part of Hiring manager’s view, under Review my resume.</p>' : ''}
     ${checks(res)}${problems}<div class="mdout">${mdLite(res.text || '')}</div>
     ${copy ? `<div class="bar">${copy}</div>` : ''}</section>`;
 }
