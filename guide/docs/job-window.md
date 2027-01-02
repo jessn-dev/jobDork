@@ -69,7 +69,7 @@ tools that do nearly the same thing, each with a line on how it differs.
 | Group | Buttons |
 |---|---|
 | (top) | **Ask AI** |
-| **Write** | **Tailor resume** (Write tailored resume, Tailor my resume, Tailoring report), **Write cover letter (AI)**, **Message someone** (Recruiter message, Outreach message) |
+| **Write** | **Tailor resume** (Write tailored resume, Tailor my resume), **Write cover letter (AI)**, **Message someone** (Recruiter message, Outreach message) |
 | **Improve my resume** | **Review my resume** (Review resume for this post, Hiring manager’s view), **Skills to highlight**, and two forms to paste your own text into |
 | **Interview and after** | **Interview prep (AI)**, **Interview story (STAR)**, **Thank-you email**, **Offer negotiation** |
 
@@ -192,9 +192,13 @@ prep and outreach message, rewritten with jobdork's rules.
 - **Would they interview you**: yes, maybe or no, on this resume, with why and
   the one change that would help most. When your resume does not show something
   the advert requires, the answer is never yes, whatever the AI said.
-- **What they need, and what you show**: the four to eight things this advert
-  asks for that matter most, each with the advert's words, and the line of your
-  resume that answers it: **Shown**, **Partly shown** or **Not shown**.
+- **The advert stresses most**: the five things it presses hardest.
+- **What they need, and what you show**: what this advert asks for, up to
+  fifteen things, each with the advert's words, and the line of your resume
+  that answers it: **Shown**, **Partly shown** or **Not shown**. For one you
+  lack, **What to say** is an honest way to handle it: the closest line your
+  resume does have, when there is one, and saying plainly that it is new to you
+  and how you would learn it.
 - **What sets you apart** from others who also meet the needs, when something
   does.
 - **Red flags, and what to do**: what in your resume would make them hesitate
@@ -207,6 +211,9 @@ Every line it quotes is looked up in the advert or your resume, and a point
 whose quote is not there is left out. It is told to judge the work only: a
 point about age, family, health, origin, religion or "culture fit" is thrown
 out. It is one AI's reading, not the employer's.
+
+It does what the Tailoring report did, which is no longer a button of its own.
+Reports you already have stay under the tab.
 
 Under **Your own words into resume edits**, write what you did the way you
 would say it, with your figures, and press **Turn into resume edits (AI)**.
@@ -240,13 +247,12 @@ same instructions a model gets; nothing is saved under the tab.
 
 ### Prepare {#prepare}
 
-These five help with the rest of an application. Each button opens a short form (what it needs from you); **Write
+These four help with the rest of an application. Each button opens a short form (what it needs from you); **Write
 it** starts it, and the answer appears under the buttons when it is done,
 with **Copy** for the parts you would paste somewhere.
 
 | Button | What you get | What it asks |
 |---|---|---|
-| **Tailoring report** | What the advert stresses most; each requirement, ✓ with the line of your resume that shows it or ✗; how to handle one you lack (a related skill, being willing to learn, or saying it is a gap); what a recruiter may question and how to prepare; what a summary should lead with | Nothing |
 | **Interview story (STAR)** | Your story as situation, task, action, result, and the same said aloud in 60 to 90 seconds, with three likely follow-up questions and anything in it that could sound like blame | The question, and what happened, in your words |
 | **Thank-you email** | A subject and a 150 to 200 word email for the day after the interview, about what you actually talked about, answering a concern if they raised one | Who interviewed you, what you talked about; optionally what you wish you had said better and a concern they raised |
 | **Offer negotiation** | The words to counter with, three or four reasons tied to what you gave, replies to the usual pushbacks, what to ask for when the salary cannot move, and how to settle your minimum. Never an ultimatum | What they offered and what you want; optionally the market figure and where you read it, your strongest points and what else you would take |

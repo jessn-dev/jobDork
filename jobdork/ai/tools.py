@@ -20,8 +20,9 @@ returns is a suggestion for you to accept, change or ignore.
   experiences of yours that best show them, and action verbs for the role.
 
   **Hiring manager's view** — the model reads your resume as the manager for
-  this post: what they need and whether you show it, what sets you apart, red
-  flags with a fix, and what separates a good candidate from the one hired.
+  this post: what they need, whether you show it and how to handle what you
+  lack, what sets you apart, red flags with a fix, and what separates a good
+  candidate from the one hired.
   Given a cover letter instead, a recruiter's strengths and gaps.
 
   **Revise** — five wordings of one bullet or paragraph you paste, tailored
@@ -415,7 +416,7 @@ MANAGER_SCHEMA = {
         "needs": _items(need=_S, ad_quote=_S,
                         weight={"type": "string", "enum": ["must", "helps"]},
                         shown={"type": "string", "enum": ["clear", "partly", "missing"]},
-                        quote=_S, note=_S),
+                        quote=_S, note=_S, emphasis={"type": "integer"}, related=_S),
         "stands_out": _items(point=_S, quote=_S),
         "red_flags": _items(flag=_S, quote=_S, fix=_S),
         "good_vs_hire": _items(area=_S, good=_S, hire=_S),
@@ -435,7 +436,7 @@ applicant the interview.
 
 {_DATA}
 
-1. `needs`: the 4 to 8 things you most need, most important first: skills, \
+1. `needs`: what the ad asks for, each once, at most 15, most important first: skills, \
 experience, certifications, knowledge of the field, and leadership, \
 teamwork or communication only where the ad asks for them. `ad_quote` is the \
 ad's own words that ask for it, copied exactly. `weight` is "must" when the ad \
@@ -443,11 +444,16 @@ requires it, else "helps". `shown` says how the resume shows it: "clear" when \
 a line proves it by what was done, "partly" when it is only named or comes \
 close, "missing" when nothing does. `quote` is that line of the resume, \
 copied exactly, empty when missing. `note` is one sentence: what convinces \
-you, or what you would still want to see.
+you, or what you would still want to see. `emphasis` is how hard the ad \
+presses it, 1 to 5: said once is 1; repeated, required or first is 5. \
+`related`, only for one that is "missing": the line of the resume that comes \
+closest to it, copied exactly, for the applicant to start from; empty when \
+nothing does.
 2. `stands_out`: up to 3 things that would put this person ahead of others \
 who also meet the needs, each with `quote`, the resume's words, copied exactly. \
 None is a fair answer.
-3. `red_flags`: up to 5 things in the resume that would make you hesitate: a \
+3. `red_flags`: up to 5 things the resume does say that would make you \
+hesitate. Something it lacks is not one: that is in `needs`. Look for a \
 duty with no result, a claim nothing backs, dates that are missing or do not \
 add up, several short jobs in a row, a level that does not fit. `quote` is \
 the resume's words that raise it, copied exactly. `fix` is what the \
@@ -501,11 +507,13 @@ def hiring_manager(settings: Settings, row, resume_text: str,
     The model judges; a script holds it to the two texts. A need the ad does
     not state is dropped. One marked as shown with no line of the resume behind
     it is turned to missing, and "yes, I would interview" cannot stand over a
-    missing must.
+    missing must. How to handle a missing one is the page's own words around a
+    line that is on the resume: asked for advice, models put words in the
+    applicant's mouth ("say you worked closely with doctors", 2027-01-02).
     """
     _start(resume_text)
     raw = complete_json(settings, MANAGER_SYSTEM, _user(row, resume_text),
-                        MANAGER_SCHEMA, max_tokens=4000, purpose="feedback")
+                        MANAGER_SCHEMA, max_tokens=6000, purpose="feedback")
     telemetry.tick(done=1)
     result = ToolResult("feedback")
     advert = _advert(row)
@@ -517,7 +525,7 @@ def hiring_manager(settings: Settings, row, resume_text: str,
         return quote if quote and _in(quote, resume_text) else ""
 
     needs = []
-    for item in _rows(raw, "needs", 8):
+    for item in _rows(raw, "needs", 15):
         ad_quote = _one_line(item.get("ad_quote"), 300)
         if not ad_quote or not _in(ad_quote, advert):
             result.dropped += 1
@@ -528,9 +536,14 @@ def hiring_manager(settings: Settings, row, resume_text: str,
             # A note praising what no line shows would say the opposite.
             note = note if shown == "missing" else "No line of your resume shows it."
             shown, quote = "missing", ""
+        related = _one_line(item.get("related"), 400) if shown == "missing" else ""
+        if related and not _in(related, resume_text):
+            related = ""
+        pressed = item.get("emphasis")
         needs.append({"need": _clean(item.get("need"), 120), "ad_quote": ad_quote,
                       "weight": "must" if item.get("weight") == "must" else "helps",
-                      "shown": shown, "quote": quote, "note": note})
+                      "shown": shown, "quote": quote, "note": note, "related": related,
+                      "emphasis": min(5, max(1, pressed)) if isinstance(pressed, int) else 1})
 
     def quoted(key: str, most: int, *fields: str) -> list[dict]:
         kept = []
@@ -549,12 +562,14 @@ def hiring_manager(settings: Settings, row, resume_text: str,
            for x in _rows(raw, "good_vs_hire", 3)
            if x.get("good") and x.get("hire") and not _unfair(work, x.get("good"), x.get("hire"))]
 
+    # lambda: the ad's emphasis decides; equal ones keep the manager's own order.
+    stressed = [x["need"] for x in sorted(needs, key=lambda x: -x["emphasis"])[:5]]
     said = raw.get("interview") if raw.get("interview") in ("yes", "maybe", "no") else "maybe"
     lacks = [x["need"] for x in needs if x["weight"] == "must" and x["shown"] == "missing"]
     interview = "maybe" if said == "yes" and (lacks or not needs) else said
     result.data = {"target": "resume", "summary": _clean(raw.get("summary"), 600),
                    "interview": interview, "held_back": lacks if interview != said else [],
-                   "needs": needs, "stands_out": stands_out, "red_flags": red_flags,
+                   "stressed": stressed, "needs": needs, "stands_out": stands_out, "red_flags": red_flags,
                    "good_vs_hire": bar, "lead_with": lead_with}
     # What is said about the person; the job's own side is not a claim about them.
     result.text = "\n".join([result.data["summary"]]

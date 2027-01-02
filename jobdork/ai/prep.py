@@ -2,7 +2,7 @@
 jobdork.ai.prep
 ===============
 Writing and preparing beyond the letter, by the AI-page model: for one job
-post, a tailoring report, a story for an interview question, a thank-you
+post, a story for an interview question, a thank-you
 email, help with an offer and an outreach message; from the resume alone, a
 LinkedIn headline and About section, a career-change positioning and a
 30-day search plan.
@@ -105,69 +105,6 @@ def _list(items) -> str:
 
 
 # ── for one job post ──────────────────────────────────────────────────────────
-
-def _render_tailoring(d: dict) -> str:
-    return "\n\n".join(x for x in (
-        "## What the advert stresses most\n" + _list(d.get("top_five", [])),
-        "## Each requirement\n" + "\n".join(
-            f"- {'✓' if r.get('have') == 'yes' else '✗'} **{r.get('requirement')}**"
-            + (f": \"{r.get('evidence')}\"" if r.get("evidence") else "")
-            for r in d.get("requirements", [])),
-        ("## What you lack, and how to handle it\n" + "\n".join(
-            f"- **{m.get('requirement')}**: {m.get('how_to_handle')}"
-            for m in d.get("missing", []))) if d.get("missing") else "",
-        ("## What to prepare for\n" + "\n".join(
-            f"- **{f.get('flag')}**: {f.get('how_to_prepare')}"
-            for f in d.get("red_flags", []))) if d.get("red_flags") else "",
-        f"## Lead with\n{d.get('angle', '')}" if d.get("angle") else "") if x)
-
-
-TAILORING = Spec(
-    kind="prep_tailoring", label="Tailoring report", post=True, fields=(),
-    blurb="What the advert stresses, what your resume shows for each, what to "
-          "prepare for, and how to handle a requirement you lack.",
-    system=f"""You read one job advert against one resume, as a recruiter and \
-an applicant tracking system would, and report what the advert asks for and \
-what the resume shows for it.
-
-"requirements": each skill, qualification or duty the advert asks for, as \
-the advert words it, at most 15, most emphasised first ("emphasis" 1 to 5: \
-said once is 1, repeated, required or first is 5). "have" is "yes" only when \
-"evidence" quotes the resume's own words that show it, else "no" with \
-"evidence" empty. "top_five": the five the advert stresses most, as worded \
-there. "missing": each required item the resume lacks, with \
-"how_to_handle": a related skill the resume does show, being willing to \
-learn it, or saying plainly it is a gap; never pretend. "red_flags": what a \
-recruiter may question (a gap in the dates, too senior or too junior, a \
-change of field), each with "how_to_prepare". "angle": one sentence on what \
-a summary at the top of the resume should lead with, from the resume only.
-
-{_DATA} {_FACTS}""",
-    schema=_str({
-        "requirements": {"type": "array", "items": {
-            "type": "object", "properties": {"requirement": S, "emphasis": {"type": "integer"},
-                                             "have": {"type": "string", "enum": ["yes", "no"]},
-                                             "evidence": S},
-            "required": ["requirement", "emphasis", "have", "evidence"],
-            "additionalProperties": False}},
-        "top_five": SL, "missing": _obj_list(requirement=1, how_to_handle=1),
-        "red_flags": _obj_list(flag=1, how_to_prepare=1), "angle": S}),
-    render=_render_tailoring,
-)
-
-
-def _tailoring_checks(data: dict, resume: str, given: dict) -> list[str]:
-    """A "yes" must quote the resume; one that does not is turned to "no"."""
-    out = []
-    low = " ".join(resume.lower().split())
-    for r in data.get("requirements", []):
-        ev = " ".join(str(r.get("evidence") or "").lower().split())
-        if r.get("have") == "yes" and (not ev or ev not in low):
-            r["have"], r["evidence"] = "no", ""
-            out.append(f"\"{r.get('requirement')}\" was marked as yours with no words of "
-                       "your resume to show it: turned to missing")
-    return out
-
 
 def _render_star(d: dict) -> str:
     return "\n\n".join(x for x in (
@@ -509,11 +446,15 @@ def _plan_checks(data: dict, resume: str, given: dict) -> list[str]:
 
 
 SPECS: dict[str, Spec] = {s.kind: s for s in
-                          (TAILORING, STAR, THANK_YOU, OFFER, OUTREACH, LINKEDIN, PIVOT, PLAN)}
+                          (STAR, THANK_YOU, OFFER, OUTREACH, LINKEDIN, PIVOT, PLAN)}
+
+# Tools that are gone, by the name their saved answers show. The Tailoring
+# report is part of the Hiring manager's view (ai/tools.py) since 2027-01.
+RETIRED = {"prep_tailoring": "Tailoring report"}
 
 # The script checks each tool's answer gets: they put right what they can
 # (a skill not on the resume left out) and say what they find.
-CHECKS = {"prep_tailoring": _tailoring_checks, "prep_star": _star_checks,
+CHECKS = {"prep_star": _star_checks,
           "prep_thank_you": _thank_checks, "prep_outreach": _outreach_checks,
           "prep_linkedin": _linkedin_checks, "prep_plan": _plan_checks}
 
@@ -662,9 +603,7 @@ def latest(cfg, store, uid: str = "") -> dict:
     that need no post."""
     out = {}
     if uid:
-        for kind, spec in SPECS.items():
-            if not spec.post:
-                continue
+        for kind in [*RETIRED, *(k for k, s in SPECS.items() if s.post)]:
             row = store.conn.execute(
                 "SELECT id, path FROM artifacts WHERE uid = ? AND kind = ? "
                 "ORDER BY created_at DESC, id DESC LIMIT 1", (uid, kind)).fetchone()
@@ -686,8 +625,11 @@ def latest(cfg, store, uid: str = "") -> dict:
 
 
 def catalog() -> list[dict]:
-    """The tools and their forms, for the page."""
-    return [{"kind": s.kind, "label": s.label, "post": s.post, "blurb": s.blurb,
+    """The tools and their forms, for the page, and the retired ones it
+    still shows the answers of."""
+    return [{"kind": k, "label": label, "post": True, "retired": True, "blurb": "", "fields": []}
+            for k, label in RETIRED.items()] + [
+            {"kind": s.kind, "label": s.label, "post": s.post, "blurb": s.blurb,
              "fields": [{"name": f.name, "label": f.label, "required": f.required,
                          "long": f.long, "hint": f.hint, "most": f.most} for f in s.fields]}
             for s in SPECS.values()]
