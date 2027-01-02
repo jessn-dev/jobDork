@@ -620,6 +620,8 @@ def make_handler(cfg_holder: dict, session: Session, runner: Runner, desk=None):
                 return self._json(200, {
                     "busy": runner.busy,
                     "job": runner.current,
+                    # Asked to stop, and finishing the boards it had begun.
+                    "stopping": runner.busy and runner.stopping.is_set(),
                     "last_summary": runner.last_summary,
                     "first_scan": api_mod.FIRST_SCAN,
                     # First in, first out, each with what started it.

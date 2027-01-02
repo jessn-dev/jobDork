@@ -1165,6 +1165,27 @@ def test_stop_asks_a_job_that_can_stop_and_the_queue_goes_on():
     assert not runner.stopping.is_set(), "cleared for the next job"
 
 
+def test_the_page_is_told_a_scan_is_stopping_until_it_ends():
+    """Stop scan says Stopping… while the boards begun are finished."""
+    def check(run):
+        gate = threading.Event()
+
+        def scan(progress, stop=None):
+            gate.wait(5)
+
+        def stopping():
+            return json.loads(run.get("/api/state")[1])["stopping"]
+
+        assert run.runner.start("scan", scan)[0]
+        assert stopping() is False
+        assert run.post("/api/stop", {})[0] == 202
+        assert stopping() is True
+        gate.set()
+        _idle(run.runner)
+        assert stopping() is False
+    _with_server(check)
+
+
 def test_a_stopped_scan_reads_no_more_sources_and_keeps_what_it_read():
     import tempfile
 

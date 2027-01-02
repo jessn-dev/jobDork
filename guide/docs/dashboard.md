@@ -58,8 +58,8 @@ While a job runs or waits, **Running and waiting** shows on **Overview** and
 their turn, first in first out, each with what started it ("Search: added
 Nurse Practitioner"). A change to your search, Projects or Education
 starts a scan or a re-scoring by itself, and waits here while another job
-runs. **Cancel** takes a waiting one off. **Stop**, beside a running scan,
-stops it reading more boards: the boards being read at that moment
+runs. **Cancel** takes a waiting one off. **Stop scan**, beside **Run a scan**
+while one runs (and **Stop** in this box), stops it reading more boards: the boards being read at that moment
 finish, and every job post found so far is kept. The AI reading after a
 scan is skipped when it is stopped.
 
